@@ -280,7 +280,7 @@ table.ledger td{font-size:13.5px}
 
       <p class="dropcap">On November 20, Levent Alpöge released a 4-page note and a Lean library of about <b>17 million lines</b>. The library proves the Riemann Hypothesis, stated with Mathlib's own definition, and the Generalized Riemann Hypothesis for all Dirichlet L-functions. The repository credits "Levent Alpöge with Claude." One day later, the Lean FRO and the Mathlib Initiative put out a joint statement: "We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct." By November 25, Andrew Sutherland at MIT had run every check on his list: all 175,187 modules compile, only the three standard axioms appear, and Lean's own kernel and three independently written ones accept the proof. No human can yet explain the argument end to end. <a href="#research">Section D</a> has the full ledger, and three more claims on famous open problems from the same week.</p>
 
-      <p>The second story is smaller in scale and larger in reach. Thinking Machines shipped <b>Inkling 2 Mini</b> on November 20: 26.4B total parameters, 3.4B active, Apache 2.0, and about 16.6 GB at 4-bit. Artificial Analysis scores it 20 on its Intelligence Index. That ties Qwen3.8 27B with about five times fewer active parameters, and it finishes a task in 9.0 minutes against 38.2. Users report 35 to 86 tokens a second on 12 to 16 GB graphics cards. Four days later, Prism ML put a ternary build of a 27B agent model into <b>5.93 GB</b>.</p>
+      <p>The second story is smaller in scale and larger in reach. On November 12 Thinking Machines shipped the weights of Inkling 2 Small, which needs a 500 GB GPU cluster. Eight days later it answered its own size problem with <b>Inkling 2 Mini</b>: the same recipe with two-thirds of the experts pruned and looping added. It has 26.4B total parameters, 3.4B active, Apache 2.0, and a ~20 GB native footprint, about 16.6 GB at 4-bit. On the lab's own matched tests it keeps 83-97% of Small's score on agentic and tool-use work at one twenty-second of the parameters. Artificial Analysis scores it 20 on its Intelligence Index. That ties Qwen3.8 27B with about five times fewer active parameters, and it finishes a task in 9.0 minutes against 38.2. Users report 35 to 86 tokens a second on 12 to 16 GB graphics cards. Four days later, Prism ML put a ternary build of a 27B agent model into <b>5.93 GB</b>.</p>
 
       <div class="pull">"Memory is the wall for local AI. This month two labs shipped models that run their middle layers more than once, so you get more computation from each gigabyte you own."
         <small>- Delphine, Local Desk</small>
@@ -319,7 +319,7 @@ table.ledger td{font-size:13.5px}
 
       <div class="briefs">
         <h4>Also inside</h4>
-        <div class="brief"><b>Inkling 2 Small weights shipped on time</b><span>Apache 2.0, ungated, on Hugging Face on Nov 12. We gave it 65%. It still needs 200 GB or more even at 2-bit.</span></div>
+        <div class="brief"><b>Inkling 2 Small weights shipped on time, then came Mini</b><span>Small: Apache 2.0, ungated, on Hugging Face on Nov 12; we gave it 65%. It needs a server. Mini, eight days later, is ~20 GB and keeps most of Small's agentic scores. <a href="#small-to-mini">Section A compares them.</a></span></div>
         <div class="brief"><b>We got the Grok watermark wrong</b><span>We gave "default-on through Nov 14" 95%. xAI's docs now say it is off by default. <a href="#scorecard">Section E</a> scores every call we made.</span></div>
         <div class="brief"><b>Windows gets a new built-in model</b><span>Microsoft's Aion 1.0, 2.3B parameters, MIT license, weights out now. It becomes the Windows on-device model by the end of January 2027.</span></div>
         <div class="brief"><b>VP &ne; VNP, claimed twice in one day</b><span>Anthropic and OpenAI both posted Lean proofs of Valiant's 1979 conjecture on Nov 23-24. No human has checked either.</span></div>
@@ -343,9 +343,9 @@ table.ledger td{font-size:13.5px}
   <div class="cols cols-3">
     <p class="dropcap">The question for local AI is not "is it good enough." It is "does it fit." A model's total parameters must sit in memory; only its active parameters set the speed. This fortnight the labs attacked the memory side from two directions. Thinking Machines and SenseNova shipped <b>looped</b> models, which run a block of middle layers several times per token. That buys more computation without more weights. Prism ML went the other way and cut the bits: three values per weight, 1.76 bits on average.</p>
 
-    <p><b>Inkling 2 Mini</b> (Nov 20) is the one to try first. It has 26.4B total and 3.4B active parameters, 24 layers with the middle 12 run three times, a 1M-token context on the model card, image input, and Apache 2.0. The lab names Apple silicon with 32 GB, a DGX Spark, or a 32 GB GPU, and ran its demo offline on a 48 GB M5 Pro MacBook Pro. Users go lower with smaller quants: Unsloth's Q3_K_XL is 13.6 GB and IQ2_XXS is 8.5 GB.</p>
+    <p><b>Inkling 2 Mini</b> (Nov 20) is the one to try first. It is the lab's answer to the size of Inkling 2 Small (comparison below). It has 26.4B total and 3.4B active parameters, 24 layers with the middle 12 run three times, a 1M-token context on the model card, image input, and Apache 2.0. The lab names Apple silicon with 32 GB, a DGX Spark, or a 32 GB GPU, and ran its demo offline on a 48 GB M5 Pro MacBook Pro. Users go lower with smaller quants: Unsloth's Q3_K_XL is 13.6 GB and IQ2_XXS is 8.5 GB.</p>
 
-    <p>On the independent side, Artificial Analysis gives it 20, the same as Qwen3.8 27B, at $0.59 and 9.0 minutes per task against $3.53 and 38.2 minutes. It uses about 38% more output tokens to get there. The lab says it trails Qwen3.8 27B on MultiChallenge and ComplexConstraints, and we print that next to the wins.</p>
+    <p>It beats well above its weight. Artificial Analysis gives it 20, the same as Qwen3.8 27B with about 5x fewer active parameters, and puts it on the Pareto frontier for intelligence against both total and active size. Per task it is ~6x cheaper and ~4x faster ($0.59 and 9.0 minutes against $3.53 and 38.2) and uses ~2.8x less compute, though ~38% more output tokens. On the lab's table it beats Nemotron 3.5 Super VL, a 124.5B model, on DeepSWE (48.2% against 24.7%) and SWE-bench Verified (79.2% against 71.1%). The lab also prints its losses: it trails Qwen3.8 27B on MultiChallenge and ComplexConstraints, and stores no more facts than other models of its size.</p>
 
     <p><b>Ternary Bonsai 2.5 27B</b> (Nov 24) is a ternary version of Qwen3.8-27B: 5.93 GB against 53.8 GB at FP16, 262K context, Apache 2.0, and it runs on upstream llama.cpp. Prism ML reports a tool-calling average of 77.2 against 77.7 for full precision. That is a company number, and we have not seen an independent eval yet. If it holds, a capable agent model fits on an ordinary 12-16 GB laptop. On 8 GB it is tight: the file alone is 5.93 GB.</p>
 
@@ -353,6 +353,38 @@ table.ledger td{font-size:13.5px}
 
     <p>Below that, <b>KRAFTON Raon-1 mini</b> (28.8B total, 4.3B active, full 256K context in 20 GiB with NVFP4), <b>SenseNova-Loop-9B</b> (9.66B, looped, 512K context) and <b>Aleph Alpha Kolibri 1.1</b> (75B total, 3.44B active, German and English, official GGUF). All three are Apache 2.0.</p>
   </div>
+
+  <h3 class="sub" id="small-to-mini">Small's size problem, answered in eight days</h3>
+  <div class="cols cols-2">
+    <div>
+      <p>Inkling 2 Small's weights shipped on November 12 as promised. Its native NVFP4 checkpoint needs at least 500 GB of GPU memory; even the community's 2-bit GGUF is 205 GB. On November 20 the lab shipped Inkling 2 Mini, which it describes as the mainline recipe with two-thirds of the experts pruned and looping added. Native footprint: about 20 GB, roughly 25 times less.</p>
+      <p>The model card for Small and the launch post for Mini use the same benchmarks and the same harnesses, so the two can be set side by side. Mini keeps <b>83-97%</b> of Small's score on agentic and tool-use work: MCP Atlas, PMPP-Hard kernel optimization, SWE-Bench Pro v2 Hard, BrowseComp and the Vals Index. It keeps <b>53-67%</b> on hard reasoning and the overall index: HLE-Diamond, ARC-AGI-2, AA Index, DeepSWE. The lab's explanation: looping adds reasoning, but knowledge scales with total parameters, so Mini leans on search and tools.</p>
+      <p>Energy, too. Stanford's Hazy Research and Scaling Intelligence labs, with early access, measured intelligence per joule on a DGX Spark: <b>0.703</b> for Mini, against 0.430 for Qwen3.6-35B-A3B, 0.159 for Gemma-4-26B-A4B and 0.036 for Qwen3.5-27B. Mini ran at MXFP8 with low reasoning effort; the others at NVFP4 or INT4. The lab's demo runs all 20 villagers of a small simulated town from one Mini on one offline MacBook.</p>
+    </div>
+    <div>
+      <div class="chartcard" style="--accent:var(--teal);margin-top:0">
+        <h4>Fig. 2 - Inkling 2 Mini's score as a share of Inkling 2 Small's</h4>
+        <canvas id="miniChart" height="170"></canvas>
+        <p>Same benchmarks and harnesses on both model cards. Lab-reported, not independent. Mini: 26.4B total. Small: 594B total.</p>
+      </div>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Benchmark (lab-reported, same harness)</th><th>Inkling 2 Small · 594B / 17B</th><th>Inkling 2 Mini · 26.4B / 3.4B</th><th>Mini keeps</th></tr></thead>
+    <tbody>
+      <tr><td>Memory, native checkpoint</td><td class="num">&ge;500 GB VRAM</td><td class="num">~20 GB</td><td class="num">~1/25 the memory</td></tr>
+      <tr><td>MCP Atlas (public)</td><td class="num">85.0%</td><td class="num">82.7%</td><td class="num">97%</td></tr>
+      <tr><td>PMPP-Hard (kernel optimization, AUC)</td><td class="num">494.27</td><td class="num">455.82</td><td class="num">92%</td></tr>
+      <tr><td>SWE-Bench Pro v2 (Hard)</td><td class="num">86.3%</td><td class="num">77.9%</td><td class="num">90%</td></tr>
+      <tr><td>BrowseComp (with compaction)</td><td class="num">90.2%</td><td class="num">79.0%</td><td class="num">88%</td></tr>
+      <tr><td>Vals Index v2.2</td><td class="num">56.1%</td><td class="num">46.5%</td><td class="num">83%</td></tr>
+      <tr><td>DeepSWE v1.1</td><td class="num">72.1%</td><td class="num">48.2%</td><td class="num">67%</td></tr>
+      <tr><td>AA Index v5.0</td><td class="num">30.6</td><td class="num">20.1</td><td class="num">66%</td></tr>
+      <tr><td>ARC-AGI-2</td><td class="num">81.7%</td><td class="num">49.3%</td><td class="num">60%</td></tr>
+      <tr><td>HLE-Diamond</td><td class="num">28.7%</td><td class="num">15.2%</td><td class="num">53%</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13.5px;color:var(--muted);max-width:80ch">Sources: the Inkling 2 Small model card on Hugging Face and the Inkling 2 Mini launch post, both read Nov 26. Artificial Analysis' independent scores agree on the gap: 31 for Small (Nov 5) and 20 for Mini (Nov 20).</p>
 
   <div class="chartcard" style="--accent:var(--teal)">
     <h4>Will it run? Set your machine and pick a model</h4>
@@ -391,7 +423,7 @@ table.ledger td{font-size:13.5px}
   <div class="cols cols-2">
     <div>
       <div class="chartcard" style="--accent:var(--teal);margin-top:0">
-        <h4>Fig. 2 - Inkling 2 Mini, generation speed reported by users (tokens/s)</h4>
+        <h4>Fig. 3 - Inkling 2 Mini, generation speed reported by users (tokens/s)</h4>
         <canvas id="speedChart" height="170"></canvas>
         <p>User reports from the Unsloth Hugging Face discussion and a Hack-Log write-up, not lab numbers. Different quants on each machine; the laptop row is a reported range. Secondary sources only.</p>
       </div>
@@ -413,7 +445,7 @@ table.ledger td{font-size:13.5px}
       <tr><td><b>Inkling 2 Mini</b> (Thinking Machines)</td><td>Nov 20</td><td class="num">26.4B / 3.4B, looped</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">16.6 GB (Q4_K_M) · 8.5 GB (IQ2_XXS)</td><td>12-16 GB GPU at low quant; 32 GB Mac or GPU as the lab states.</td></tr>
       <tr><td><b>KRAFTON Raon-1 mini</b></td><td>Nov 24</td><td class="num">28.8B / 4.3B</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">Fits 20 GiB VRAM with 256K context (NVFP4)</td><td>24 GB GPU. In llama.cpp v1.1.0.</td></tr>
       <tr><td><b>Aleph Alpha Kolibri 1.1</b></td><td>Nov 20</td><td class="num">75B / 3.44B</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">~47 GB at 4-bit (est.)</td><td>64 GB unified memory. Fast for its size: 3.44B active.</td></tr>
-      <tr><td><b>Inkling 2 Small</b> (Thinking Machines)</td><td>Nov 12</td><td class="num">594B / 17B</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">205 GB (UD-Q2) · 354 GB (UD-Q4)</td><td>Workstation or server. Not a consumer model.</td></tr>
+      <tr><td><b>Inkling 2 Small</b> (Thinking Machines)</td><td>Nov 12</td><td class="num">594B / 17B</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">205 GB (UD-Q2) · 354 GB (UD-Q4)</td><td>Workstation or server. For a laptop, use Inkling 2 Mini: most of the agentic score at ~1/25 the memory.</td></tr>
     </tbody>
   </table>
   <p style="font-size:13.5px;color:var(--muted);max-width:80ch">Sizes marked "est." are our arithmetic at 5.0 bits per weight. All others come from the published files. Benchmarks in this section are lab-reported unless we name Artificial Analysis. Larger open releases this fortnight, all server-class: Tencent Hy4 flash (220B / 12B, custom license), Baidu ERNIE 5.5 Flash Preview (280B / 14B, Apache 2.0), inclusionAI Ling-3.2-air (124B / 5.5B, MIT).</p>
@@ -531,7 +563,7 @@ table.ledger td{font-size:13.5px}
   </div>
 
   <div class="chartcard">
-    <h4>Fig. 3 - API prices per million tokens, cheapest to dearest (log scale)</h4>
+    <h4>Fig. 4 - API prices per million tokens, cheapest to dearest (log scale)</h4>
     <canvas id="priceChart" height="130"></canvas>
     <p>From vendor pricing pages, checked Nov 26. Cached input is shown where the vendor publishes it. Gemini 4 Carbon shown at its Dec 1 price.</p>
   </div>
@@ -651,7 +683,7 @@ table.ledger td{font-size:13.5px}
     </div>
     <div>
       <div class="chartcard" style="--accent:#5a2620">
-        <h4>Fig. 4 - ARC-AGI-3, top published scores</h4>
+        <h4>Fig. 5 - ARC-AGI-3, top published scores</h4>
         <canvas id="arcChart" height="150"></canvas>
         <p>From arcprize.org/results. Epoch AI rated ARC-AGI-3 "Flawed" on Oct 30 because labs used different harnesses. A benchmark at 100% now measures harnesses more than models.</p>
       </div>
@@ -691,7 +723,7 @@ table.ledger td{font-size:13.5px}
   <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:26px" class="scoregrid">
     <div>
       <div class="chartcard" style="--accent:#7a4b12;margin-top:0">
-        <h4>Fig. 5 - Our Nov 7 odds, coloured by outcome</h4>
+        <h4>Fig. 6 - Our Nov 7 odds, coloured by outcome</h4>
         <canvas id="pastChart" height="170"></canvas>
         <p>Green: happened. Red: did not. Brier score across the seven calls: <b id="brier">-</b> (0 is perfect; always saying 50% scores 0.25). The watermark miss is more than half the total.</p>
       </div>
@@ -699,7 +731,7 @@ table.ledger td{font-size:13.5px}
     <div>
       <h3 class="sub" style="margin-top:0">What happened to each promise</h3>
       <div class="tl">
-        <div class="ev"><time>Nov 12 · shipped</time><b>Inkling 2 Small weights</b><p>On Hugging Face at 19:53 UTC, Apache 2.0, not gated. Unsloth, bartowski and mlx-community builds within four days.</p></div>
+        <div class="ev"><time>Nov 12 · shipped</time><b>Inkling 2 Small weights</b><p>On Hugging Face at 19:53 UTC, Apache 2.0, not gated. Unsloth, bartowski and mlx-community builds within four days. Eight days later the lab shipped Inkling 2 Mini, the laptop-sized version.</p></div>
         <div class="ev"><time>~Nov 10 · reversed</time><b>Grok watermark</b><p>xAI's docs now read "Text watermarking is off by default." Admins opt in per model; some models can be locked on. No public test of paraphrase survival exists, for xAI or anyone else.</p></div>
         <div class="ev"><time>Nov 12 · in force</time><b>Anthropic usage policy</b><p>No enforcement actions reported.</p></div>
         <div class="ev"><time>Open</time><b>OpenAI's round</b><p>Still the first ~$11B tranche, with about $9B more expected "in coming weeks." Reports disagree on whether $1.25T is pre- or post-money.</p></div>
@@ -756,6 +788,8 @@ table.ledger td{font-size:13.5px}
       <tr><td>VP &ne; VNP, Smale's 9th, ω = 9/4, sunflower</td><td>Lean for the stated theorems; several are weaker than the paper's claim; no human review</td><td><span class="tag t-warn">Formal, partial</span></td></tr>
       <tr><td>Inkling 2 Mini ties Qwen3.8 27B</td><td>Artificial Analysis Intelligence Index, both 20; AA's own cost and time per task</td><td><span class="tag t-good">Independent</span></td></tr>
       <tr><td>Inkling 2 Mini leads open models under 100B (DeepSWE 48.2%, Vals 46.5%)</td><td>Lab-reported</td><td><span class="tag t-warn">Company number</span></td></tr>
+      <tr><td>Inkling 2 Mini keeps 83-97% of Small's agentic scores, 53-67% on hard reasoning</td><td>Small's model card and Mini's launch post, same benchmarks and harnesses; our division</td><td><span class="tag t-warn">Company numbers</span> - AA's independent 31 vs 20 agrees on the gap</td></tr>
+      <tr><td>Inkling 2 Mini intelligence per joule 0.703 vs 0.430 (Qwen3.6-35B-A3B)</td><td>Stanford labs, early access, on DGX Spark; Mini at MXFP8 with low effort, others at NVFP4 or INT4</td><td><span class="tag t-warn">Third party, via the lab</span> - setups differ</td></tr>
       <tr><td>Inkling 2 Mini speeds (35-86 tok/s)</td><td>User reports on different quants and machines</td><td><span class="tag t-warn">Anecdotal</span></td></tr>
       <tr><td>Ternary Bonsai tool-calling 77.2 vs 77.7 FP16</td><td>Prism ML's own eval</td><td><span class="tag t-warn">Company number</span> - no independent eval yet</td></tr>
       <tr><td>Raon-1 mini AIME 2026 96.7, GPQA Diamond 86.0</td><td>KRAFTON's model card</td><td><span class="tag t-warn">Company number</span></td></tr>
@@ -871,7 +905,24 @@ const est4 = m => m.file ?? m.p*5.0/8;
   });
 })();
 
-/* ---------- Fig 2 : Inkling 2 Mini speeds (user reports) ---------- */
+/* ---------- Fig 2 : Mini as a share of Small (lab cards, same harness) ---------- */
+(function(){
+  const el=document.getElementById('miniChart'); if(!el||!window.Chart) return;
+  boxify(el,280);
+  const d=[['MCP Atlas',85.0,82.7],['PMPP-Hard',494.27,455.82],['SWE-Bench Pro v2 Hard',86.3,77.9],['BrowseComp',90.2,79.0],
+           ['Vals Index',56.1,46.5],['DeepSWE',72.1,48.2],['AA Index',30.6,20.1],['ARC-AGI-2',81.7,49.3],['HLE-Diamond',28.7,15.2]];
+  const pct=d.map(x=>Math.round(x[2]/x[1]*100));
+  new Chart(el,{type:'bar',
+    data:{labels:d.map(x=>x[0]),datasets:[{data:pct,
+      backgroundColor:pct.map(v=>v>=80?'#19585c':'#a8791b'),borderColor:'rgba(0,0,0,.25)',borderWidth:1}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const x=d[c.dataIndex];return c.raw+'% of Small (Mini '+x[2]+' vs Small '+x[1]+')';}}}},
+      scales:{x:{min:0,max:100,grid:{color:GRID},ticks:{color:MUTED,callback:v=>v+'%'}},
+              y:{grid:{display:false},ticks:{color:INK,font:{size:10.5}}}}}
+  });
+})();
+
+/* ---------- Fig 3 : Inkling 2 Mini speeds (user reports) ---------- */
 (function(){
   const el=document.getElementById('speedChart'); if(!el||!window.Chart) return;
   boxify(el,250);
@@ -893,7 +944,7 @@ const est4 = m => m.file ?? m.p*5.0/8;
   });
 })();
 
-/* ---------- API prices: one source for Fig. 3 and the cost calculator ---------- */
+/* ---------- API prices: one source for Fig. 4 and the cost calculator ---------- */
 const PRICES = [
   {n:'Claude Haiku 5.5',         i:0.10, c:0.01, o:0.50},
   {n:'GPT-6 Luna',               i:0.10, c:0.01, o:0.50},
@@ -905,7 +956,7 @@ const PRICES = [
   {n:'GPT-6.2 Astra',            i:8,    c:0.40, o:40}
 ];
 
-/* ---------- Fig 3 : prices ---------- */
+/* ---------- Fig 4 : prices ---------- */
 (function(){
   const el=document.getElementById('priceChart'); if(!el||!window.Chart) return;
   boxify(el,270);
@@ -923,7 +974,7 @@ const PRICES = [
   });
 })();
 
-/* ---------- Fig 4 : ARC-AGI-3 ---------- */
+/* ---------- Fig 5 : ARC-AGI-3 ---------- */
 (function(){
   const el=document.getElementById('arcChart'); if(!el||!window.Chart) return;
   boxify(el,190);
@@ -937,7 +988,7 @@ const PRICES = [
   });
 })();
 
-/* ---------- Fig 5 : scoring the Nov 7 odds ---------- */
+/* ---------- Fig 6 : scoring the Nov 7 odds ---------- */
 (function(){
   /* o: 1 = happened, 0 = did not */
   const calls=[
