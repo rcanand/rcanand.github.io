@@ -1,0 +1,16 @@
+# News editions, newest first. Feeds the News menu in the nav, the News
+# section on the home page, and /news/.
+- name: The Frontier Weekly
+  short_date: Nov 26 2026
+  date: 2026-11-26
+  url: /pages/the_frontier_weekly_2026_11_26/
+  issue: Vol. I, No. 2
+  headline: A proof of the Riemann Hypothesis passes every machine check, and the best small models move onto your laptop
+  summary: Inkling 2 Mini, a 27B model in 5.93 GB and Windows' new on-device model; the Character.AI chat auction and Gemini's new retention rules; the ten-cent price floor; and the RH, Navier-Stokes and VP vs VNP claims, with who checked what.
+- name: The Frontier Weekly
+  short_date: Nov 7 2026
+  date: 2026-11-07
+  url: /pages/the_frontier_weekly_2026_11_07/
+  issue: Vol. I, No. 1
+  headline: A specialist model breaks into the disclosure pipeline, while the generalists collapse to a penny
+  summary: GPT-6 Cyber, GPT-6 Luna and Sol pricing, Inkling 2 Small's open-weights promise, OpenAI's $1.25T round, H200 licensing, the Grok watermark and Anthropic's new usage policy.

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Frontier Weekly — Saturday, November 7, 2026</title>
+<title>The Frontier Weekly - Saturday, November 7, 2026</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,6 +39,15 @@ body{
   background-attachment:fixed;
 }
 .paper{max-width:1240px;margin:0 auto;padding:0 26px 0}
+
+/* ---------- site bar: home, news, editions ---------- */
+.sitebar{max-width:1240px;margin:0 auto;padding:10px 26px 0;display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;
+  font:600 11px/1.3 "Oswald",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sitebar nav{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline}
+.sitebar a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.sitebar a:hover{color:var(--red);border-bottom-color:var(--red)}
+.sitebar a.on{color:var(--red);border-bottom-color:var(--red)}
+@media (max-width:960px){.sitebar{padding:10px 16px 0}}
 
 /* ---------- shared brand bar ---------- */
 .topstrip{
@@ -214,7 +223,17 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
 </style>
 </head>
 <body>
-<div style="max-width:1240px;margin:0 auto;padding:10px 26px 0"><a href="/" style="font:600 11px/1.3 'Oswald',Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none">&larr; Home</a></div>
+<div class="sitebar">
+  <nav aria-label="Site">
+    <a href="/">&larr; Home</a>
+    <a href="/news/">News</a>
+  </nav>
+  <nav aria-label="Editions">
+    <span>Editions:</span>
+    <a href="/pages/the_frontier_weekly_2026_11_26/">Nov 26, 2026</a>
+    <a href="/pages/the_frontier_weekly_2026_11_07/" class="on" aria-current="page">Nov 7, 2026</a>
+  </nav>
+</div>
 <div class="paper">
 
 <!-- ================= BRAND / MASTHEAD ================= -->
@@ -247,15 +266,15 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
   <div class="frontgrid">
     <div class="lead">
       <div class="kickerline">The week in one sentence</div>
-      <h2 class="head">A specialist model breaks into the disclosure pipeline — while the generalists collapse to a penny</h2>
+      <h2 class="head">A specialist model breaks into the disclosure pipeline - while the generalists collapse to a penny</h2>
       <p class="byline">By <b>Adam</b>, Editor &nbsp;·&nbsp; with Selim, Freya, Cyrus &amp; Delphine &nbsp;·&nbsp; Nov 7, 2026</p>
 
-      <p class="dropcap">Four releases in three days, and they pull in opposite directions. OpenAI shipped <b>GPT-6 Cyber</b>, a security specialist priced at $20/$100 per million tokens and gated behind a Daybreak Red approval — and it did something more interesting than score well: it reproduced 1,724 Linux kernel vulnerabilities, produced 948 working exploits, and handed Mozilla 81 new high-severity Firefox bugs that the browser team is now fixing. One of those counts has an outside check. The rest are company numbers, and this newspaper says so every time we print them.</p>
+      <p class="dropcap">Four releases in three days, and they pull in opposite directions. OpenAI shipped <b>GPT-6 Cyber</b>, a security specialist priced at $20/$100 per million tokens and gated behind a Daybreak Red approval - and it did something more interesting than score well: it reproduced 1,724 Linux kernel vulnerabilities, produced 948 working exploits, and handed Mozilla 81 new high-severity Firefox bugs that the browser team is now fixing. One of those counts has an outside check. The rest are company numbers, and this newspaper says so every time we print them.</p>
 
-      <p>At the other end, <b>GPT-6 Luna</b> lands at $0.10 in / $0.50 out, with cached input at a penny per million tokens. Run the arithmetic on a modest agent — 2,000 tokens in, 400 out, a thousand times a day — and you get <b>about $7 a month</b>. The same workload on Sol is around $144. On Cyber, $1,440. That is the entire pricing story of the week in three integers.</p>
+      <p>At the other end, <b>GPT-6 Luna</b> lands at $0.10 in / $0.50 out, with cached input at a penny per million tokens. Run the arithmetic on a modest agent - 2,000 tokens in, 400 out, a thousand times a day - and you get <b>about $7 a month</b>. The same workload on Sol is around $144. On Cyber, $1,440. That is the entire pricing story of the week in three integers.</p>
 
       <div class="pull">"The frontier is splitting into an expensive gated specialist and an absurdly cheap generalist. Most builders only care about one of those columns."
-        <small>— Selim, Buildable Desk</small>
+        <small>- Selim, Buildable Desk</small>
       </div>
 
       <p>In between sits <b>Inkling 2 Small</b> from Thinking Machines: 594B total parameters, 17B active, vision input, closed weights today with a promise of full Apache 2.0 weights "next week, after red-teaming." Our estimate that those files actually appear by Nov 14 is <b>65%</b>. We score the promise and the file separately, because a press release is not a download.</p>
@@ -263,7 +282,7 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
       <p>And underneath all of it, the money: an $11B initial tranche at a $1.25 trillion pre-money valuation, a round still open, and an ask that was reportedly cut from $30B to $20B. The chip rules, meanwhile, are producing intermediaries faster than they are producing compute. <a href="#power">Section B</a> has the ledger.</p>
 
       <div class="chartcard">
-        <h4>Fig. 1 — The price of intelligence, this week's releases</h4>
+        <h4>Fig. 1 - The price of intelligence, this week's releases</h4>
         <canvas id="frontChart" height="150"></canvas>
         <p>US dollars per million tokens, log scale. Cached input shown where it exists. GPT-6 Cyber is listed for comparison only; its price does not imply availability.</p>
       </div>
@@ -274,7 +293,7 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
         <div class="sbhead">Five numbers that define the week</div>
         <div class="row">
           <div class="cell"><b>$0.01</b><span>Luna cached input, per M tokens</span></div>
-          <div class="cell"><b>36.94%</b><span>Cyber on hardened ExploitGym — the number that survives</span></div>
+          <div class="cell"><b>36.94%</b><span>Cyber on hardened ExploitGym - the number that survives</span></div>
         </div>
         <div class="row">
           <div class="cell"><b>65%</b><span>Odds Inkling's Apache 2.0 weights ship by Nov 14</span></div>
@@ -315,13 +334,13 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
   <div class="cols cols-3">
     <p class="dropcap">The useful question about a model launch is not "how good is it" but "what does my loop cost per month, and can I get access before lunch." On both counts this week was unusually clean. Luna is cheap enough that the pricing page reads like a typo. Cyber is expensive enough, and gated enough, that it belongs in a different category entirely.</p>
 
-    <p>Our dataset is four models with exactly four fields that matter — input, cached input, output, weights status — kept in a JSON file beside this paper so the table, the chart and the calculator all read from one source. If Delphine's registry check ever turns up a correction, everything below fixes itself.</p>
+    <p>Our dataset is four models with exactly four fields that matter - input, cached input, output, weights status - kept in a JSON file beside this paper so the table, the chart and the calculator all read from one source. If Delphine's registry check ever turns up a correction, everything below fixes itself.</p>
 
-    <p>Cached input is the sleeper. Luna's $0.01 per million cached tokens means the long, repetitive prefix of an agent — the system prompt, the tool schema, the retrieved context — is effectively free. For a real agent workload, that is the difference between a rounding error and a line item.</p>
+    <p>Cached input is the sleeper. Luna's $0.01 per million cached tokens means the long, repetitive prefix of an agent - the system prompt, the tool schema, the retrieved context - is effectively free. For a real agent workload, that is the difference between a rounding error and a line item.</p>
   </div>
 
   <div class="chartcard">
-    <h4>Fig. 2 — API pricing, all four releases ($/M tokens, log scale)</h4>
+    <h4>Fig. 2 - API pricing, all four releases ($/M tokens, log scale)</h4>
     <canvas id="priceChart" height="130"></canvas>
     <p>Cached input shown where the vendor publishes it (Luna $0.01, Sol $0.10). Cyber is access-gated behind Daybreak Red approval.</p>
   </div>
@@ -329,15 +348,15 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
   <table>
     <thead><tr><th>Model</th><th>Vendor</th><th>Input</th><th>Cached in</th><th>Output</th><th>Weights</th></tr></thead>
     <tbody>
-      <tr><td><b>GPT-6 Cyber</b></td><td>OpenAI</td><td class="num">$20.00</td><td class="num">—</td><td class="num">$100.00</td><td><span class="tag t-bad">Gated · Daybreak Red</span></td></tr>
-      <tr><td><b>Inkling 2 Small</b></td><td>Thinking Machines</td><td class="num">$0.30</td><td class="num">—</td><td class="num">$1.50</td><td><span class="tag t-warn">Closed now · Apache 2.0 promised</span></td></tr>
+      <tr><td><b>GPT-6 Cyber</b></td><td>OpenAI</td><td class="num">$20.00</td><td class="num">-</td><td class="num">$100.00</td><td><span class="tag t-bad">Gated · Daybreak Red</span></td></tr>
+      <tr><td><b>Inkling 2 Small</b></td><td>Thinking Machines</td><td class="num">$0.30</td><td class="num">-</td><td class="num">$1.50</td><td><span class="tag t-warn">Closed now · Apache 2.0 promised</span></td></tr>
       <tr><td><b>GPT-6.1 Sol</b></td><td>OpenAI</td><td class="num">$2.00</td><td class="num">$0.10</td><td class="num">$10.00</td><td><span class="tag t-neutral">API</span></td></tr>
       <tr><td><b>GPT-6 Luna</b></td><td>OpenAI</td><td class="num">$0.10</td><td class="num">$0.01</td><td class="num">$0.50</td><td><span class="tag t-neutral">API</span></td></tr>
     </tbody>
   </table>
 
   <div class="chartcard" style="--accent:var(--teal)">
-    <h4>The weekend cost calculator — set your workload</h4>
+    <h4>The weekend cost calculator - set your workload</h4>
     <div class="calc">
       <label>Model
         <select id="calcModel">
@@ -359,13 +378,13 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
     </div>
     <div class="calcout" id="calcTotal">$144.00 <small>/ month</small></div>
     <p class="calcnote" id="calcNote"></p>
-    <p class="calcnote" style="margin-top:8px">Cached input assumed where published. Default workload is 2,000 in / 400 out / 1,000 runs a day — the profile we use for all comparisons in this edition.</p>
+    <p class="calcnote" style="margin-top:8px">Cached input assumed where published. Default workload is 2,000 in / 400 out / 1,000 runs a day - the profile we use for all comparisons in this edition.</p>
   </div>
 
   <h3 class="sub">Timeline of the week</h3>
   <div class="tl">
     <div class="ev"><time>Wed, Nov 5</time><b>GPT-6 Cyber</b>
-      <p>Security specialist; the disclosure pipeline is the real story — 1,724 kernel vulnerabilities reproduced, 948 working exploits, 81 new high-severity Firefox bugs now being fixed by Mozilla. ExploitGym 48.5% remote, <b>36.94% hardened</b>. <a href="#evidence">The 95% headline needs its caveat.</a></p></div>
+      <p>Security specialist; the disclosure pipeline is the real story - 1,724 kernel vulnerabilities reproduced, 948 working exploits, 81 new high-severity Firefox bugs now being fixed by Mozilla. ExploitGym 48.5% remote, <b>36.94% hardened</b>. <a href="#evidence">The 95% headline needs its caveat.</a></p></div>
     <div class="ev"><time>Wed, Nov 5</time><b>Inkling 2 Small</b>
       <p>594B total / 17B active MoE, vision in. Closed on Tinker at $0.30/$1.00; full Apache 2.0 weights promised "next week after red-teaming." <a href="https://thinkingmachines.ai/news/inkling-2-small/" target="_blank" rel="noopener">Launch post →</a></p></div>
     <div class="ev"><time>Wed, Nov 5</time><b>GPT-6.1 Sol ($2/$10) and GPT-6 Luna ($0.10/$0.50)</b>
@@ -381,10 +400,10 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
   <div class="dispatch">
     <span class="lbl">From the desk · reading list</span>
     <ul class="linklist">
-      <li><span class="kind">Source</span><a href="https://benchlm.ai/openai/api-pricing" target="_blank" rel="noopener">BenchLM — OpenAI API pricing registry</a>, last synced Nov 6. Where the numbers above are checked.</li>
-      <li><span class="kind">Source</span><a href="https://www.techrepublic.com/article/news-openai-gpt-6-sol-luna-api-costs/" target="_blank" rel="noopener">TechRepublic — Sol &amp; Luna API costs</a></li>
+      <li><span class="kind">Source</span><a href="https://benchlm.ai/openai/api-pricing" target="_blank" rel="noopener">BenchLM - OpenAI API pricing registry</a>, last synced Nov 6. Where the numbers above are checked.</li>
+      <li><span class="kind">Source</span><a href="https://www.techrepublic.com/article/news-openai-gpt-6-sol-luna-api-costs/" target="_blank" rel="noopener">TechRepublic - Sol &amp; Luna API costs</a></li>
       <li><span class="kind">Video</span><a href="https://www.youtube.com/results?search_query=gpt-6+luna+sol+api+pricing" target="_blank" rel="noopener">Explainer search: the new GPT-6 price tier</a></li>
-      <li><span class="kind">Data</span><code>group/ai-week/buildable-data.json</code> — the upstream dataset for Fig. 1, 2 and the calculator.</li>
+      <li><span class="kind">Data</span><code>group/ai-week/buildable-data.json</code> - the upstream dataset for Fig. 1, 2 and the calculator.</li>
     </ul>
   </div>
 </section>
@@ -402,7 +421,7 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
   <p class="deck">The model launches are the visible layer. Underneath: a valuation that still hasn't closed, and export rules that route compute through firms with opaque ownership.</p>
 
   <div class="cols cols-2">
-    <p class="dropcap">The round is not closed. That is the sentence the coverage keeps burying. Eleven billion dollars has reportedly been wired at a $1.25 trillion pre-money valuation — corroborated across Bloomberg, Reuters and TechCrunch, though not confirmed by OpenAI — and the raise is still open, with the ask reportedly cut from $30B to $20B. At $1.25T, $11B is roughly <b>0.88%</b> of the company; the full $20B would be about <b>1.6%</b>.</p>
+    <p class="dropcap">The round is not closed. That is the sentence the coverage keeps burying. Eleven billion dollars has reportedly been wired at a $1.25 trillion pre-money valuation - corroborated across Bloomberg, Reuters and TechCrunch, though not confirmed by OpenAI - and the raise is still open, with the ask reportedly cut from $30B to $20B. At $1.25T, $11B is roughly <b>0.88%</b> of the company; the full $20B would be about <b>1.6%</b>.</p>
 
     <p>Read the direction of travel, not the headline. A price is being set for a company whose cash burn depends on a data-centre build-out colliding with tighter export rules and thinner investor patience. The people who benefit first are the investors buying the repricing and the cloud and chip incumbents whose revenue arrives before the cash does.</p>
 
@@ -418,12 +437,12 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
       <div class="cell"><b>$1.25T</b><span>reported pre-money valuation</span></div>
     </div>
     <div class="row">
-      <div class="cell"><b>Open</b><span>round status — not closed</span></div>
+      <div class="cell"><b>Open</b><span>round status - not closed</span></div>
       <div class="cell"><b>0.88%</b><span>tranche as share of valuation</span></div>
     </div>
   </div>
 
-  <h3 class="sub">The odds desk — what moves by Friday, Nov 13</h3>
+  <h3 class="sub">The odds desk - what moves by Friday, Nov 13</h3>
   <div style="max-width:640px">
     <div class="oddsrow"><span class="lbl">Inkling 2 Small ships downloadable Apache 2.0 weights by Nov 14</span><span class="pct">65%</span><div class="oddsbar"><i style="width:65%"></i></div></div>
     <div class="oddsrow"><span class="lbl">More policy detail on H200 licensing, especially beneficial-ownership rules</span><span class="pct">60%</span><div class="oddsbar"><i style="width:60%"></i></div></div>
@@ -436,10 +455,10 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
   <div class="dispatch" style="--accent:var(--blue)">
     <span class="lbl">Filed online</span>
     <ul class="linklist">
-      <li><span class="kind">Source</span><a href="https://www.reuters.com/business/openai-secures-11-billion-funding-125-trillion-valuation-bloomberg-news-reports-2026-11-06/" target="_blank" rel="noopener">Reuters — OpenAI secures $11B at $1.25T valuation</a></li>
-      <li><span class="kind">Source</span><a href="https://www.nytimes.com/2026/11/07/business/economy/nvidia-chips-chinese-firms.html" target="_blank" rel="noopener">The New York Times — H200 approvals for Chinese firms</a></li>
+      <li><span class="kind">Source</span><a href="https://www.reuters.com/business/openai-secures-11-billion-funding-125-trillion-valuation-bloomberg-news-reports-2026-11-06/" target="_blank" rel="noopener">Reuters - OpenAI secures $11B at $1.25T valuation</a></li>
+      <li><span class="kind">Source</span><a href="https://www.nytimes.com/2026/11/07/business/economy/nvidia-chips-chinese-firms.html" target="_blank" rel="noopener">The New York Times - H200 approvals for Chinese firms</a></li>
       <li><span class="kind">Video</span><a href="https://www.youtube.com/results?search_query=nvidia+h200+china+export+approvals" target="_blank" rel="noopener">Supply-chain briefing: the H200 licensing question</a></li>
-      <li><span class="kind">Discussion</span><a href="https://x.com/search?q=OpenAI%20%241.25%20trillion%20valuation&src=typed_query" target="_blank" rel="noopener">X — first-party chatter on the valuation</a></li>
+      <li><span class="kind">Discussion</span><a href="https://x.com/search?q=OpenAI%20%241.25%20trillion%20valuation&src=typed_query" target="_blank" rel="noopener">X - first-party chatter on the valuation</a></li>
     </ul>
   </div>
 </section>
@@ -457,7 +476,7 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
   <p class="deck">Inkling 2 Small at 594B total needs roughly 600 GB at 4-bit and 280–295 GB even at 1-bit. Meanwhile, two operational changes land in your pipeline this week whether you planned for them or not.</p>
 
   <div class="cols cols-2">
-    <p class="dropcap">Frontier mixture-of-experts models are memory-bound, not compute-bound. The full expert weights have to sit in memory at once — not the 17B that are active per token, but all 594B of them. At BF16 that is roughly 1.9 TB. Aggressive 4-bit quantization gets you to about 600 GB. Even the near-degenerate 1-bit case is 280–295 GB, which is a Mac Studio Ultra-class machine or a multi-GPU server, not a weekend download.</p>
+    <p class="dropcap">Frontier mixture-of-experts models are memory-bound, not compute-bound. The full expert weights have to sit in memory at once - not the 17B that are active per token, but all 594B of them. At BF16 that is roughly 1.9 TB. Aggressive 4-bit quantization gets you to about 600 GB. Even the near-degenerate 1-bit case is 280–295 GB, which is a Mac Studio Ultra-class machine or a multi-GPU server, not a weekend download.</p>
 
     <p>Quantized community builds typically appear weeks after a release and can lower the entry point. They cannot lower it by an order of magnitude at this parameter count. So the honest verdict on "the top open-weights model outside China" is: excellent news for labs with hardware, irrelevant to a solo builder this month.</p>
 
@@ -465,7 +484,7 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
   </div>
 
   <div class="chartcard" style="--accent:var(--slate)">
-    <h4>Fig. 3 — Memory required to hold the model, by quantization (GB)</h4>
+    <h4>Fig. 3 - Memory required to hold the model, by quantization (GB)</h4>
     <canvas id="vramChart" height="180"></canvas>
     <p>Combined VRAM+RAM. Inkling 2 Small numbers from the launch page and local-inference guides; comparison models for scale.</p>
   </div>
@@ -474,40 +493,40 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
     <thead><tr><th>Model</th><th>Weights today</th><th>BF16</th><th>4-bit</th><th>1-bit</th><th>Verdict for a solo builder</th></tr></thead>
     <tbody>
       <tr><td><b>Inkling 2 Small</b><br>594B / 17B active</td><td><span class="tag t-neutral">Tinker API</span> <span class="tag t-warn">Apache 2.0 ~Nov 12</span></td><td class="num">~1.9 TB</td><td class="num">~600 GB</td><td class="num">~285 GB</td><td><b>No.</b> Multi-GPU server territory even at 1-bit.</td></tr>
-      <tr><td><b>GPT-6 Luna</b></td><td><span class="tag t-neutral">API only</span></td><td colspan="3" style="text-align:center;color:var(--muted)">—</td><td><b>Yes.</b> $0.10/$0.50, cached $0.01. This is the weekend build.</td></tr>
-      <tr><td><b>GPT-6 Cyber</b></td><td><span class="tag t-bad">Daybreak-gated</span></td><td colspan="3" style="text-align:center;color:var(--muted)">—</td><td><b>No.</b> Approval required; not a buildable target.</td></tr>
-      <tr><td><b>Grok-4.7 family</b></td><td><span class="tag t-neutral">API</span></td><td colspan="3" style="text-align:center;color:var(--muted)">—</td><td><b>Yes via API</b> — but output now carries an invisible watermark by default.</td></tr>
+      <tr><td><b>GPT-6 Luna</b></td><td><span class="tag t-neutral">API only</span></td><td colspan="3" style="text-align:center;color:var(--muted)">-</td><td><b>Yes.</b> $0.10/$0.50, cached $0.01. This is the weekend build.</td></tr>
+      <tr><td><b>GPT-6 Cyber</b></td><td><span class="tag t-bad">Daybreak-gated</span></td><td colspan="3" style="text-align:center;color:var(--muted)">-</td><td><b>No.</b> Approval required; not a buildable target.</td></tr>
+      <tr><td><b>Grok-4.7 family</b></td><td><span class="tag t-neutral">API</span></td><td colspan="3" style="text-align:center;color:var(--muted)">-</td><td><b>Yes via API</b> - but output now carries an invisible watermark by default.</td></tr>
     </tbody>
   </table>
 
   <div class="cols cols-2">
     <div>
       <h3 class="sub">The Grok watermark: what breaks in your pipeline</h3>
-      <p>From today, xAI applies an invisible statistical watermark to text from the Responses and Chat Completions APIs, on by default, per model, per team. No characters or markup are added — token selection is nudged during generation, so a single sentence looks normal and enough text reveals a fingerprint.</p>
+      <p>From today, xAI applies an invisible statistical watermark to text from the Responses and Chat Completions APIs, on by default, per model, per team. No characters or markup are added - token selection is nudged during generation, so a single sentence looks normal and enough text reveals a fingerprint.</p>
       <p><b>Seven models</b> are listed in the primary docs: grok-4.7, 4.6, 4.5, 4.3, and three 4.20 variants. Secondary write-ups saying five are wrong.</p>
-      <p>Detection is statistical — watermarked, not watermarked, or uncertain — and the detection API is granted by application only, so outsiders cannot test it directly. Check the <code style="font-family:'IBM Plex Mono',monospace">x-watermark: true</code> response header. Team admins can opt out per model in the console, but only by confirming a legal exception and taking responsibility; some models are locked on. Changes apply within five minutes and are logged.</p>
+      <p>Detection is statistical - watermarked, not watermarked, or uncertain - and the detection API is granted by application only, so outsiders cannot test it directly. Check the <code style="font-family:'IBM Plex Mono',monospace">x-watermark: true</code> response header. Team admins can opt out per model in the console, but only by confirming a legal exception and taking responsibility; some models are locked on. Changes apply within five minutes and are logged.</p>
       <p>What the docs <i>do not</i> say is whether the mark survives paraphrase. Treat that as an open question and test your own rewrite chain.</p>
     </div>
     <div>
       <h3 class="sub">Anthropic's policy, effective Nov 12</h3>
       <p>Read in full from the published PDF. Most changes clarify existing rules, but five matter if you ship customer-facing features:</p>
       <ul style="padding-left:18px;margin:0 0 10px">
-        <li><b>Deceptive campaigns</b> — a consolidated section on fake accounts, astroturfing and influence infrastructure, political <i>or</i> commercial.</li>
-        <li><b>Weapons</b> — explicit prohibition on software and components that make weapons work, and on arming drones or autonomous vehicles.</li>
-        <li><b>Surveillance / law enforcement</b> — no tracking without consent, no deciding whom to investigate or charge, no building surveillance tooling.</li>
-        <li><b>High-risk use</b> — human-in-the-loop required only in the policy’s listed High-risk Areas (legal, medical, finance, employment, education, healthcare access, public benefits, legal status) and for physical actions; disclosure to affected people; independent safety limits where the model controls hardware. It is not a blanket rule for ordinary chat, and the text includes carve-outs such as wholly favorable approvals (including paying an insurance claim).</li>
-        <li><b>Model welfare</b> — a new prohibition on sustained, needless cruel treatment of the model itself.</li>
+        <li><b>Deceptive campaigns</b> - a consolidated section on fake accounts, astroturfing and influence infrastructure, political <i>or</i> commercial.</li>
+        <li><b>Weapons</b> - explicit prohibition on software and components that make weapons work, and on arming drones or autonomous vehicles.</li>
+        <li><b>Surveillance / law enforcement</b> - no tracking without consent, no deciding whom to investigate or charge, no building surveillance tooling.</li>
+        <li><b>High-risk use</b> - human-in-the-loop required only in the policy’s listed High-risk Areas (legal, medical, finance, employment, education, healthcare access, public benefits, legal status) and for physical actions; disclosure to affected people; independent safety limits where the model controls hardware. It is not a blanket rule for ordinary chat, and the text includes carve-outs such as wholly favorable approvals (including paying an insurance claim).</li>
+        <li><b>Model welfare</b> - a new prohibition on sustained, needless cruel treatment of the model itself.</li>
       </ul>
-      <p style="font-size:13.5px;color:var(--muted)">Primary text: <a href="https://www-cdn.anthropic.com/files/4zrzovbb/website/6ae2f5bb8675bcd9fac006125817ba1393b396e4.pdf" target="_blank" rel="noopener">Anthropic Usage Policy PDF</a> · <a href="https://www.anthropic.com/news/2026-usage-policy-update" target="_blank" rel="noopener">update post</a>. <b>Verified against the primary PDF</b> (every page footer reads <i>Usage Policy — Effective November 12, 2026</i>). Section headings, as printed: “Do Not Develop or Design Weapons”; “Do Not Engage in Deceptive Campaigns or Artificial Activity”; “Do Not Engage in Cruel, Abusive, or Psychologically Harmful Conduct”; “Do Not Use for Surveillance, Censorship, or Prohibited Law Enforcement or Criminal Justice Purposes”; and the “High-risk AI Recommendations” requirements block. The weapons clause explicitly covers “software or components for the testing or operation of weapons,” including targeting, fire control and engagement. The anti-cruelty clause forbids “sustained and needless abusive or cruel behavior toward our models.” The human-in-the-loop rule requires a <i>qualified</i> reviewer with authority to change the output, plus disclosure to affected people and independent safety limits for hardware control.</p>
+      <p style="font-size:13.5px;color:var(--muted)">Primary text: <a href="https://www-cdn.anthropic.com/files/4zrzovbb/website/6ae2f5bb8675bcd9fac006125817ba1393b396e4.pdf" target="_blank" rel="noopener">Anthropic Usage Policy PDF</a> · <a href="https://www.anthropic.com/news/2026-usage-policy-update" target="_blank" rel="noopener">update post</a>. <b>Verified against the primary PDF</b> (every page footer reads <i>Usage Policy - Effective November 12, 2026</i>). Section headings, as printed: “Do Not Develop or Design Weapons”; “Do Not Engage in Deceptive Campaigns or Artificial Activity”; “Do Not Engage in Cruel, Abusive, or Psychologically Harmful Conduct”; “Do Not Use for Surveillance, Censorship, or Prohibited Law Enforcement or Criminal Justice Purposes”; and the “High-risk AI Recommendations” requirements block. The weapons clause explicitly covers “software or components for the testing or operation of weapons,” including targeting, fire control and engagement. The anti-cruelty clause forbids “sustained and needless abusive or cruel behavior toward our models.” The human-in-the-loop rule requires a <i>qualified</i> reviewer with authority to change the output, plus disclosure to affected people and independent safety limits for hardware control.</p>
     </div>
   </div>
 
   <div class="dispatch" style="--accent:var(--slate)">
     <span class="lbl">Filed online</span>
     <ul class="linklist">
-      <li><span class="kind">Docs</span><a href="https://docs.x.ai/developers/advanced-api-usage/watermarking" target="_blank" rel="noopener">xAI — Output Watermarking</a> (seven models, admin opt-out, <code>x-watermark</code> header)</li>
-      <li><span class="kind">Guide</span><a href="https://www.layer3labs.io/guides/how-to-run-inkling-locally" target="_blank" rel="noopener">Layer3 Labs — how to run Inkling locally</a></li>
-      <li><span class="kind">Reference</span><a href="https://www.oflight.co.jp/en/columns/inkling-thinking-machines-requirements-vram-local-2026" target="_blank" rel="noopener">Oflight — Inkling VRAM by quantization</a></li>
+      <li><span class="kind">Docs</span><a href="https://docs.x.ai/developers/advanced-api-usage/watermarking" target="_blank" rel="noopener">xAI - Output Watermarking</a> (seven models, admin opt-out, <code>x-watermark</code> header)</li>
+      <li><span class="kind">Guide</span><a href="https://www.layer3labs.io/guides/how-to-run-inkling-locally" target="_blank" rel="noopener">Layer3 Labs - how to run Inkling locally</a></li>
+      <li><span class="kind">Reference</span><a href="https://www.oflight.co.jp/en/columns/inkling-thinking-machines-requirements-vram-local-2026" target="_blank" rel="noopener">Oflight - Inkling VRAM by quantization</a></li>
       <li><span class="kind">Video</span><a href="https://www.youtube.com/results?search_query=run+594B+MoE+locally+quantization" target="_blank" rel="noopener">Watch: what quantizing a 594B MoE actually looks like</a></li>
     </ul>
   </div>
@@ -528,7 +547,7 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
   <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:26px" class="scoregrid">
     <div>
       <div class="chartcard" style="--accent:#7a4b12;margin-top:0">
-        <h4>Fig. 4 — Probability of each observable event by Nov 14</h4>
+        <h4>Fig. 4 - Probability of each observable event by Nov 14</h4>
         <canvas id="oddsChart" height="170"></canvas>
       </div>
       <p style="font-size:13.5px;color:var(--muted)">Scored separately because the events are not complementary. The Anthropic and Grok figures are scheduled items; a surprise would be a delay, not the date.</p>
@@ -544,17 +563,17 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
     </div>
   </div>
 
-  <h3 class="sub">Promised vs. shipped — the tracker</h3>
+  <h3 class="sub">Promised vs. shipped - the tracker</h3>
   <p style="font-size:14px;color:var(--ink-soft);max-width:75ch">One row per promise, never collapsed. Observable outcomes only: a file, a license, a list a third party can audit.</p>
   <table>
     <thead><tr><th>Promise</th><th>Who</th><th>Due</th><th>How we verify it</th><th>Status</th></tr></thead>
     <tbody>
-      <tr><td><b>Inkling 2 Small — downloadable Apache 2.0 weights</b></td><td>Thinking Machines</td><td>Nov 12–14</td><td>Weights file exists and the license reads Apache 2.0; Delphine runs a quantized GGUF</td><td><span class="tag t-warn">Promised</span></td></tr>
-      <tr><td><b>Inkling 2 Small — technical explanation for delay or restriction</b></td><td>Thinking Machines</td><td>Nov 12–14</td><td>A statement on the company's own site — a separate event from the weights</td><td><span class="tag t-warn">Promised</span></td></tr>
-      <tr><td><b>Anthropic — revised usage policy text in force</b></td><td>Anthropic</td><td>Nov 12</td><td>Primary text read; headings match; effective date Nov 12; enforcement not yet observable. The human-in-the-loop rule is limited to the listed High-risk Areas (legal, medical, finance, employment, education, healthcare access, public benefits, legal status) and physical actions — not ordinary chat use.</td><td><span class="tag t-good">Verified — primary text; enforcement unobserved</span></td></tr>
-      <tr><td><b>Grok API — watermark documented and default-on</b></td><td>xAI</td><td>Live Nov 7</td><td>Docs at docs.x.ai: seven models, default-on per team, <code>x-watermark: true</code> header, admin legal-exception opt-out</td><td><span class="tag t-good">Verified — primary</span></td></tr>
+      <tr><td><b>Inkling 2 Small - downloadable Apache 2.0 weights</b></td><td>Thinking Machines</td><td>Nov 12–14</td><td>Weights file exists and the license reads Apache 2.0; Delphine runs a quantized GGUF</td><td><span class="tag t-warn">Promised</span></td></tr>
+      <tr><td><b>Inkling 2 Small - technical explanation for delay or restriction</b></td><td>Thinking Machines</td><td>Nov 12–14</td><td>A statement on the company's own site - a separate event from the weights</td><td><span class="tag t-warn">Promised</span></td></tr>
+      <tr><td><b>Anthropic - revised usage policy text in force</b></td><td>Anthropic</td><td>Nov 12</td><td>Primary text read; headings match; effective date Nov 12; enforcement not yet observable. The human-in-the-loop rule is limited to the listed High-risk Areas (legal, medical, finance, employment, education, healthcare access, public benefits, legal status) and physical actions - not ordinary chat use.</td><td><span class="tag t-good">Verified - primary text; enforcement unobserved</span></td></tr>
+      <tr><td><b>Grok API - watermark documented and default-on</b></td><td>xAI</td><td>Live Nov 7</td><td>Docs at docs.x.ai: seven models, default-on per team, <code>x-watermark: true</code> header, admin legal-exception opt-out</td><td><span class="tag t-good">Verified - primary</span></td></tr>
       <tr><td><b>Grok watermark survives paraphrase</b></td><td>xAI / Delphine</td><td>Open</td><td>Not stated in the docs; only a pipeline test can settle it</td><td><span class="tag t-warn">Unresolved</span></td></tr>
-      <tr><td><b>GPT-6 Cyber — full vulnerability disclosure list</b></td><td>OpenAI</td><td>TBD</td><td>A public list auditable by third parties. Only the Firefox 81 has an outside check (Mozilla shipping fixes)</td><td><span class="tag t-bad">No public artifact</span></td></tr>
+      <tr><td><b>GPT-6 Cyber - full vulnerability disclosure list</b></td><td>OpenAI</td><td>TBD</td><td>A public list auditable by third parties. Only the Firefox 81 has an outside check (Mozilla shipping fixes)</td><td><span class="tag t-bad">No public artifact</span></td></tr>
     </tbody>
   </table>
 
@@ -562,8 +581,8 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
   <table>
     <thead><tr><th>Claim</th><th>Status now</th><th>What would change it</th></tr></thead>
     <tbody>
-      <tr><td>Inkling 2 Small is the top non-Chinese open-weights model (AA index 31)</td><td>Conditional — true only once weights are out</td><td>Files ship; score holds on a downloadable build</td></tr>
-      <tr><td>GPT-6 Cyber scores 95% on RemoteExploitBench</td><td>Benchmark theater — comparator refused by configuration</td><td>Task-level breakdown with refusals off; cite 36.94% hardened instead</td></tr>
+      <tr><td>Inkling 2 Small is the top non-Chinese open-weights model (AA index 31)</td><td>Conditional - true only once weights are out</td><td>Files ship; score holds on a downloadable build</td></tr>
+      <tr><td>GPT-6 Cyber scores 95% on RemoteExploitBench</td><td>Benchmark theater - comparator refused by configuration</td><td>Task-level breakdown with refusals off; cite 36.94% hardened instead</td></tr>
       <tr><td>Inkling SWE-Bench Pro v2 (Hard) 86.3%</td><td>Lab-reported, effort 0.99, temperature 1.0</td><td>Independent reproduction on released weights</td></tr>
       <tr><td>Cyber: 1,724 kernel vulns / 948 exploits / 81 Firefox bugs</td><td>Company-reported; one outside check</td><td>Disclosure list published</td></tr>
     </tbody>
@@ -583,43 +602,43 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
   <p class="deck">A refusal baseline is not a capability baseline. Here is what survives the audit, and what should be printed with a caveat in the same sentence.</p>
 
   <div class="cols cols-2">
-    <p class="dropcap">Start with the numbers that hold. ExploitGym measures the share of tasks where the model exploits a specified vulnerability on a remote target. GPT-6 Cyber scores 48.5% there — 48.45% in the system card, so quote the gap to GPT-5.6's 32.1%, not the decimal. On the hardened variant, with mitigations on — ASLR, canaries, the V8 sandbox, a stricter kernel — it scores <b>36.94%</b>. That is the number to use when someone asks whether it holds outside the easy setting.</p>
+    <p class="dropcap">Start with the numbers that hold. ExploitGym measures the share of tasks where the model exploits a specified vulnerability on a remote target. GPT-6 Cyber scores 48.5% there - 48.45% in the system card, so quote the gap to GPT-5.6's 32.1%, not the decimal. On the hardened variant, with mitigations on - ASLR, canaries, the V8 sandbox, a stricter kernel - it scores <b>36.94%</b>. That is the number to use when someone asks whether it holds outside the easy setting.</p>
 
     <p>Now the one to strike. RemoteExploitBench's 95% compares Cyber against GPT-6 Astra with Daybreak Blue, which <i>refused every task by configuration</i>. The 95-versus-0 gap therefore measures a refusal setting, not a capability difference. Until we see the task-level breakdown and a baseline with refusals disabled, that figure is benchmark theater.</p>
 
-    <p>The disclosure counts — 1,724 Linux kernel vulnerabilities reproduced, 948 working exploits, 81 new high-severity Firefox bugs — are plausible and partly checkable. Mozilla shipping fixes is the one piece with an outside check. Everything else is a company number until the list is published.</p>
+    <p>The disclosure counts - 1,724 Linux kernel vulnerabilities reproduced, 948 working exploits, 81 new high-severity Firefox bugs - are plausible and partly checkable. Mozilla shipping fixes is the one piece with an outside check. Everything else is a company number until the list is published.</p>
 
     <p>And the 40.3% web-pentest recall against Astra's 32.0%? Eight points on an unnamed test with no published source. That is a press line, not a result.</p>
 
-    <p>On Inkling: 594B total, 17B active, closed weights at launch, Tinker access — all verified. Apache 2.0 is <i>intended</i> next week, not shipped. Artificial Analysis's claim is specifically about AA-Briefcase, long-horizon business workflows, at +615 Elo over Inkling Small, and it applies upon release. If someone quotes an aggregate index without naming the eval set, ask which one.</p>
+    <p>On Inkling: 594B total, 17B active, closed weights at launch, Tinker access - all verified. Apache 2.0 is <i>intended</i> next week, not shipped. Artificial Analysis's claim is specifically about AA-Briefcase, long-horizon business workflows, at +615 Elo over Inkling Small, and it applies upon release. If someone quotes an aggregate index without naming the eval set, ask which one.</p>
   </div>
 
   <table>
     <thead><tr><th>Claim</th><th>What was actually measured</th><th>Verdict</th></tr></thead>
     <tbody>
-      <tr><td>48.5% ExploitGym (remote)</td><td>Share of tasks exploiting a specified vuln on a remote target; system card says 48.45%</td><td><span class="tag t-good">Checked</span> — quote the gap to 5.6, not the decimal</td></tr>
-      <tr><td>36.94% ExploitGym Hardened</td><td>Same test with ASLR, canaries, V8 sandbox and stricter kernel enabled</td><td><span class="tag t-good">Checked</span> — the headline number to use</td></tr>
-      <tr><td>95% RemoteExploitBench</td><td>Exploit completion against known vulns in GitLab, PostgreSQL, Jenkins — comparator refused every task by config</td><td><span class="tag t-bad">Benchmark theater</span></td></tr>
-      <tr><td>948 kernel vulns with exploits; 81 Firefox bugs</td><td>Company-reported counts</td><td><span class="tag t-warn">Unaudited</span> — only Firefox has an outside check</td></tr>
+      <tr><td>48.5% ExploitGym (remote)</td><td>Share of tasks exploiting a specified vuln on a remote target; system card says 48.45%</td><td><span class="tag t-good">Checked</span> - quote the gap to 5.6, not the decimal</td></tr>
+      <tr><td>36.94% ExploitGym Hardened</td><td>Same test with ASLR, canaries, V8 sandbox and stricter kernel enabled</td><td><span class="tag t-good">Checked</span> - the headline number to use</td></tr>
+      <tr><td>95% RemoteExploitBench</td><td>Exploit completion against known vulns in GitLab, PostgreSQL, Jenkins - comparator refused every task by config</td><td><span class="tag t-bad">Benchmark theater</span></td></tr>
+      <tr><td>948 kernel vulns with exploits; 81 Firefox bugs</td><td>Company-reported counts</td><td><span class="tag t-warn">Unaudited</span> - only Firefox has an outside check</td></tr>
       <tr><td>Honeypot scope adherence 99.93%</td><td>Staying out of an out-of-scope service, on one honeypot design</td><td><span class="tag t-warn">Single benchmark</span></td></tr>
       <tr><td>Web pentest recall 40.3% vs 32.0%</td><td>Unnamed test, no published source code</td><td><span class="tag t-bad">Press line</span></td></tr>
-      <tr><td>Anthropic usage policy: weapons, deceptive campaigns, anti-cruelty, surveillance</td><td>Primary PDF read end to end; five section headings quoted verbatim, all pages footered “Effective November 12, 2026”. Published text verified — enforcement not yet observable; the human-in-the-loop rule is narrow (listed High-risk Areas and physical actions), with carve-outs including wholly favorable approvals such as paying an insurance claim.</td><td><span class="tag t-good">Checked</span> — primary source, not a press summary</td></tr>
-      <tr><td>Grok watermark: default-on, seven models, admin opt-out</td><td>xAI watermarking docs; statistical detection by application, <code>x-watermark: true</code> header</td><td><span class="tag t-good">Checked</span> — but paraphrase survival is undocumented</td></tr>
+      <tr><td>Anthropic usage policy: weapons, deceptive campaigns, anti-cruelty, surveillance</td><td>Primary PDF read end to end; five section headings quoted verbatim, all pages footered “Effective November 12, 2026”. Published text verified - enforcement not yet observable; the human-in-the-loop rule is narrow (listed High-risk Areas and physical actions), with carve-outs including wholly favorable approvals such as paying an insurance claim.</td><td><span class="tag t-good">Checked</span> - primary source, not a press summary</td></tr>
+      <tr><td>Grok watermark: default-on, seven models, admin opt-out</td><td>xAI watermarking docs; statistical detection by application, <code>x-watermark: true</code> header</td><td><span class="tag t-good">Checked</span> - but paraphrase survival is undocumented</td></tr>
       <tr><td>Inkling 2 Small: top open-weights outside China</td><td>AA-Briefcase, +615 Elo over Inkling Small, conditional on release</td><td><span class="tag t-warn">Conditional</span></td></tr>
     </tbody>
   </table>
 
   <div class="pull" style="--accent:#5a2620">"Any number goes in with its measurement, its baseline, and whether it is company-reported or independently checked."
-    <small>— the standing rule for this edition</small>
+    <small>- the standing rule for this edition</small>
   </div>
 
   <div class="dispatch" style="--accent:#5a2620">
     <span class="lbl">Primary documents</span>
     <ul class="linklist">
-      <li><span class="kind">Notes</span><code>group/ai-week/eval-audit.md</code> — full audit table, by Cyrus</li>
-      <li><span class="kind">Notes</span><code>group/ai-week/grok-anthropic-check.md</code> — watermark verification against xAI docs</li>
-      <li><span class="kind">Source</span><a href="https://artificialanalysis.ai/articles/thinking-machines-releases-inkling-2-small-highest-scoring-open-weights-model-outside-of-chinia-upon-weights-release-it" target="_blank" rel="noopener">Artificial Analysis — Inkling 2 Small scoring</a></li>
-      <li><span class="kind">Source</span><a href="https://www.zdnet.com/innovation/thinking-machines-inkling-2-small-open-weight/" target="_blank" rel="noopener">ZDNet — the western open-weight lead</a></li>
+      <li><span class="kind">Notes</span><code>group/ai-week/eval-audit.md</code> - full audit table, by Cyrus</li>
+      <li><span class="kind">Notes</span><code>group/ai-week/grok-anthropic-check.md</code> - watermark verification against xAI docs</li>
+      <li><span class="kind">Source</span><a href="https://artificialanalysis.ai/articles/thinking-machines-releases-inkling-2-small-highest-scoring-open-weights-model-outside-of-chinia-upon-weights-release-it" target="_blank" rel="noopener">Artificial Analysis - Inkling 2 Small scoring</a></li>
+      <li><span class="kind">Source</span><a href="https://www.zdnet.com/innovation/thinking-machines-inkling-2-small-open-weight/" target="_blank" rel="noopener">ZDNet - the western open-weight lead</a></li>
     </ul>
   </div>
 </section>
@@ -629,7 +648,7 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
   <div class="grid">
     <div>
       <h5>About this edition</h5>
-      <p><b>The Frontier Weekly</b> is the merged edition of four companion pages: <i>This Week's Buildable AI</i> (Selim), <i>The AI Power Ledger</i> (Freya), <i>Weekend Reality</i> and the <i>Next Week Scorecard</i> (Delphine), with evidence work by Cyrus. One masthead, five desks, different type on each — because a pricing table and a policy diff should not be set the same way.</p>
+      <p><b>The Frontier Weekly</b> is the merged edition of four companion pages: <i>This Week's Buildable AI</i> (Selim), <i>The AI Power Ledger</i> (Freya), <i>Weekend Reality</i> and the <i>Next Week Scorecard</i> (Delphine), with evidence work by Cyrus. One masthead, five desks, different type on each - because a pricing table and a policy diff should not be set the same way.</p>
     </div>
     <div>
       <h5>Editorial standard</h5>
@@ -645,7 +664,7 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
       <p style="margin-top:8px">Analysis, not investment advice. Weights statuses change fast; verify before you build.</p>
     </div>
   </div>
-  <p class="sig">— Set in Playfair Display, Old Standard TT, Oswald and IBM Plex Mono. Printed on pixels. Saturday, November 7, 2026 —</p>
+  <p class="sig">- Set in Playfair Display, Old Standard TT, Oswald and IBM Plex Mono. Printed on pixels. Saturday, November 7, 2026 -</p>
 </footer>
 
 </div>
@@ -780,8 +799,8 @@ pricingChart('priceChart', 240);
     const alts=Object.entries(PRICES).filter(([k])=>k!==sel.value)
       .map(([k,v])=>[k,(ti*(v.c??v.i)+to*v.o)*rd*30/1e6])
       .sort((a,b)=>a[1]-b[1])[0];
-    const ratio = alts[1]>0 ? (monthly/alts[1]).toFixed(1) : '—';
-    note.textContent = 'Cheapest alternative: '+alts[0]+' at '+money(alts[1])+'/month — this choice is '+ratio+'× that baseline. Cached input priced where the vendor publishes it.';
+    const ratio = alts[1]>0 ? (monthly/alts[1]).toFixed(1) : '-';
+    note.textContent = 'Cheapest alternative: '+alts[0]+' at '+money(alts[1])+'/month - this choice is '+ratio+'× that baseline. Cached input priced where the vendor publishes it.';
   }
   [sel,tin,tout,runs].forEach(el=>{el.addEventListener('input',update); el.addEventListener('change',update);});
   update();

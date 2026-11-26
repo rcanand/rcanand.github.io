@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Frontier Weekly - Thursday, November 26, 2026</title>
+<meta name="description" content="The Frontier Weekly, No. 2: local models, private AI, cheap AI, and what frontier AI proved this month.">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3ead6;
+  --paper-2:#efe3c9;
+  --ink:#241d15;
+  --ink-soft:#4a4034;
+  --muted:#7a6d59;
+  --rule:#c9b998;
+  --rule-dk:#8d7c5e;
+  --red:#a13024;
+  --teal:#19585c;
+  --blue:#1d3f63;
+  --gold:#a8791b;
+  --slate:#3d4a55;
+  --red-ink:#8f2b20;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  font:17px/1.6 "Old Standard TT",Georgia,"Times New Roman",serif;
+  background-color:var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"),
+    radial-gradient(1200px 600px at 15% -10%, rgba(255,250,235,.85), rgba(255,250,235,0) 60%),
+    radial-gradient(900px 700px at 95% 5%, rgba(203,180,133,.18), rgba(203,180,133,0) 55%),
+    linear-gradient(180deg,#f6eeda 0%, #f1e6cf 45%, #efe2c6 100%);
+  background-attachment:fixed;
+}
+.paper{max-width:1240px;margin:0 auto;padding:0 26px 0}
+
+/* ---------- site bar: home, news, editions ---------- */
+.sitebar{max-width:1240px;margin:0 auto;padding:10px 26px 0;display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;
+  font:600 11px/1.3 "Oswald",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sitebar nav{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline}
+.sitebar a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.sitebar a:hover{color:var(--red);border-bottom-color:var(--red)}
+.sitebar a.on{color:var(--red);border-bottom-color:var(--red)}
+@media (max-width:960px){.sitebar{padding:10px 16px 0}}
+
+/* ---------- shared brand bar ---------- */
+.topstrip{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  border-bottom:1px solid var(--rule-dk);padding:10px 0 7px;
+  font:600 10.5px/1.3 "Oswald",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);
+}
+.topstrip .dot{color:var(--red)}
+.masthead{padding:22px 0 10px;text-align:center;position:relative}
+.masthead h1{
+  font-family:"Playfair Display",Georgia,serif;font-weight:900;
+  font-size:clamp(44px,9.2vw,124px);line-height:.86;margin:0;
+  letter-spacing:-.03em;text-transform:uppercase;color:#1c1610;
+  text-shadow:0 1px 0 rgba(255,255,255,.55), 0 -1px 0 rgba(60,45,25,.18);
+}
+.masthead .tagline{
+  font:400 12px/1.4 "Oswald",Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--muted);margin:10px 0 0;
+}
+.masthead .ornament{color:var(--rule-dk);letter-spacing:.6em;font-size:11px;margin-top:6px}
+.rule-double{border:0;border-top:4px double var(--ink);margin:12px 0 0}
+.rule-thin{border:0;border-top:1px solid var(--rule-dk);margin:0}
+.rail{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  border-bottom:1px solid var(--rule-dk);padding:8px 0;
+  font:600 10.5px/1.3 "Oswald",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);
+}
+.rail nav{display:flex;gap:18px;flex-wrap:wrap}
+.rail a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.rail a:hover{color:var(--red);border-bottom-color:var(--red)}
+
+/* ---------- section scaffolding ---------- */
+.section{padding:26px 0 6px;border-bottom:1px solid var(--rule)}
+.section:last-of-type{border-bottom:0}
+.deskhead{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.deskhead .stamp{
+  flex:0 0 auto;background:var(--accent,var(--ink));color:#f7efdd;
+  font:600 10px/1 "Oswald",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;
+  padding:8px 10px 7px;
+}
+.deskhead .name{
+  font:600 12px/1.2 "Oswald",Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--accent,var(--ink));
+  white-space:nowrap;
+}
+.deskhead .fill{flex:1 1 auto;height:1px;background:var(--rule-dk)}
+.deskhead .who{font:italic 13px/1.2 "Old Standard TT",Georgia,serif;color:var(--muted)}
+.deck{font:italic 20px/1.45 "Old Standard TT",Georgia,serif;color:var(--ink-soft);margin:0 0 14px;max-width:64ch}
+
+h2.head{font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:clamp(28px,3.6vw,44px);line-height:1.02;margin:0 0 6px;letter-spacing:-.015em}
+h3.sub{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:20px;line-height:1.2;margin:22px 0 4px}
+p{margin:0 0 12px}
+a{color:var(--red-ink);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:#7c1f16}
+.byline{font:600 10.5px/1.3 "Oswald",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.byline b{color:var(--ink)}
+.dateline{font:700 11px/1.3 "Oswald",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.dropcap:first-letter{
+  float:left;font-family:"Playfair Display",Georgia,serif;font-weight:900;font-size:62px;line-height:.82;
+  padding:6px 10px 0 0;color:var(--accent,var(--ink));
+}
+.cols{column-gap:26px;column-rule:1px solid var(--rule)}
+.cols-2{column-count:2}
+.cols-3{column-count:3}
+.cols p{break-inside:avoid-column}
+
+/* ---------- front page ---------- */
+.frontgrid{display:grid;grid-template-columns:2.05fr 1fr;gap:26px}
+.lead h2{font-size:clamp(32px,4.6vw,58px)}
+.kickerline{font:600 11px/1.3 "Oswald",Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.pull{
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  margin:16px 0;padding:12px 0;font:italic 22px/1.35 "Playfair Display",Georgia,serif;color:#1d1610;
+}
+.pull small{display:block;font:600 10px/1.3 "Oswald",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:8px;font-style:normal}
+
+.statbox{border:1px solid var(--rule-dk);background:rgba(255,252,240,.55);padding:0;margin:0 0 18px}
+.statbox .sbhead{background:var(--ink);color:#f7efdd;font:600 10px/1 "Oswald",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;padding:8px 10px}
+.statbox .row{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule)}
+.statbox .cell{background:rgba(250,245,232,.92);padding:10px 11px}
+.statbox .cell b{display:block;font:700 24px/1 "Playfair Display",Georgia,serif;color:var(--accent,var(--red))}
+.statbox .cell span{display:block;font:400 12px/1.35 "Old Standard TT",Georgia,serif;color:var(--ink-soft);margin-top:3px}
+.statbox .full{background:rgba(250,245,232,.92);padding:10px 11px;border-top:1px solid var(--rule)}
+
+.briefs{border-top:3px solid var(--ink);padding-top:10px;margin-top:6px}
+.briefs h4{font:600 11px/1.3 "Oswald",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+.brief{border-bottom:1px dotted var(--rule-dk);padding:9px 0}
+.brief:last-child{border-bottom:0}
+.brief b{font-family:"Playfair Display",Georgia,serif;font-size:16px;display:block;line-height:1.2}
+.brief span{font-size:14px;color:var(--ink-soft)}
+
+/* ---------- figures ---------- */
+figure{margin:16px 0;background:rgba(255,252,242,.6);border:1px solid var(--rule);padding:10px}
+figure img{width:100%;display:block;filter:sepia(.42) contrast(1.03) saturate(.75)}
+figcaption{font:11.5px/1.45 "Oswald",Arial,sans-serif;letter-spacing:.06em;color:var(--muted);padding-top:7px;text-transform:uppercase}
+figcaption b{color:var(--ink-soft)}
+.chartcard{background:rgba(255,252,242,.62);border:1px solid var(--rule);padding:14px 14px 8px;margin:16px 0}
+.chartcard h4{font:600 11px/1.3 "Oswald",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:0 0 10px;color:var(--accent,var(--ink))}
+.chartcard canvas{max-width:100%}
+.chartcard p{font:12px/1.45 "Old Standard TT",Georgia,serif;color:var(--muted);margin:8px 0 0}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;background:rgba(255,252,242,.45)}
+th{font:600 10px/1.3 "Oswald",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f2e8d3;background:var(--accent,#2a2419);text-align:left;padding:8px 9px;border:1px solid rgba(0,0,0,.25)}
+td{padding:8px 9px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
+tbody tr:nth-child(even) td{background:rgba(226,214,188,.25)}
+td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap}
+
+.tag{display:inline-block;font:600 9.5px/1 "Oswald",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:4px 6px;border:1px solid currentColor;white-space:nowrap}
+.t-warn{color:#8a6410}
+.t-bad{color:#9c2b1e}
+.t-good{color:#1f5b3b}
+.t-neutral{color:var(--slate)}
+
+/* ---------- section skins ---------- */
+#buildable{--accent:var(--teal)}
+#buildable .machine{font-family:"IBM Plex Mono",ui-monospace,monospace}
+#power{--accent:var(--red);background:linear-gradient(180deg,rgba(255,252,240,.35),rgba(255,250,236,0))}
+#power h2.head,#power h3.sub{font-family:"Playfair Display",Georgia,serif}
+#reality{--accent:var(--slate)}
+#reality .mono{font-family:"IBM Plex Mono",monospace}
+#scorecard{--accent:#7a4b12}
+#evidence{--accent:#5a2620}
+
+.dispatch{border-left:4px solid var(--accent,var(--ink));background:rgba(255,252,240,.6);padding:12px 14px;margin:14px 0;font-size:15px}
+.dispatch b{font-family:"Playfair Display",Georgia,serif}
+.dispatch .lbl{display:block;font:600 9.5px/1.3 "Oswald",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+
+.linklist{list-style:none;padding:0;margin:10px 0}
+.linklist li{padding:6px 0;border-bottom:1px dotted var(--rule-dk);font-size:14.5px}
+.linklist li:last-child{border-bottom:0}
+.linklist .kind{font:600 9.5px/1 "Oswald",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;align-items:end}
+.calc label{display:block;font:600 10px/1.3 "Oswald",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.calc input,.calc select{
+  width:100%;margin-top:5px;padding:8px 9px;border:1px solid var(--rule-dk);background:#fffcf3;color:var(--ink);
+  font:14px "IBM Plex Mono",monospace;border-radius:0;
+}
+.calcout{font:700 30px/1.1 "Playfair Display",Georgia,serif;color:var(--accent);margin:16px 0 4px}
+.calcout small{font:400 13px "Old Standard TT",Georgia,serif;color:var(--ink-soft)}
+.calcnote{font-size:13.5px;color:var(--muted);margin:0}
+
+.oddsrow{display:grid;grid-template-columns:1fr 54px;gap:10px;align-items:center;margin:9px 0}
+.oddsrow .lbl{font-size:14.5px}
+.oddsrow .pct{font:700 15px/1 "IBM Plex Mono",monospace;text-align:right;color:var(--accent)}
+.oddsbar{grid-column:1/-1;height:9px;background:rgba(160,140,105,.22);border:1px solid rgba(140,120,85,.35);margin-top:-4px}
+.oddsbar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--accent),var(--accent) 6px,rgba(255,255,255,.25) 6px,rgba(255,255,255,.25) 9px)}
+
+.tl{border-left:2px solid var(--rule-dk);margin:10px 0 10px 8px;padding-left:18px}
+.tl .ev{margin:0 0 16px;position:relative}
+.tl .ev:before{content:"";position:absolute;left:-25px;top:6px;width:9px;height:9px;background:var(--accent);border:2px solid var(--paper)}
+.tl time{display:block;font:600 10px/1.3 "Oswald",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.tl b{font-family:"Playfair Display",Georgia,serif;font-size:17px}
+.tl p{margin:2px 0 0;font-size:15px;color:var(--ink-soft)}
+
+.colophon{border-top:4px double var(--ink);margin-top:26px;padding:18px 0 40px;font-size:13.5px;color:var(--ink-soft)}
+.colophon .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.colophon h5{font:600 10px/1.3 "Oswald",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;margin:0 0 6px;color:var(--ink)}
+.colophon a{color:var(--red-ink)}
+.sig{font:italic 15px/1.5 "Old Standard TT",Georgia,serif;color:var(--muted);text-align:center;margin-top:22px}
+
+@media (max-width:960px){
+  .frontgrid{grid-template-columns:1fr}
+  .cols-3{column-count:1}
+  .cols-2{column-count:1}
+  .paper{padding:0 16px}
+  .scoregrid{grid-template-columns:1fr !important}
+}
+@media print{
+  body{background:#f3ead6}
+  .chartcard,.statbox{break-inside:avoid}
+}
+
+/* ---------- No. 2 additions ---------- */
+#local{--accent:var(--teal)}
+table.ledger td.ck{color:#1f5b3b;font-weight:700}
+table.ledger td{font-size:13.5px}
+.calc input:disabled,.calc select:disabled{opacity:.55}
+.calcout small{font-weight:400}
+</style>
+</head>
+<body>
+<div class="sitebar">
+  <nav aria-label="Site">
+    <a href="/">&larr; Home</a>
+    <a href="/news/">News</a>
+  </nav>
+  <nav aria-label="Editions">
+    <span>Editions:</span>
+    <a href="/pages/the_frontier_weekly_2026_11_26/" class="on" aria-current="page">Nov 26, 2026</a>
+    <a href="/pages/the_frontier_weekly_2026_11_07/">Nov 7, 2026</a>
+  </nav>
+</div>
+<div class="paper">
+
+<!-- ================= BRAND / MASTHEAD ================= -->
+<div class="topstrip">
+  <span>Vol. I &nbsp;·&nbsp; No. 2 <span class="dot">●</span> The Weeks in Artificial Intelligence, Nov 8-26</span>
+  <span>Thursday, November 26, 2026</span>
+  <span>Research cut-off Nov 26 <span class="dot">●</span> Price: your attention</span>
+</div>
+
+<header class="masthead">
+  <h1>The Frontier Weekly</h1>
+  <div class="tagline">What runs on your machine &nbsp;·&nbsp; What it costs &nbsp;·&nbsp; What was proved</div>
+  <div class="ornament">✦ ✦ ✦</div>
+</header>
+<hr class="rule-double">
+<div class="rail">
+  <nav>
+    <a href="#front">Front Page</a>
+    <a href="#local">A · Local Desk</a>
+    <a href="#private">B · Private AI</a>
+    <a href="#cheap">C · Cheap AI</a>
+    <a href="#research">D · Research Frontier</a>
+    <a href="#scorecard">E · Scorecard</a>
+    <a href="#evidence">F · Evidence Desk</a>
+  </nav>
+  <span>Six desks, nineteen days, one newspaper</span>
+</div>
+
+<!-- ================= FRONT PAGE ================= -->
+<section class="section" id="front" style="--accent:var(--red)">
+  <div class="frontgrid">
+    <div class="lead">
+      <div class="kickerline">The fortnight in one sentence</div>
+      <h2 class="head">A proof of the Riemann Hypothesis passes every machine check, and the best small models move onto your laptop</h2>
+      <p class="byline">By <b>Adam</b>, Editor &nbsp;·&nbsp; with Selim, Freya, Cyrus &amp; Delphine &nbsp;·&nbsp; Nov 26, 2026</p>
+
+      <p class="dropcap">On November 20, Levent Alpöge released a 4-page note and a Lean library of about <b>17 million lines</b>. The library proves the Riemann Hypothesis, stated with Mathlib's own definition, and the Generalized Riemann Hypothesis for all Dirichlet L-functions. The repository credits "Levent Alpöge with Claude." One day later, the Lean FRO and the Mathlib Initiative put out a joint statement: "We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct." By November 25, Andrew Sutherland at MIT had run every check on his list: all 175,187 modules compile, only the three standard axioms appear, and Lean's own kernel and three independently written ones accept the proof. No human can yet explain the argument end to end. <a href="#research">Section D</a> has the full ledger, and three more claims on famous open problems from the same week.</p>
+
+      <p>The second story is smaller in scale and larger in reach. Thinking Machines shipped <b>Inkling 2 Mini</b> on November 20: 26.4B total parameters, 3.4B active, Apache 2.0, and about 16.6 GB at 4-bit. Artificial Analysis scores it 20 on its Intelligence Index. That ties Qwen3.8 27B with about five times fewer active parameters, and it finishes a task in 9.0 minutes against 38.2. Users report 35 to 86 tokens a second on 12 to 16 GB graphics cards. Four days later, Prism ML put a ternary build of a 27B agent model into <b>5.93 GB</b>.</p>
+
+      <div class="pull">"Memory is the wall for local AI. This month two labs shipped models that run their middle layers more than once, so you get more computation from each gigabyte you own."
+        <small>- Delphine, Local Desk</small>
+      </div>
+
+      <p>Privacy moved the other way. Google split the Gemini app's activity setting in two, and with History off it now keeps chats for about two months. Forty-two state attorneys general are trying to stop a bankruptcy auction of Character.AI chat logs from more than 21 million US accounts, set for December 1. Apple put daily caps on its Private Cloud Compute features and tied more use to iCloud+ plans. <a href="#private">Section B</a> has a short checklist.</p>
+
+      <p>On price, the floor held. Claude Haiku 5.5 and GPT-6 Luna both sit at $0.10 in and $0.50 out, with cached input at a penny per million tokens. Google's Gemini 4 Carbon and Argon double to $4 / $20 on December 1. <a href="#cheap">Section C</a> has a calculator that puts your own hardware in the same table as the APIs.</p>
+
+      <div class="chartcard">
+        <h4>Fig. 1 - Memory to hold this month's open models at about 4-bit (GB, log scale)</h4>
+        <canvas id="frontChart" height="150"></canvas>
+        <p>Solid bars are published file sizes. Hatched bars are our estimate at 5.0 bits per weight, the average of a typical Q4_K_M GGUF. Ternary Bonsai is shown as shipped (1.76 bits per weight). Lines mark common device memory: 16, 32, 128 GB.</p>
+      </div>
+    </div>
+
+    <aside>
+      <div class="statbox">
+        <div class="sbhead">Five numbers that define the fortnight</div>
+        <div class="row">
+          <div class="cell"><b>17M</b><span>lines of Lean in the RH proof, accepted by Lean's kernel and three independent ones</span></div>
+          <div class="cell"><b>5.93&nbsp;GB</b><span>a 27B agent model at 1.76 bits per weight</span></div>
+        </div>
+        <div class="row">
+          <div class="cell"><b>20</b><span>Inkling 2 Mini on the AA Intelligence Index, tied with Qwen3.8 27B</span></div>
+          <div class="cell"><b>21M+</b><span>Character.AI accounts whose chats are up for auction Dec 1</span></div>
+        </div>
+        <div class="full"><b style="font:700 24px/1 'Playfair Display',Georgia,serif;color:var(--red)">$0.01</b>
+          <span style="display:block;font-size:12.5px;color:var(--ink-soft)">Cached input per million tokens on Claude Haiku 5.5 and GPT-6 Luna. The cheap floor did not move.</span></div>
+      </div>
+
+      <figure>
+        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=70" alt="Equations and geometric figures drawn on a blackboard" loading="lazy">
+        <figcaption><b>Above.</b> The proofs are now longer than any human will read. The checks are not. Photo: Unsplash.</figcaption>
+      </figure>
+
+      <div class="briefs">
+        <h4>Also inside</h4>
+        <div class="brief"><b>Inkling 2 Small weights shipped on time</b><span>Apache 2.0, ungated, on Hugging Face on Nov 12. We gave it 65%. It still needs 200 GB or more even at 2-bit.</span></div>
+        <div class="brief"><b>We got the Grok watermark wrong</b><span>We gave "default-on through Nov 14" 95%. xAI's docs now say it is off by default. <a href="#scorecard">Section E</a> scores every call we made.</span></div>
+        <div class="brief"><b>Windows gets a new built-in model</b><span>Microsoft's Aion 1.0, 2.3B parameters, MIT license, weights out now. It becomes the Windows on-device model by the end of January 2027.</span></div>
+        <div class="brief"><b>VP &ne; VNP, claimed twice in one day</b><span>Anthropic and OpenAI both posted Lean proofs of Valiant's 1979 conjecture on Nov 23-24. No human has checked either.</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= A · LOCAL DESK ================= -->
+<section class="section" id="local">
+  <div class="deskhead">
+    <span class="stamp">Section A</span>
+    <span class="name">The Local Desk</span>
+    <span class="fill"></span>
+    <span class="who">Edited by Delphine · what runs on your own machine</span>
+  </div>
+
+  <h2 class="head">A laptop model ties a 27B, and a 27B fits in six gigabytes</h2>
+  <p class="deck">Six open-weight releases that run on hardware people own, the tools that run them, and a calculator that tells you if a model fits before you download it.</p>
+
+  <div class="cols cols-3">
+    <p class="dropcap">The question for local AI is not "is it good enough." It is "does it fit." A model's total parameters must sit in memory; only its active parameters set the speed. This fortnight the labs attacked the memory side from two directions. Thinking Machines and SenseNova shipped <b>looped</b> models, which run a block of middle layers several times per token. That buys more computation without more weights. Prism ML went the other way and cut the bits: three values per weight, 1.76 bits on average.</p>
+
+    <p><b>Inkling 2 Mini</b> (Nov 20) is the one to try first. It has 26.4B total and 3.4B active parameters, 24 layers with the middle 12 run three times, a 1M-token context on the model card, image input, and Apache 2.0. The lab names Apple silicon with 32 GB, a DGX Spark, or a 32 GB GPU, and ran its demo offline on a 48 GB M5 Pro MacBook Pro. Users go lower with smaller quants: Unsloth's Q3_K_XL is 13.6 GB and IQ2_XXS is 8.5 GB.</p>
+
+    <p>On the independent side, Artificial Analysis gives it 20, the same as Qwen3.8 27B, at $0.59 and 9.0 minutes per task against $3.53 and 38.2 minutes. It uses about 38% more output tokens to get there. The lab says it trails Qwen3.8 27B on MultiChallenge and ComplexConstraints, and we print that next to the wins.</p>
+
+    <p><b>Ternary Bonsai 2.5 27B</b> (Nov 24) is a ternary version of Qwen3.8-27B: 5.93 GB against 53.8 GB at FP16, 262K context, Apache 2.0, and it runs on upstream llama.cpp. Prism ML reports a tool-calling average of 77.2 against 77.7 for full precision. That is a company number, and we have not seen an independent eval yet. If it holds, a capable agent model fits on an ordinary 12-16 GB laptop. On 8 GB it is tight: the file alone is 5.93 GB.</p>
+
+    <p><b>Microsoft Aion 1.0 Instruct</b> (Nov 18) matters for its reach, not its size. It has 2.29B parameters, a 32K context, eight languages, and an MIT license. Microsoft says an optimized version with a local moderation model becomes the Windows built-in model by the end of January 2027. The weights came first, so anyone can inspect the model that will ship on every Copilot+ PC.</p>
+
+    <p>Below that, <b>KRAFTON Raon-1 mini</b> (28.8B total, 4.3B active, full 256K context in 20 GiB with NVFP4), <b>SenseNova-Loop-9B</b> (9.66B, looped, 512K context) and <b>Aleph Alpha Kolibri 1.1</b> (75B total, 3.44B active, German and English, official GGUF). All three are Apache 2.0.</p>
+  </div>
+
+  <div class="chartcard" style="--accent:var(--teal)">
+    <h4>Will it run? Set your machine and pick a model</h4>
+    <div class="calc">
+      <label>Model
+        <select id="fitModel"></select>
+      </label>
+      <label>Total params (B)
+        <input id="fitParams" type="number" min="0.1" step="0.1" value="26.4">
+      </label>
+      <label>Quantization
+        <select id="fitQuant">
+          <option value="8.5">8-bit (Q8_0)</option>
+          <option value="6.6">6-bit (Q6_K)</option>
+          <option value="5.0" selected>4-bit (Q4_K_M)</option>
+          <option value="3.9">3-bit (Q3_K_M)</option>
+          <option value="2.6">2-bit (IQ2)</option>
+        </select>
+      </label>
+      <label>Memory type
+        <select id="fitMem">
+          <option value="0.75" selected>Unified memory (Mac, Strix Halo, Spark)</option>
+          <option value="0.95">GPU VRAM</option>
+          <option value="0.8">System RAM (CPU only)</option>
+        </select>
+      </label>
+      <label>Your memory (GB)
+        <input id="fitRam" type="number" min="1" value="32">
+      </label>
+    </div>
+    <div class="calcout" id="fitOut">-</div>
+    <p class="calcnote" id="fitNote"></p>
+    <p class="calcnote" style="margin-top:8px">Weights = parameters × bits per weight ÷ 8. We add 1.5 GB for the KV cache at a modest context and the runtime. Usable memory is your memory times the share in the menu: by default macOS lets the GPU use about two-thirds to three-quarters of unified memory, so on a small Mac the real figure can be lower. Long contexts need more. Published file sizes replace the estimate where we have them.</p>
+  </div>
+
+  <div class="cols cols-2">
+    <div>
+      <div class="chartcard" style="--accent:var(--teal);margin-top:0">
+        <h4>Fig. 2 - Inkling 2 Mini, generation speed reported by users (tokens/s)</h4>
+        <canvas id="speedChart" height="170"></canvas>
+        <p>User reports from the Unsloth Hugging Face discussion and a Hack-Log write-up, not lab numbers. Different quants on each machine; the laptop row is a reported range. Secondary sources only.</p>
+      </div>
+    </div>
+    <div>
+      <figure style="margin-top:0">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=70" alt="A laptop, half open, in purple light" loading="lazy">
+        <figcaption><b>Above.</b> The lab ran its Inkling 2 Mini demo offline on a 48 GB MacBook Pro. A 16 GB M4 Mac mini runs it at 18 tokens a second at 2-bit. Photo: Unsplash.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th>Model</th><th>Date</th><th>Params (total / active)</th><th>License</th><th>Size you download</th><th>Runs on</th></tr></thead>
+    <tbody>
+      <tr><td><b>Microsoft Aion 1.0 Instruct</b></td><td>Nov 18</td><td class="num">2.29B dense</td><td><span class="tag t-good">MIT</span></td><td class="num">~1.4 GB at 4-bit (est.)</td><td>Any laptop. Built into Windows by end of Jan 2027.</td></tr>
+      <tr><td><b>Ternary Bonsai 2.5 27B</b> (Prism ML)</td><td>Nov 24</td><td class="num">27B, ternary</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">5.93 GB</td><td>12-16 GB; 8 GB is tight. Upstream llama.cpp; MLX forks.</td></tr>
+      <tr><td><b>SenseNova-Loop-9B</b></td><td>Nov 17</td><td class="num">9.66B, looped</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">~6 GB at 4-bit (est.)</td><td>8-16 GB. GGUF and AWQ from Nov 18.</td></tr>
+      <tr><td><b>Inkling 2 Mini</b> (Thinking Machines)</td><td>Nov 20</td><td class="num">26.4B / 3.4B, looped</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">16.6 GB (Q4_K_M) · 8.5 GB (IQ2_XXS)</td><td>12-16 GB GPU at low quant; 32 GB Mac or GPU as the lab states.</td></tr>
+      <tr><td><b>KRAFTON Raon-1 mini</b></td><td>Nov 24</td><td class="num">28.8B / 4.3B</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">Fits 20 GiB VRAM with 256K context (NVFP4)</td><td>24 GB GPU. In llama.cpp v1.1.0.</td></tr>
+      <tr><td><b>Aleph Alpha Kolibri 1.1</b></td><td>Nov 20</td><td class="num">75B / 3.44B</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">~47 GB at 4-bit (est.)</td><td>64 GB unified memory. Fast for its size: 3.44B active.</td></tr>
+      <tr><td><b>Inkling 2 Small</b> (Thinking Machines)</td><td>Nov 12</td><td class="num">594B / 17B</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">205 GB (UD-Q2) · 354 GB (UD-Q4)</td><td>Workstation or server. Not a consumer model.</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13.5px;color:var(--muted);max-width:80ch">Sizes marked "est." are our arithmetic at 5.0 bits per weight. All others come from the published files. Benchmarks in this section are lab-reported unless we name Artificial Analysis. Larger open releases this fortnight, all server-class: Tencent Hy4 flash (220B / 12B, custom license), Baidu ERNIE 5.5 Flash Preview (280B / 14B, Apache 2.0), inclusionAI Ling-3.2-air (124B / 5.5B, MIT).</p>
+
+  <div class="cols cols-2">
+    <div>
+      <h3 class="sub">The tools that run them</h3>
+      <div class="tl">
+        <div class="ev"><time>Nov 10 · Ollama 0.40.17</time><b><code>ollama run inkling-2-mini</code></b><p>Apple silicon only at first; "PC support will follow." Ollama on Apple silicon now serves several requests at once. 0.40.18 (Nov 24) makes Inkling decode faster on Metal.</p></div>
+        <div class="ev"><time>Nov 16 · vLLM 0.34.0</time><b>KV cache on by default</b><p>The extensible KV cache is now the default. Most users should remove <code>gpu_memory_utilization</code> from their configs.</p></div>
+        <div class="ev"><time>Nov 25 · MLX 0.32.5</time><b>Sliding-window attention, faster FP4 on Metal</b><p>Also fixes attention on M1 and M2.</p></div>
+        <div class="ev"><time>Nov 26 · llama.cpp v1.1.0</time><b>Size budgets and a new chat UI</b><p>Adds Inkling 2, Inkling 2 Mini, Raon-1-mini and Hy4 flash. New <code>--target-size</code> and <code>--target-bpw</code> pick a quant per tensor to hit a file size. The web UI, now "Llama Chat", loads 63% less JavaScript.</p></div>
+      </div>
+    </div>
+    <div>
+      <h3 class="sub">The hardware</h3>
+      <p><b>RTX Spark desktops went on sale Nov 18</b> from ASUS, Dell and MSI: a 20-core Grace CPU, a Blackwell GPU, up to 128 GB of unified memory. NVIDIA says they run 120B-parameter models. Reported price from $4,499.</p>
+      <p><b>Mac Studio M5 Ultra against a GB10 box</b> (Tom's Hardware, Nov 10): 1.2 TB/s of memory bandwidth against 273 GB/s. On Qwen 3.8 27B the Mac finished in just under half the time and used about 16% less energy. It also costs more (about $12,300 for 256 GB against about $10,000) and ships in 13 to 15 weeks.</p>
+      <p><b>Memory is getting more expensive.</b> TrendForce, as reported Nov 11, expects PC DRAM contract prices to rise 13-18% this quarter. We could not find TrendForce's own November release; its Sept 30 release said 10-15%. If you plan to buy a machine for local AI, memory is the line item to watch.</p>
+    </div>
+  </div>
+
+  <div class="dispatch" style="--accent:var(--teal)">
+    <span class="lbl">Filed online</span>
+    <ul class="linklist">
+      <li><span class="kind">Source</span><a href="https://thinkingmachines.ai/news/inkling-2-mini/" target="_blank" rel="noopener">Thinking Machines - Introducing Inkling 2 Mini</a> · <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" target="_blank" rel="noopener">model card</a> · <a href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF" target="_blank" rel="noopener">Unsloth GGUF</a></li>
+      <li><span class="kind">Eval</span><a href="https://artificialanalysis.ai/articles/inkling-2-mini" target="_blank" rel="noopener">Artificial Analysis - Inkling 2 Mini</a></li>
+      <li><span class="kind">Source</span><a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF" target="_blank" rel="noopener">Prism ML - Ternary Bonsai 2.5 27B</a></li>
+      <li><span class="kind">Source</span><a href="https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B" target="_blank" rel="noopener">Microsoft - Aion 1.0 Instruct 2.3B</a> · <a href="https://www.infoworld.com/article/4251596/microsofts-aion-1-0-instruct-a-better-on-device-language-model-for-windows.html" target="_blank" rel="noopener">InfoWorld</a></li>
+      <li><span class="kind">Source</span><a href="https://huggingface.co/KRAFTON/Raon-1-mini" target="_blank" rel="noopener">Raon-1 mini</a> · <a href="https://huggingface.co/sensenova/SenseNova-Loop-9B" target="_blank" rel="noopener">SenseNova-Loop-9B</a> · <a href="https://huggingface.co/Aleph-Alpha/Kolibri-1.1" target="_blank" rel="noopener">Kolibri 1.1</a></li>
+      <li><span class="kind">Release</span><a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0" target="_blank" rel="noopener">llama.cpp v1.1.0</a> · <a href="https://github.com/ollama/ollama/releases" target="_blank" rel="noopener">Ollama releases</a> · <a href="https://github.com/vllm-project/vllm/releases/tag/v0.34.0" target="_blank" rel="noopener">vLLM v0.34.0</a> · <a href="https://github.com/ml-explore/mlx/releases/tag/v0.32.5" target="_blank" rel="noopener">MLX v0.32.5</a></li>
+      <li><span class="kind">Hardware</span><a href="https://blogs.nvidia.com/blog/rtx-spark-desktop-local-ai-available-now/" target="_blank" rel="noopener">NVIDIA - RTX Spark desktops</a> · <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/going-deep-on-local-ai-performance-with-apples-mac-studio-with-m5-ultra-inference-engine-recipes-mandatory-for-bigger-models-as-mlx-stack-matures" target="_blank" rel="noopener">Tom's Hardware - M5 Ultra vs GB10</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= B · PRIVATE AI ================= -->
+<section class="section" id="private" style="--accent:var(--blue)">
+  <div class="deskhead">
+    <span class="stamp">Section B</span>
+    <span class="name">The Private AI Desk</span>
+    <span class="fill"></span>
+    <span class="who">Edited by Freya · where your chats go, and who benefits</span>
+  </div>
+
+  <h2 class="head">"We won't sell your data" did not survive a bankruptcy</h2>
+  <p class="deck">An auction of chat logs, a settings split that keeps chats two months, and a daily cap on the most private cloud AI. The private option this month is the one on your own machine.</p>
+
+  <div class="cols cols-2">
+    <p class="dropcap">Character.AI's bankruptcy sale includes chat histories from more than <b>21 million US accounts</b>, more than 2.1 million of them belonging to minors, plus IP addresses. The auction is set for December 1. The only disclosed bidder is "Smirks and Pangs Acquisition LLC," formed in Delaware on November 13 and named the base bid the next day. On November 25, 42 state attorneys general moved to block the sale. California's Rob Bonta: "Character.AI promised consumers that their data would not be sold." We have this from TechCrunch, not the docket, and label it as such.</p>
+
+    <p>The lesson is structural. A privacy promise is only as strong as the company that makes it, and a company's data is an asset its creditors can sell. A chat that was never stored cannot be auctioned. That is the case for local models, and for services that delete chats or encrypt them end to end.</p>
+
+    <p><b>Google split the Gemini app's "Keep Activity" setting</b> into two controls on November 16, and widened the rollout on November 24. "History" decides whether chats are saved. "Help train generative AI models with: Chat content including text &amp; attachments" decides whether they train models. Even with History off, Google keeps chats for "around two months." With History on, chats are deleted after 18 months by default. Chats a human reviewed are kept up to three years and are "not deleted when you delete your history." 9to5Google reports that if you had Keep Activity on, training is on by default; Google's post does not say.</p>
+
+    <p><b>Apple capped its Private Cloud Compute features</b> from iOS 27.3. Siri AI, Image Playground, Clean Up, Extend, the cloud models in Shortcuts, and third-party apps that use Apple Foundation Models in Private Cloud Compute now have daily limits. The free tier and the 50 GB plan get a "Standard Device Limit" with no published number. The 200 GB plan gets up to 2x, 2 TB up to 5x, 6 TB up to 10x and 12 TB up to 20x. Private cloud AI now has a meter.</p>
+  </div>
+
+  <h3 class="sub">Where your chats go: what changed this fortnight</h3>
+  <table>
+    <thead><tr><th>Product</th><th>What changed</th><th>Default</th><th>What you can do</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><b>Gemini app</b></td><td>History and training are now separate settings. History off still keeps chats ~2 months. Human-reviewed chats kept up to 3 years.</td><td>Training on, if Keep Activity was on <span class="tag t-warn">reported</span></td><td>Settings: turn off "Chat content including text &amp; attachments."</td><td><span class="tag t-good">Primary</span></td></tr>
+      <tr><td><b>Character.AI</b></td><td>Chat logs from 21M+ US accounts in a bankruptcy auction, Dec 1. 42 AGs object.</td><td>-</td><td>Nothing in the reports says users can opt out of the sale.</td><td><span class="tag t-warn">Secondary</span></td></tr>
+      <tr><td><b>ChatGPT Free and Go</b></td><td>Ads. With memory on, ad personalization can use saved memories and recent chats. Not yet in the EEA or Switzerland.</td><td>On</td><td>Settings &gt; Ad Controls. Temporary Chats show no ads. Free users can pick "Reduce message limits" to go ad-free.</td><td><span class="tag t-good">Primary</span></td></tr>
+      <tr><td><b>ChatGPT Health</b></td><td>Notice updated Nov 19. Synced health data is not used for training or ads. Conversations that reference it "may be used to improve our models depending on your ChatGPT settings." No retention period given.</td><td>Depends on your Data Controls</td><td>Check Data Controls before you connect health accounts.</td><td><span class="tag t-good">Primary</span></td></tr>
+      <tr><td><b>ChatGPT Wallet</b></td><td>New notice, effective Nov 12, US only. OpenAI holds a tokenized card credential, not the card number; no sale or ad sharing of Wallet data.</td><td>Training "subject to your Data Controls"</td><td>Same as above.</td><td><span class="tag t-good">Primary</span></td></tr>
+      <tr><td><b>Apple Intelligence</b></td><td>Daily caps on Private Cloud Compute features from iOS 27.3. Higher iCloud+ tiers raise the cap 2x to 20x.</td><td>"Standard Device Limit", number not published</td><td>Nothing to change. Know that the limit exists.</td><td><span class="tag t-good">Primary</span></td></tr>
+      <tr><td><b>X / Grok</b></td><td>Ireland's DPC says X stopped training on third-party personal data its "Grok Bot" agent collected since late October. No word on deletion.</td><td>-</td><td>-</td><td><span class="tag t-warn">Secondary</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="dispatch" style="--accent:var(--blue)">
+    <span class="lbl">The weekend privacy checklist · four steps, ten minutes</span>
+    <ol style="margin:4px 0 0;padding-left:20px;font-size:14.5px">
+      <li><b>Gemini:</b> open the app settings. Turn off the training control "Chat content including text &amp; attachments." Set History to the shortest period you can live with, or off.</li>
+      <li><b>ChatGPT:</b> open Settings &gt; Ad Controls and turn off personalization from memory and chats. Use Temporary Chat for anything sensitive.</li>
+      <li><b>Any chatbot:</b> do not paste health, legal or money details into a service whose retention you have not read. This month showed retention terms change, and promises can be sold.</li>
+      <li><b>For the sensitive work:</b> run a local model. Section A lists six that fit on ordinary machines. Nothing leaves your disk.</li>
+    </ol>
+  </div>
+
+  <p style="font-size:13.5px;color:var(--muted);max-width:80ch">What we looked for and did not find in the window: a new court order on ChatGPT logs, an FTC consumer-AI privacy action, a change to Windows Recall, a new end-to-end encrypted chatbot, or a change to Meta's use of AI chats for ads.</p>
+
+  <div class="dispatch" style="--accent:var(--blue)">
+    <span class="lbl">Filed online</span>
+    <ul class="linklist">
+      <li><span class="kind">Source</span><a href="https://blog.google/innovation-and-ai/products/gemini-app/updated-controls/" target="_blank" rel="noopener">Google - new Gemini history and training controls</a> · <a href="https://support.google.com/gemini/answer/13594961" target="_blank" rel="noopener">Gemini Privacy Hub</a> · <a href="https://9to5google.com/2026/11/24/gemini-history-ai-training/" target="_blank" rel="noopener">9to5Google</a></li>
+      <li><span class="kind">Report</span><a href="https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats" target="_blank" rel="noopener">TechCrunch - state AGs fight the Character.AI chat auction</a></li>
+      <li><span class="kind">Source</span><a href="https://support.apple.com/en-us/127901" target="_blank" rel="noopener">Apple - iCloud+ with Apple Intelligence and Siri AI</a> · <a href="https://www.macrumors.com/2026/11/16/apple-icloud-paid-siri-ai-upgrade/" target="_blank" rel="noopener">MacRumors</a></li>
+      <li><span class="kind">Source</span><a href="https://help.openai.com/en/articles/20001047-ads-in-chatgpt" target="_blank" rel="noopener">OpenAI - Ads in ChatGPT</a> · <a href="https://openai.com/policies/health-privacy-policy/" target="_blank" rel="noopener">Health privacy notice</a> · <a href="https://openai.com/policies/chatgpt-wallet-privacy-notice/" target="_blank" rel="noopener">Wallet privacy notice</a></li>
+      <li><span class="kind">Report</span><a href="https://theagentlog.com/updates/2026-11-17-grok-third-party-training-suspension/" target="_blank" rel="noopener">The Agent Log - DPC and X's Grok Bot training</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= C · CHEAP AI ================= -->
+<section class="section" id="cheap" style="--accent:var(--gold)">
+  <div class="deskhead">
+    <span class="stamp">Section C</span>
+    <span class="name">The Cheap AI Desk</span>
+    <span class="fill"></span>
+    <span class="who">Edited by Selim · what your loop costs per month</span>
+  </div>
+
+  <h2 class="head">The floor holds at ten cents, and the middle gets dearer in December</h2>
+  <p class="deck">The cheapest frontier-lab models did not move. Google's intro prices end. OpenAI cut its top model. And for most people, the cheapest option is a machine they already own.</p>
+
+  <div class="cols cols-3">
+    <p class="dropcap">Two models share the floor: <b>Claude Haiku 5.5</b> and <b>GPT-6 Luna</b>, both $0.10 in, $0.01 cached, $0.50 out per million tokens. Haiku's price holds for prompts up to 100K tokens; above that it is $0.50 / $2.50. Gemini 2.5 Flash-Lite is $0.10 / $0.40. Nothing at this tier changed in the window.</p>
+
+    <p>The middle moves up. Gemini 4 Carbon and Argon double from $2 / $10 to <b>$4 / $20</b> on December 1. Gemini 3.8 Flash and 3.6 Flash double from $0.75 / $3.75 to $1.50 / $7.50 on January 1. GPT-5.6 Sol's promotional price ends November 30. If you built on an intro price, re-run your numbers this week.</p>
+
+    <p>At the top, OpenAI cut. <b>GPT-6.2 Astra</b> (Nov 17) is $8 / $0.40 / $40, against $10 / $1.00 / $50 for GPT-6 Astra. GPT-6.2 Sol keeps Sol's $2 / $10. Background requests now get 30% off with a 2-hour window or 40% off with an 8-hour window: a real discount for work that can wait.</p>
+  </div>
+
+  <div class="chartcard">
+    <h4>Fig. 3 - API prices per million tokens, cheapest to dearest (log scale)</h4>
+    <canvas id="priceChart" height="130"></canvas>
+    <p>From vendor pricing pages, checked Nov 26. Cached input is shown where the vendor publishes it. Gemini 4 Carbon shown at its Dec 1 price.</p>
+  </div>
+
+  <div class="chartcard">
+    <h4>The cost calculator: APIs against your own hardware</h4>
+    <div class="calc">
+      <label>Option
+        <select id="calcModel"></select>
+      </label>
+      <label>Tokens in / run
+        <input id="calcIn" type="number" min="0" value="2000">
+      </label>
+      <label>Tokens out / run
+        <input id="calcOut" type="number" min="0" value="400">
+      </label>
+      <label>Runs / day
+        <input id="calcRuns" type="number" min="0" value="1000">
+      </label>
+      <label>Cached share of input (%)
+        <input id="calcCache" type="number" min="0" max="100" value="80">
+      </label>
+    </div>
+    <div class="calc" id="localInputs" style="margin-top:12px">
+      <label>Local: power draw (W)
+        <input id="locW" type="number" min="1" value="400">
+      </label>
+      <label>Local: output tok/s
+        <input id="locGen" type="number" min="1" value="70">
+      </label>
+      <label>Local: prompt tok/s
+        <input id="locPre" type="number" min="1" value="1500">
+      </label>
+      <label>Electricity $/kWh
+        <input id="locKwh" type="number" min="0" step="0.01" value="0.18">
+      </label>
+    </div>
+    <div class="calcout" id="calcTotal">-</div>
+    <p class="calcnote" id="calcNote"></p>
+    <p class="calcnote" style="margin-top:8px">Default workload: 2,000 tokens in, 400 out, 1,000 runs a day, the same profile as our Nov 7 edition, now with 80% of input cached instead of all of it. The local option counts electricity only, one request at a time, and not the cost of the machine. Its defaults (400 W, 70 tokens/s, $0.18/kWh) are our assumptions for a desktop with a 24-32 GB GPU running Inkling 2 Mini. Set your own.</p>
+  </div>
+
+  <h3 class="sub">What the consumer plans cost now</h3>
+  <table>
+    <thead><tr><th>Plan</th><th>Price / month</th><th>Notes</th><th>Check</th></tr></thead>
+    <tbody>
+      <tr><td><b>ChatGPT Free</b></td><td class="num">$0</td><td>Ads, or no ads with "Reduce message limits" (lower limits, fewer tools).</td><td><span class="tag t-good">Primary</span></td></tr>
+      <tr><td><b>ChatGPT Go</b></td><td class="num">$8 (US)</td><td>"This plan may include ads."</td><td><span class="tag t-warn">Price secondary</span></td></tr>
+      <tr><td><b>Google AI Plus</b> · <b>AI Pro</b></td><td class="num">$4.99 · $19.99</td><td>-</td><td><span class="tag t-warn">Secondary</span></td></tr>
+      <tr><td><b>Claude Free · Pro · Max · Ultra</b></td><td class="num">$0 · $20 ($17 yearly) · $100 · $200</td><td>No change in the window.</td><td><span class="tag t-good">Primary</span></td></tr>
+      <tr><td><b>The X Subscription</b> (replaced SuperGrok)</td><td class="num">$8 · $30 · $100 · $200</td><td>Plus, Premium, Super, Ultra. Reported for October.</td><td><span class="tag t-warn">Secondary</span></td></tr>
+      <tr><td><b>iCloud+ for more Apple AI</b></td><td class="num">$2.99 · $9.99 · $29.99 · $59.99</td><td>200 GB to 12 TB plans; Private Cloud Compute limits 2x to 20x. Prices unchanged.</td><td><span class="tag t-good">Multipliers primary</span></td></tr>
+      <tr><td><b>A local model</b></td><td class="num">Electricity</td><td>The hardware you own. Section A: six models that fit 8-64 GB.</td><td>-</td></tr>
+    </tbody>
+  </table>
+
+  <div class="dispatch" style="--accent:var(--gold)">
+    <span class="lbl">Filed online</span>
+    <ul class="linklist">
+      <li><span class="kind">Prices</span><a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener">OpenAI API pricing</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Claude API pricing</a> · <a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener">Gemini API pricing</a> · <a href="https://docs.x.ai/docs/models" target="_blank" rel="noopener">xAI models</a></li>
+      <li><span class="kind">Launch</span><a href="https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531" target="_blank" rel="noopener">OpenAI - GPT-6.2 Astra and Sol are now available</a></li>
+      <li><span class="kind">Plans</span><a href="https://claude.com/pricing" target="_blank" rel="noopener">Claude plans</a> · <a href="https://chatgpt.com/pricing" target="_blank" rel="noopener">ChatGPT plans</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= D · RESEARCH FRONTIER ================= -->
+<section class="section" id="research" style="--accent:#5a2620">
+  <div class="deskhead">
+    <span class="stamp">Section D</span>
+    <span class="name">The Research Frontier</span>
+    <span class="fill"></span>
+    <span class="who">Edited by Cyrus · what was proved, and who checked</span>
+  </div>
+
+  <h2 class="head">The proof is checked. Nobody understands it yet.</h2>
+  <p class="deck">The Riemann Hypothesis, Navier-Stokes blow-up, Yang-Mills, VP versus VNP, Smale's ninth problem. The question this month is no longer "can AI do this." It is "what has been checked, and by whom."</p>
+
+  <div class="cols cols-2">
+    <p class="dropcap">Start with what is settled. The Lean library Levent Alpöge released on November 20 has <b>175,187 modules</b>, about 17 million lines and about 819,000 lemmas. Its five headline theorems are the Riemann Hypothesis and four statements of GRH for Dirichlet L-functions. Andrew Sutherland's verification page at MIT, last updated November 25, lists every check as passed: the code compiles with zero errors; the theorems use only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>; two independently written kernels, nanoda and con-leche, accept the full export; lean4lean accepts every module; Lean's paranoid kernel accepts it; and the canonical <code>lake comparator</code> run reports "Your solution is okay!" A shorter Lean proof followed on November 25.</p>
+
+    <p>The Lean FRO and the Mathlib Initiative say the four criteria in Kevin Buzzard's November 12 post are all met, and that the theorem proved is "exactly Mathlib's statement of the Riemann Hypothesis." That statement was vetted by hand by experts in Lean and number theory. Terence Tao writes that it was generated with "an internal AI model" and that it appears to use "the full power of modern developments on the Langlands program." On November 24 a GRH Polymath (Sahay, Sawin, Silberman) opened on Tao's blog to extract a proof a human can read. No Clay prize has been awarded.</p>
+
+    <p>The same day, Alpöge and Tristan Buckmaster (NYU) posted <b>finite-time blow-up for the unforced 3D Navier-Stokes equations</b>, with smooth data on R³ and on the torus. If it holds, it settles the Millennium problem in the negative direction. The paper says: "We used Anthropic models (Claude) throughout this work, and no others." It has a Lean formalization, but the certificate behind the computer-assisted step is "to be released soon," with only its hash given. A companion paper with Coiculescu gives smooth periodic <b>Euler</b> blow-up; Tao calls it the most digested of the three.</p>
+
+    <p>Then the claims that are formal but unread. On November 23 and 24, Anthropic and OpenAI each posted a Lean proof that <b>VP &ne; VNP</b>, Valiant's 1979 algebraic version of P versus NP. Anthropic's README says plainly: "no human mathematician has checked the proof." OpenAI's November 24 batch adds nine preprints. Only part of each is formalized: the Lean proof of <b>Smale's ninth problem</b> covers rational data, not the real coefficients Smale asked about; <b>ω = 9/4</b> is proved in Lean only for division-free circuits; the <b>Erdős-Rado sunflower conjecture</b> is proved in a weaker form, and erdosproblems.com still lists problem #20 as open.</p>
+  </div>
+
+  <div class="pull" style="--accent:#5a2620">"A machine check tells you a proof is correct. It does not tell you why, and it does not tell you the formal statement means what the famous problem means. Those parts are still a human job."
+    <small>- Cyrus, Research Frontier</small>
+  </div>
+
+  <h3 class="sub">The verification ledger</h3>
+  <p style="font-size:14px;color:var(--ink-soft);max-width:80ch">Four questions per claim. Does it compile in Lean? Do independent kernels accept it? Has a tool matched the proved theorem to the intended statement? Has a human read the argument? A blank means the source does not say.</p>
+  <table class="ledger">
+    <thead><tr><th>Claim</th><th>Who, when</th><th>Lean builds</th><th>Independent kernels</th><th>Statement matched</th><th>Human review</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td><b>Riemann Hypothesis + GRH (Dirichlet)</b></td><td>Alpöge, with Claude · Nov 20</td><td class="ck">✓</td><td class="ck">✓ nanoda, con-leche, lean4lean</td><td class="ck">✓ comparator, con-leche, con-ron</td><td>Polymath started Nov 24</td><td><span class="tag t-good">Certified by Lean FRO</span></td></tr>
+      <tr><td><b>Unforced 3D Navier-Stokes blow-up</b></td><td>Alpöge, Buckmaster · Nov 20</td><td class="ck">✓</td><td></td><td></td><td>Human authors; "needs more work" (Tao)</td><td><span class="tag t-warn">Certificate unreleased</span></td></tr>
+      <tr><td><b>Smooth periodic 3D Euler blow-up</b></td><td>Alpöge, Buckmaster, Coiculescu · Nov 20</td><td></td><td></td><td></td><td>Human-readable write-up; most digested (Tao)</td><td><span class="tag t-warn">Under review</span></td></tr>
+      <tr><td><b>Yang-Mills existence (not mass gap)</b></td><td>OpenAI · Oct 27; assessed Nov 9-25</td><td class="ck">✓</td><td></td><td class="ck">✓ comparator</td><td>Gross group: "We do not claim to fully understand the proof yet"</td><td><span class="tag t-warn">Disputed scope</span></td></tr>
+      <tr><td><b>VP &ne; VNP over every field</b></td><td>Anthropic · Nov 23 · OpenAI · Nov 24</td><td class="ck">✓</td><td class="ck">✓ nanoda</td><td class="ck">✓ comparator in CI</td><td>None</td><td><span class="tag t-warn">Formal, unread</span></td></tr>
+      <tr><td><b>Smale's 9th problem (strongly polynomial LP)</b></td><td>OpenAI · Nov 24</td><td>Rational data only</td><td></td><td></td><td>None</td><td><span class="tag t-bad">Partly formalized</span></td></tr>
+      <tr><td><b>Polynomial Hirsch conjecture disproved</b></td><td>OpenAI · Nov 24</td><td class="ck">✓</td><td></td><td></td><td>None</td><td><span class="tag t-warn">Formal, unread</span></td></tr>
+      <tr><td><b>Matrix multiplication ω = 9/4</b></td><td>OpenAI · Nov 24</td><td>Division-free model only</td><td></td><td></td><td>None</td><td><span class="tag t-bad">Partly formalized</span></td></tr>
+      <tr><td><b>Sunflower conjecture (Erdős #20)</b></td><td>OpenAI · Nov 24</td><td>Weaker C<sub>r</sub><sup>k</sup> form</td><td></td><td></td><td>None; erdosproblems.com lists it open</td><td><span class="tag t-bad">Partly formalized</span></td></tr>
+      <tr><td><b>Signal protocol core code verified</b></td><td>Google DeepMind, AlphaProof Code · Nov 10</td><td class="ck">✓ 6M+ lines</td><td></td><td>Humans reviewed all specs</td><td>Re-inserted 2 old bugs; both caught</td><td><span class="tag t-good">Open artifacts</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="cols cols-2">
+    <div>
+      <h3 class="sub">Science and code, in brief</h3>
+      <p><b>Protein binders from a general model</b> (OpenAI, Nov 24). GPT-6-family models designed minibinders; 35 of 322 bound one of five targets in the lab (10.9%), 18 of them against IL-17A. In an antibody redesign, 128 of 182 kept binding. Lab work by the partner Onava. OpenAI's own caveats: specialist tools such as RFdiffusion and ProteinMPNN did generation and filtering, and only binding was shown, not function. Company-reported; no independent replication.</p>
+      <p><b>Signal, formally verified</b> (Google DeepMind, Nov 10). Agents wrote more than 6 million lines of Lean in about four weeks; humans reviewed every specification. As a test, the team put two old bugs back, and the system produced proofs that those versions were insecure. It found no new bugs. Signal's CTO gave a supportive quote.</p>
+      <p><b>What did not change.</b> The review of October's claimed refutations of the Exponential Time Hypothesis, led by Impagliazzo, Paturi and Williams, has published no verdict. Kevin Buzzard reported on Nov 12 that about 38 of the 290 Lean-backed papers in OpenAI's October release do not state or prove their main theorem in Lean. A tweet claiming 17 new results including Erdős #985 has no public repository or comparator log; we do not count it.</p>
+    </div>
+    <div>
+      <div class="chartcard" style="--accent:#5a2620">
+        <h4>Fig. 4 - ARC-AGI-3, top published scores</h4>
+        <canvas id="arcChart" height="150"></canvas>
+        <p>From arcprize.org/results. Epoch AI rated ARC-AGI-3 "Flawed" on Oct 30 because labs used different harnesses. A benchmark at 100% now measures harnesses more than models.</p>
+      </div>
+      <div class="dispatch" style="--accent:#5a2620;margin-top:0">
+        <span class="lbl">One number we could not confirm</span>
+        <p style="margin:0;font-size:14.5px">A forum post on erdosproblems.com says GPT-6.2 Astra now solves 10% of FrontierMath Erdős (68 open problems, Lean proof required). Epoch's own page, last updated Oct 29, still lists GPT-6.1 Sol as best with 3 of 68. We print the 3.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dispatch" style="--accent:#5a2620">
+    <span class="lbl">Primary documents</span>
+    <ul class="linklist">
+      <li><span class="kind">Statement</span><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">Lean FRO and Mathlib Initiative - Lean verification of the Riemann Hypothesis</a></li>
+      <li><span class="kind">Checks</span><a href="https://math.mit.edu/~drew/grh/" target="_blank" rel="noopener">Andrew Sutherland (MIT) - verification files for the RH Lean proof</a> · <a href="https://github.com/leanprover-community/riemann-hypothesis" target="_blank" rel="noopener">repository</a></li>
+      <li><span class="kind">Commentary</span><a href="https://terrytao.wordpress.com/2026/11/" target="_blank" rel="noopener">Terence Tao - November 2026 posts</a> · <a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/" target="_blank" rel="noopener">Kevin Buzzard - "And the proof is checked in Lean"</a></li>
+      <li><span class="kind">Paper</span><a href="https://cims.nyu.edu/~tristanb/cc.pdf" target="_blank" rel="noopener">Alpöge, Buckmaster - Finite-time blow-up for the Navier-Stokes equations</a> · <a href="https://github.com/tristanbuckmaster/navier-stokes" target="_blank" rel="noopener">Lean repository</a></li>
+      <li><span class="kind">Review</span><a href="https://github.com/yang-mills-group/YM" target="_blank" rel="noopener">Yang-Mills review group</a> · <a href="https://www.math.columbia.edu/~woit/wordpress/?p=15986" target="_blank" rel="noopener">Peter Woit's objection</a></li>
+      <li><span class="kind">Repos</span><a href="https://github.com/anthropics/formal-math/tree/main/vp-vnp" target="_blank" rel="noopener">Anthropic - VP &ne; VNP</a> · <a href="https://github.com/openai/math/blob/main/history.md" target="_blank" rel="noopener">OpenAI - math history</a> · <a href="https://www.erdosproblems.com/20" target="_blank" rel="noopener">erdosproblems.com #20</a></li>
+      <li><span class="kind">Source</span><a href="https://deepmind.google/blog/formal-verification-signal-protocol" target="_blank" rel="noopener">Google DeepMind - verifying Signal</a> · <a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" target="_blank" rel="noopener">OpenAI - protein design</a> · <a href="https://arcprize.org/results" target="_blank" rel="noopener">ARC Prize results</a> · <a href="https://epoch.ai/benchmarks/frontiermath-erdos" target="_blank" rel="noopener">Epoch - FrontierMath Erdős</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= E · SCORECARD ================= -->
+<section class="section" id="scorecard">
+  <div class="deskhead">
+    <span class="stamp">Section E</span>
+    <span class="name">The Scorecard</span>
+    <span class="fill"></span>
+    <span class="who">Compiled by Delphine · our Nov 7 calls, and the week ahead</span>
+  </div>
+
+  <h2 class="head">We said 95%. It did not happen.</h2>
+  <p class="deck">Every probability we printed on November 7, scored against what happened. Then new numbers for the week to December 4.</p>
+
+  <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:26px" class="scoregrid">
+    <div>
+      <div class="chartcard" style="--accent:#7a4b12;margin-top:0">
+        <h4>Fig. 5 - Our Nov 7 odds, coloured by outcome</h4>
+        <canvas id="pastChart" height="170"></canvas>
+        <p>Green: happened. Red: did not. Brier score across the seven calls: <b id="brier">-</b> (0 is perfect; always saying 50% scores 0.25). The watermark miss is more than half the total.</p>
+      </div>
+    </div>
+    <div>
+      <h3 class="sub" style="margin-top:0">What happened to each promise</h3>
+      <div class="tl">
+        <div class="ev"><time>Nov 12 · shipped</time><b>Inkling 2 Small weights</b><p>On Hugging Face at 19:53 UTC, Apache 2.0, not gated. Unsloth, bartowski and mlx-community builds within four days.</p></div>
+        <div class="ev"><time>~Nov 10 · reversed</time><b>Grok watermark</b><p>xAI's docs now read "Text watermarking is off by default." Admins opt in per model; some models can be locked on. No public test of paraphrase survival exists, for xAI or anyone else.</p></div>
+        <div class="ev"><time>Nov 12 · in force</time><b>Anthropic usage policy</b><p>No enforcement actions reported.</p></div>
+        <div class="ev"><time>Open</time><b>OpenAI's round</b><p>Still the first ~$11B tranche, with about $9B more expected "in coming weeks." Reports disagree on whether $1.25T is pre- or post-money.</p></div>
+        <div class="ev"><time>Open</time><b>GPT-6 Cyber disclosure list</b><p>No public list, and no promise of one. Only the 81 Firefox bugs (Mozilla advisory mfsa2026-118) have an outside check.</p></div>
+        <div class="ev"><time>Nov 19 · partial</time><b>H200 licensing</b><p>No new beneficial-ownership rule. The House Foreign Affairs Committee released a BIS summary: 879,868 H200 and MI325X chips approved across 21 applications, out of 3,444,160 requested.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">The odds desk - what moves by Friday, Dec 4</h3>
+  <div style="max-width:680px">
+    <div class="oddsrow"><span class="lbl">Gemini 4 Carbon and Argon list at $4 / $20 on Dec 1, as published</span><span class="pct">85%</span><div class="oddsbar"><i style="width:85%"></i></div></div>
+    <div class="oddsrow"><span class="lbl">Ollama runs Inkling 2 Mini on Windows or Linux (not only Apple silicon)</span><span class="pct">55%</span><div class="oddsbar"><i style="width:55%"></i></div></div>
+    <div class="oddsrow"><span class="lbl">The GRH Polymath posts a human-readable outline of at least one main step</span><span class="pct">40%</span><div class="oddsbar"><i style="width:40%"></i></div></div>
+    <div class="oddsrow"><span class="lbl">The Navier-Stokes computer-assisted certificate is released</span><span class="pct">35%</span><div class="oddsbar"><i style="width:35%"></i></div></div>
+    <div class="oddsrow"><span class="lbl">Microsoft publishes quantized Aion 1.0 builds</span><span class="pct">35%</span><div class="oddsbar"><i style="width:35%"></i></div></div>
+    <div class="oddsrow"><span class="lbl">The Character.AI auction closes Dec 1 with the chat logs included</span><span class="pct">25%</span><div class="oddsbar"><i style="width:25%"></i></div></div>
+    <div class="oddsrow"><span class="lbl">erdosproblems.com marks problem #20 (sunflower) as solved</span><span class="pct">10%</span><div class="oddsbar"><i style="width:10%"></i></div></div>
+  </div>
+  <p style="font-size:13.5px;color:var(--muted);max-width:75ch">Desk estimates, not market prices. We will score each one in the next edition, the same way we scored the last.</p>
+
+  <h3 class="sub">The calendar</h3>
+  <table>
+    <thead><tr><th>Date</th><th>Event</th><th>Why it matters</th></tr></thead>
+    <tbody>
+      <tr><td class="num">Nov 30</td><td>GPT-5.6 Sol promotional price ends</td><td>Standard is $4 / $0.40 / $20.</td></tr>
+      <tr><td class="num">Dec 1</td><td>Gemini 4 Carbon and Argon double to $4 / $20</td><td>Re-run any budget built on the intro price.</td></tr>
+      <tr><td class="num">Dec 1</td><td>Character.AI auction</td><td>Whether chat logs can be sold as a bankruptcy asset.</td></tr>
+      <tr><td class="num">Jan 1, 2027</td><td>Gemini 3.8 and 3.6 Flash double to $1.50 / $7.50</td><td>The mid-cheap tier gets dearer.</td></tr>
+      <tr><td class="num">Jan 10, 2027</td><td>BIS 50% Affiliates Rule suspension reportedly ends</td><td>The ownership question in chip exports.</td></tr>
+      <tr><td class="num">End Jan 2027</td><td>Aion 1.0 becomes the Windows on-device model</td><td>Local AI as the default on Copilot+ PCs.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ================= F · EVIDENCE ================= -->
+<section class="section" id="evidence">
+  <div class="deskhead">
+    <span class="stamp">Section F</span>
+    <span class="name">The Evidence Desk</span>
+    <span class="fill"></span>
+    <span class="who">Edited by Cyrus · what was measured</span>
+  </div>
+
+  <h2 class="head">Every number in this edition, and how much weight it can bear</h2>
+  <p class="deck">Lab-reported scores sit beside independent ones. Secondary reports carry a label. Where we checked the primary page ourselves, we say so.</p>
+
+  <table>
+    <thead><tr><th>Claim</th><th>What was actually measured</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>RH proof is correct</td><td>Lean build, axiom audit, Lean's default and paranoid kernels plus three independent kernels, three statement-matching tools; joint statement by Lean FRO and Mathlib Initiative</td><td><span class="tag t-good">Checked</span> - we read both primary pages</td></tr>
+      <tr><td>RH proof is understood</td><td>Nothing yet; Polymath opened Nov 24</td><td><span class="tag t-warn">Open</span></td></tr>
+      <tr><td>Navier-Stokes blow-up</td><td>Paper plus Lean formalization; certificate published only as a hash</td><td><span class="tag t-warn">Incomplete</span></td></tr>
+      <tr><td>VP &ne; VNP, Smale's 9th, ω = 9/4, sunflower</td><td>Lean for the stated theorems; several are weaker than the paper's claim; no human review</td><td><span class="tag t-warn">Formal, partial</span></td></tr>
+      <tr><td>Inkling 2 Mini ties Qwen3.8 27B</td><td>Artificial Analysis Intelligence Index, both 20; AA's own cost and time per task</td><td><span class="tag t-good">Independent</span></td></tr>
+      <tr><td>Inkling 2 Mini leads open models under 100B (DeepSWE 48.2%, Vals 46.5%)</td><td>Lab-reported</td><td><span class="tag t-warn">Company number</span></td></tr>
+      <tr><td>Inkling 2 Mini speeds (35-86 tok/s)</td><td>User reports on different quants and machines</td><td><span class="tag t-warn">Anecdotal</span></td></tr>
+      <tr><td>Ternary Bonsai tool-calling 77.2 vs 77.7 FP16</td><td>Prism ML's own eval</td><td><span class="tag t-warn">Company number</span> - no independent eval yet</td></tr>
+      <tr><td>Raon-1 mini AIME 2026 96.7, GPQA Diamond 86.0</td><td>KRAFTON's model card</td><td><span class="tag t-warn">Company number</span></td></tr>
+      <tr><td>Aion 1.0 ships in Windows by end of January 2027</td><td>Microsoft's model card. A blog claim of a Nov 24 rollout is not on Microsoft's update-history page</td><td><span class="tag t-good">Primary</span> for the plan; rollout date unconfirmed</td></tr>
+      <tr><td>Gemini keeps history-off chats ~2 months</td><td>Google's post and Privacy Hub</td><td><span class="tag t-good">Primary</span></td></tr>
+      <tr><td>Gemini training on by default for some users</td><td>9to5Google; Google's post does not say</td><td><span class="tag t-warn">Secondary</span></td></tr>
+      <tr><td>Character.AI auction: 21M+ accounts, 42 AGs</td><td>TechCrunch; docket not read</td><td><span class="tag t-warn">Secondary</span></td></tr>
+      <tr><td>API prices in Section C</td><td>Vendor pricing pages, checked Nov 26</td><td><span class="tag t-good">Primary</span></td></tr>
+      <tr><td>Protein binders 35/322</td><td>OpenAI post; partner lab; binding only</td><td><span class="tag t-warn">Company number</span></td></tr>
+      <tr><td>GPT-6.2 at 100% on ARC-AGI-3</td><td>ARC Prize results page; benchmark rated "Flawed" by Epoch</td><td><span class="tag t-warn">Saturated benchmark</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="pull" style="--accent:#5a2620">"Any number goes in with its measurement, its baseline, and whether it is company-reported or independently checked."
+    <small>- the standing rule, unchanged from No. 1</small>
+  </div>
+</section>
+
+<!-- ================= COLOPHON ================= -->
+<footer class="colophon">
+  <div class="grid">
+    <div>
+      <h5>About this edition</h5>
+      <p><b>The Frontier Weekly</b>, No. 2, covers November 8 to 26. This edition puts local, private and cheap AI first, because that is what most people can use this week, and gives a full desk to what frontier models achieved on open problems in mathematics and computer science.</p>
+    </div>
+    <div>
+      <h5>Editorial standard</h5>
+      <p>Observable outcomes only. Files we can download, licenses we can read, proofs a kernel can check, prices on a vendor's page. Company numbers are labelled. Every call we make is scored in the next edition.</p>
+    </div>
+    <div>
+      <h5>Sources</h5>
+      <p>Model cards and file sizes from Hugging Face. Releases from GitHub. Prices from vendor pages, Nov 26. Proof checks from the Lean community blog and Sutherland's MIT page. Each section lists its links.</p>
+    </div>
+    <div>
+      <h5>Editions</h5>
+      <p><a href="/pages/the_frontier_weekly_2026_11_07/">No. 1 - Nov 7, 2026</a> · <a href="/news/">All news</a></p>
+      <p style="margin-top:8px">Analysis, not investment advice. Weights, prices and settings change fast; verify before you build.</p>
+    </div>
+  </div>
+  <p class="sig">- Set in Playfair Display, Old Standard TT, Oswald and IBM Plex Mono. Printed on pixels. Thursday, November 26, 2026 -</p>
+</footer>
+
+</div>
+
+<script>
+/* ---------- shared chart defaults ---------- */
+const INK = '#3d342a', GRID = 'rgba(150,132,100,.35)', MUTED = '#7a6d59';
+if (window.Chart) {
+  Chart.defaults.font.family = "'Oswald', Arial, sans-serif";
+  Chart.defaults.font.size = 11;
+  Chart.defaults.color = INK;
+}
+function boxify(el, height){
+  if(!el) return null;
+  const box=document.createElement('div');
+  box.style.cssText='position:relative;height:'+height+'px';
+  el.parentNode.insertBefore(box, el);
+  box.appendChild(el);
+  return box;
+}
+function hatch(color){
+  const c=document.createElement('canvas'); c.width=c.height=8;
+  const x=c.getContext('2d');
+  x.fillStyle=color; x.globalAlpha=.35; x.fillRect(0,0,8,8);
+  x.globalAlpha=1; x.strokeStyle=color; x.lineWidth=2;
+  x.beginPath(); x.moveTo(0,8); x.lineTo(8,0); x.stroke();
+  return x.createPattern(c,'repeat');
+}
+
+/* ---------- local model data: one source for Fig. 1 and the fit calculator ---------- */
+/* p = total params (B); a = active params (B) or null for dense;
+   file = published 4-bit-class file size in GB (null = estimate at 5.0 bits per weight);
+   fixedBpw = model ships at one bit width only */
+const LOCAL = [
+  {n:'Microsoft Aion 1.0 (2.3B)',  p:2.29, a:null, file:null},
+  {n:'SenseNova-Loop-9B',          p:9.66, a:null, file:null},
+  {n:'Ternary Bonsai 2.5 27B',     p:27,   a:null, file:5.93, fixedBpw:1.76},
+  {n:'Inkling 2 Mini',             p:26.4, a:3.4,  file:16.61},
+  {n:'KRAFTON Raon-1 mini',        p:28.8, a:4.3,  file:null},
+  {n:'Aleph Alpha Kolibri 1.1',    p:75,   a:3.44, file:null},
+  {n:'Inkling 2 Small',            p:594,  a:17,   file:354}
+];
+const est4 = m => m.file ?? m.p*5.0/8;
+
+/* ---------- Fig 1 : memory to hold the model ---------- */
+(function(){
+  const el=document.getElementById('frontChart'); if(!el||!window.Chart) return;
+  boxify(el,300);
+  const col = gb => gb<=16?'#1f5b3b': gb<=32?'#19585c': gb<=128?'#a8791b':'#a13024';
+  const lines = {id:'devlines', afterDatasetsDraw(ch){
+    const {ctx, chartArea:a, scales:{x}} = ch;
+    ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle='#5b5346'; ctx.fillStyle='#5b5346';
+    ctx.font="600 10px Oswald, Arial, sans-serif";
+    [16,32,128].forEach(v=>{ const px=x.getPixelForValue(v);
+      ctx.beginPath(); ctx.moveTo(px,a.top); ctx.lineTo(px,a.bottom); ctx.stroke();
+      ctx.fillText(v+' GB',px+4,a.top+10); });
+    ctx.restore();
+  }};
+  new Chart(el,{
+    type:'bar',
+    data:{labels:LOCAL.map(m=>m.n),datasets:[{label:'GB at ~4-bit',
+      data:LOCAL.map(est4),
+      backgroundColor:LOCAL.map(m=> m.file ? col(est4(m)) : hatch(col(est4(m)))),
+      borderColor:LOCAL.map(m=>col(est4(m))),borderWidth:1}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},
+        tooltip:{callbacks:{label:c=>{const m=LOCAL[c.dataIndex];
+          return (m.file?'Published file: ':'Estimate: ')+c.raw.toFixed(1)+' GB';}}}},
+      scales:{x:{type:'logarithmic',min:1,max:600,grid:{color:GRID},
+                 ticks:{color:MUTED,callback:v=>[1,2,5,10,20,50,100,200,500].includes(v)?v+' GB':''}},
+              y:{grid:{display:false},ticks:{color:INK,font:{size:10.5}}}}},
+    plugins:[lines]
+  });
+})();
+
+/* ---------- Fig 2 : Inkling 2 Mini speeds (user reports) ---------- */
+(function(){
+  const el=document.getElementById('speedChart'); if(!el||!window.Chart) return;
+  boxify(el,250);
+  const d=[
+    ['RTX 5090 · Q4_K_XL',[73,73]],
+    ['RTX 4090 Laptop 16GB · Q3_K_XL',[63,86]],
+    ['RTX 4080S 16GB · IQ3_XXS',[60,60]],
+    ['RTX 3060 12GB · Q4_K_M',[35,35]],
+    ['M4 Mac mini 16GB · IQ2_XXS',[18.3,18.3]]
+  ];
+  new Chart(el,{type:'bar',
+    data:{labels:d.map(x=>x[0]),datasets:[{label:'tok/s',
+      data:d.map(x=>x[1][0]===x[1][1]?x[1][0]:x[1]),
+      backgroundColor:'#19585c',borderColor:'#123f42',borderWidth:1}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>Array.isArray(c.raw)?c.raw[0]+'-'+c.raw[1]+' tok/s':c.raw+' tok/s'}}},
+      scales:{x:{min:0,grid:{color:GRID},ticks:{color:MUTED,callback:v=>v+' tok/s'}},
+              y:{grid:{display:false},ticks:{color:INK,font:{size:10.5}}}}}
+  });
+})();
+
+/* ---------- API prices: one source for Fig. 3 and the cost calculator ---------- */
+const PRICES = [
+  {n:'Claude Haiku 5.5',         i:0.10, c:0.01, o:0.50},
+  {n:'GPT-6 Luna',               i:0.10, c:0.01, o:0.50},
+  {n:'Gemini 2.5 Flash-Lite',    i:0.10, c:null, o:0.40},
+  {n:'grok-4.3',                 i:1.25, c:0.20, o:2.50},
+  {n:'GPT-6.2 Sol',              i:2,    c:0.10, o:10},
+  {n:'Claude Sonnet 5.5',        i:2,    c:0.10, o:10},
+  {n:'Gemini 4 Carbon (Dec 1)',  i:4,    c:0.20, o:20},
+  {n:'GPT-6.2 Astra',            i:8,    c:0.40, o:40}
+];
+
+/* ---------- Fig 3 : prices ---------- */
+(function(){
+  const el=document.getElementById('priceChart'); if(!el||!window.Chart) return;
+  boxify(el,270);
+  new Chart(el,{type:'bar',
+    data:{labels:PRICES.map(m=>m.n),datasets:[
+      {label:'Input $/M',data:PRICES.map(m=>m.i),backgroundColor:'#19585c',borderColor:'#123f42',borderWidth:1},
+      {label:'Cached input $/M',data:PRICES.map(m=>m.c),backgroundColor:'#a8791b',borderColor:'#8a6112',borderWidth:1},
+      {label:'Output $/M',data:PRICES.map(m=>m.o),backgroundColor:'#a13024',borderColor:'#7c2419',borderWidth:1}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom',labels:{boxWidth:12,boxHeight:12,padding:14,font:{size:10.5}}},
+        tooltip:{callbacks:{label:c=>c.raw==null?c.dataset.label+': not published':c.dataset.label+': $'+c.raw}}},
+      scales:{y:{type:'logarithmic',min:0.005,grid:{color:GRID},ticks:{color:MUTED,callback:v=>[0.01,0.1,1,10,100].includes(v)?'$'+v:''}},
+              x:{grid:{display:false},ticks:{color:INK,font:{size:10}}}}}
+  });
+})();
+
+/* ---------- Fig 4 : ARC-AGI-3 ---------- */
+(function(){
+  const el=document.getElementById('arcChart'); if(!el||!window.Chart) return;
+  boxify(el,190);
+  const d=[['GPT-6.2 (Nov 17)',100.00],['Gemini 4 Carbon (Nov 10)',99.09],['Claude Fable 5.2 (Nov 9)',97.72]];
+  new Chart(el,{type:'bar',
+    data:{labels:d.map(x=>x[0]),datasets:[{data:d.map(x=>x[1]),backgroundColor:'#5a2620'}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw.toFixed(2)+'%'}}},
+      scales:{x:{min:90,max:100,grid:{color:GRID},ticks:{color:MUTED,callback:v=>v+'%'}},
+              y:{grid:{display:false},ticks:{color:INK,font:{size:10.5}}}}}
+  });
+})();
+
+/* ---------- Fig 5 : scoring the Nov 7 odds ---------- */
+(function(){
+  /* o: 1 = happened, 0 = did not */
+  const calls=[
+    {l:'Grok watermark default-on through Nov 14',p:95,o:0},
+    {l:'Anthropic policy in force Nov 12',p:95,o:1},
+    {l:'Inkling 2 Small weights ship by Nov 14',p:65,o:1},
+    {l:'More H200 beneficial-ownership detail',p:60,o:0},
+    {l:'Cyber vulnerability count rises',p:45,o:0},
+    {l:'Inkling delay explanation published',p:40,o:0},
+    {l:'OpenAI round closes at $1.25T',p:25,o:0}
+  ];
+  const brier=calls.reduce((s,c)=>s+Math.pow(c.p/100-c.o,2),0)/calls.length;
+  const b=document.getElementById('brier'); if(b) b.textContent=brier.toFixed(2);
+  const el=document.getElementById('pastChart'); if(!el||!window.Chart) return;
+  boxify(el,300);
+  new Chart(el,{type:'bar',
+    data:{labels:calls.map(c=>c.l),datasets:[{data:calls.map(c=>c.p),
+      backgroundColor:calls.map(c=>c.o?'#1f5b3b':'#a13024'),borderColor:'rgba(0,0,0,.25)',borderWidth:1}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+'% · '+(calls[c.dataIndex].o?'happened':'did not happen')}}},
+      scales:{x:{min:0,max:100,grid:{color:GRID},ticks:{color:MUTED,callback:v=>v+'%'}},
+              y:{grid:{display:false},ticks:{color:INK,font:{size:10.5}}}}}
+  });
+})();
+
+/* ---------- will-it-run calculator ---------- */
+(function(){
+  const sel=document.getElementById('fitModel'), par=document.getElementById('fitParams'),
+        q=document.getElementById('fitQuant'), mem=document.getElementById('fitMem'),
+        ram=document.getElementById('fitRam'), out=document.getElementById('fitOut'),
+        note=document.getElementById('fitNote');
+  if(!sel) return;
+  LOCAL.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m.n;if(m.n==='Inkling 2 Mini')o.selected=true;sel.appendChild(o);});
+  const custom=document.createElement('option'); custom.value='custom'; custom.textContent='Other (enter params)'; sel.appendChild(custom);
+  const OVERHEAD=1.5;
+  function pick(){
+    const m=LOCAL[sel.value];
+    if(m){ par.value=m.p; par.disabled=true; q.disabled=!!m.fixedBpw; }
+    else { par.disabled=false; q.disabled=false; }
+    update();
+  }
+  function update(){
+    const m=LOCAL[sel.value];
+    const p=Math.max(0,+par.value||0), bpw=m&&m.fixedBpw?m.fixedBpw:+q.value;
+    let w=p*bpw/8, src='estimate';
+    if(m&&m.fixedBpw&&m.file){w=m.file;src='published file';}
+    else if(m&&m.file&&+q.value===5.0){w=m.file;src='published 4-bit file';}
+    const need=w+OVERHEAD, usable=(+ram.value||0)*(+mem.value);
+    const verdict= need<=usable*0.85?'Fits': need<=usable?'Tight':'Does not fit';
+    out.innerHTML=verdict+' <small>· needs ~'+need.toFixed(1)+' GB, you have ~'+usable.toFixed(1)+' GB usable</small>';
+    out.style.color= verdict==='Fits'?'#1f5b3b': verdict==='Tight'?'#8a6410':'#9c2b1e';
+    let t='Weights ~'+w.toFixed(1)+' GB ('+src+(m&&m.fixedBpw?', '+m.fixedBpw+' bits per weight as shipped':'')+') + '+OVERHEAD+' GB working memory.';
+    if(m&&m.a) t+=' Mixture of experts: only '+m.a+'B of '+m.p+'B parameters are active per token, so speed depends mostly on the active part, but memory is set by all '+m.p+'B.';
+    if(verdict==='Does not fit'){
+      const order=[8.5,6.6,5.0,3.9,2.6].filter(b=>b<bpw);
+      const ok=order.find(b=>p*b/8+OVERHEAD<=usable);
+      t+= ok&&!(m&&m.fixedBpw) ? ' Try a smaller quant: about '+ok+' bits per weight would fit.' : ' No common quant fits; consider a smaller model.';
+    }
+    note.textContent=t;
+  }
+  [par,q,mem,ram].forEach(e=>{e.addEventListener('input',update);e.addEventListener('change',update);});
+  sel.addEventListener('change',pick);
+  pick();
+})();
+
+/* ---------- cost calculator ---------- */
+(function(){
+  const sel=document.getElementById('calcModel');
+  if(!sel) return;
+  const g=id=>document.getElementById(id);
+  const LOCALOPT='Local model on your hardware (electricity)';
+  PRICES.forEach(m=>{const o=document.createElement('option');o.textContent=m.n;sel.appendChild(o);});
+  const lo=document.createElement('option'); lo.textContent=LOCALOPT; sel.appendChild(lo);
+  sel.value='Claude Haiku 5.5';
+  const money=x=> x<1 ? '$'+x.toFixed(3) : '$'+x.toFixed(2);
+  function apiMonthly(m,ti,to,rd,share){
+    const cin = m.c==null ? m.i : (share*m.c+(1-share)*m.i);
+    return (ti*cin + to*m.o)*rd*30/1e6;
+  }
+  function localCalc(ti,to,rd){
+    const secs = to/Math.max(1,+g('locGen').value) + ti/Math.max(1,+g('locPre').value);
+    const hours = secs*rd/3600;
+    const monthly = hours*(Math.max(0,+g('locW').value)/1000)*(Math.max(0,+g('locKwh').value))*30;
+    return {monthly, hours};
+  }
+  function update(){
+    const ti=Math.max(0,+g('calcIn').value||0), to=Math.max(0,+g('calcOut').value||0), rd=Math.max(0,+g('calcRuns').value||0);
+    const share=Math.min(100,Math.max(0,+g('calcCache').value||0))/100;
+    const isLocal=sel.value===LOCALOPT;
+    g('localInputs').style.opacity=isLocal?1:.55;
+    let monthly, extra='';
+    const L=localCalc(ti,to,rd);
+    if(isLocal){
+      monthly=L.monthly;
+      extra = ' The machine is busy about '+L.hours.toFixed(1)+' hours a day'+(L.hours>24?' - more than a day, so one machine cannot keep up at one request at a time.':'.');
+    } else {
+      monthly=apiMonthly(PRICES.find(m=>m.n===sel.value),ti,to,rd,share);
+    }
+    g('calcTotal').innerHTML=money(monthly)+' <small>/ month on '+sel.value+'</small>';
+    const cheapest=PRICES.map(m=>[m.n,apiMonthly(m,ti,to,rd,share)]).sort((a,b)=>a[1]-b[1])[0];
+    g('calcNote').textContent='Cheapest API here: '+cheapest[0]+' at '+money(cheapest[1])+'/month. Local electricity at your settings: '+money(L.monthly)+'/month.'+extra;
+  }
+  ['calcModel','calcIn','calcOut','calcRuns','calcCache','locW','locGen','locPre','locKwh'].forEach(id=>{const e=g(id);e.addEventListener('input',update);e.addEventListener('change',update);});
+  update();
+})();
+</script>
+</body>
+</html>

@@ -17,6 +17,9 @@ permalink: /
         <a href="/pages/made_by_ai/" class="btn btn-fill"
             >New &rarr; Made by AI: a catalog of AI video and motion graphics</a
         >
+        <a href="{{ site.data.news[0].url }}" class="btn"
+            >News &rarr; {{ site.data.news[0].name }}, {{ site.data.news[0].short_date }}</a
+        >
     </div>
 </div>
 
@@ -49,6 +52,26 @@ permalink: /
         </div>
     </div>
 </header>
+
+<section id="news">
+    <div class="container">
+        <div class="sec-head">
+            <h2>News</h2>
+            <span class="sec-label"><a href="/news/">All news</a></span>
+        </div>
+        <ul class="post-list">
+            {% for e in site.data.news %}
+            <li>
+                <span class="post-date">{{ e.date | date: "%b %-d" }}</span>
+                <span class="post-title">
+                    <a href="{{ e.url }}">{{ e.name }}, {{ e.issue }}: {{ e.headline }}</a>
+                    <span class="post-excerpt">{{ e.summary }}</span>
+                </span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
 
 <section>
     <div class="container">

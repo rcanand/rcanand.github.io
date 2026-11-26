@@ -20,7 +20,15 @@
                 <label for="nav-dd-pages" class="nav-dd-label{% if page.url contains '/pages/' %} active{% endif %}">Pages <span class="nav-dd-caret" aria-hidden="true">&#9662;</span></label>
                 <div class="nav-dd-menu" aria-label="Pages">
                     <a href="/pages/made_by_ai/">Made by AI: AI video and motion graphics catalog</a>
-                    <a href="/pages/the_frontier_weekly_2026_11_07/">The Frontier Weekly, Nov 7 2026 edition</a>
+                </div>
+            </span>
+            <span class="nav-dd">
+                <input type="checkbox" id="nav-dd-news" class="nav-dd-toggle" aria-label="Toggle news menu">
+                <label for="nav-dd-news" class="nav-dd-label{% if page.url == '/news/' %} active{% endif %}">News <span class="nav-dd-caret" aria-hidden="true">&#9662;</span></label>
+                <div class="nav-dd-menu" aria-label="News">
+                    <a href="/news/"{% if page.url == '/news/' %} class="active"{% endif %}>All news</a>
+                    {% for e in site.data.news %}<a href="{{ e.url }}">{{ e.name }}, {{ e.short_date }} edition</a>
+                    {% endfor %}
                 </div>
             </span>
             <a href="/blog/search/" {% if page.url == "/blog/search/" %} class="active" {% endif %}>Search</a>

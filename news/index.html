@@ -1,0 +1,38 @@
+---
+layout: default
+title: News
+permalink: /news/
+---
+<main>
+  <header class="hero">
+    <div class="container">
+      <p class="hero-label">News</p>
+      <h1>News.</h1>
+      <p class="hero-sub">
+        The Frontier Weekly: what shipped, what it costs, and what happens
+        next in AI. Focus on local, private and cheap AI, and on what frontier
+        models achieve at the edge of research.
+      </p>
+    </div>
+  </header>
+
+  <section>
+    <div class="container">
+      <div class="sec-head">
+        <h2>Editions</h2>
+        <span class="sec-label">{{ site.data.news | size }} edition{% if site.data.news.size != 1 %}s{% endif %}</span>
+      </div>
+      <ul class="post-list">
+        {% for e in site.data.news %}
+        <li>
+          <span class="post-date">{{ e.date | date: "%b %-d, %Y" }}</span>
+          <span class="post-title">
+            <a href="{{ e.url }}">{{ e.name }}, {{ e.issue }}: {{ e.headline }}</a>
+            <span class="post-excerpt">{{ e.summary }}</span>
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+</main>
