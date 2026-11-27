@@ -299,8 +299,8 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
           <div class="cell"><b>65%</b><span>Odds Inkling's Apache 2.0 weights ship by Nov 14</span></div>
           <div class="cell"><b>$1.25T</b><span>Reported OpenAI pre-money valuation</span></div>
         </div>
-        <div class="full"><b style="font:700 24px/1 'Playfair Display',Georgia,serif;color:var(--red)">~285&nbsp;GB</b>
-          <span style="display:block;font-size:12.5px;color:var(--ink-soft)">Minimum memory to hold Inkling 2 Small at 1-bit. The "open weights" story is a server story, not a laptop story.</span></div>
+        <div class="full"><b style="font:700 24px/1 'Playfair Display',Georgia,serif;color:var(--red)">~350&nbsp;GB</b>
+          <span style="display:block;font-size:12.5px;color:var(--ink-soft)">Inkling 2 Small at 4-bit. One 512 GB Mac Studio can hold a model in Artificial Analysis' top open tier.</span></div>
       </div>
 
       <figure>
@@ -472,27 +472,29 @@ td.num{font-family:"IBM Plex Mono",monospace;font-size:12.5px;white-space:nowrap
     <span class="who">Edited by Delphine · what actually runs</span>
   </div>
 
-  <h2 class="head">Your laptop will not run the open-weights model everyone is excited about</h2>
-  <p class="deck">Inkling 2 Small at 594B total needs roughly 600 GB at 4-bit and 280–295 GB even at 1-bit. Meanwhile, two operational changes land in your pipeline this week whether you planned for them or not.</p>
+  <h2 class="head">A frontier-class open model that fits in one desktop's memory</h2>
+  <p class="deck">Inkling 2 Small has 594B parameters but only 17B active per token. At 4-bit it fits a single 512 GB Mac Studio. Meanwhile, two operational changes land in your pipeline this week whether you planned for them or not.</p>
 
   <div class="cols cols-2">
-    <p class="dropcap">Frontier mixture-of-experts models are memory-bound, not compute-bound. The full expert weights have to sit in memory at once - not the 17B that are active per token, but all 594B of them. At BF16 that is roughly 1.9 TB. Aggressive 4-bit quantization gets you to about 600 GB. Even the near-degenerate 1-bit case is 280–295 GB, which is a Mac Studio Ultra-class machine or a multi-GPU server, not a weekend download.</p>
+    <p class="dropcap">A mixture-of-experts model needs all its weights in memory, but only its active parameters set the speed. For Inkling 2 Small that is 594B in memory and 17B per token. At BF16 that is about 1.2 TB. At 4-bit it is about 340 to 380 GB, which fits a single 512 GB Mac Studio. At the lowest community quants it is about 170 GB, which fits a 256 GB one. Because only 17B parameters are active per token, it runs at a usable speed on such a machine.</p>
 
-    <p>Quantized community builds typically appear weeks after a release and can lower the entry point. They cannot lower it by an order of magnitude at this parameter count. So the honest verdict on "the top open-weights model outside China" is: excellent news for labs with hardware, irrelevant to a solo builder this month.</p>
+    <p>The weights are promised under Apache 2.0 for the week of November 9. If they ship, this is a model near the top of Artificial Analysis' open-weights rankings that you can run without sending a token to anyone.</p>
 
-    <p>What does run this weekend is the API tier. Luna at $0.10/$0.50 with penny cached input is a real agent budget. That is the buildable column, and it is not the open-weights column.</p>
+    <p>For machines with less memory, the API tier is the build this weekend: Luna at $0.10/$0.50 with penny cached input is a real agent budget.</p>
+
+    <p style="font-size:13.5px;color:var(--muted)"><b>Corrected Nov 27.</b> This section first said Inkling 2 Small needs about 600 GB at 4-bit and 1.9 TB at BF16, and framed its size as a drawback. Both numbers were wrong: 594B parameters at BF16 is about 1.2 TB, and the published 4-bit builds are 341 to 381 GB. The weights shipped on Nov 12. See the <a href="/pages/the_frontier_weekly_2026_11_26/#small-to-mini">Nov 26 edition</a> for what it beats.</p>
   </div>
 
   <div class="chartcard" style="--accent:var(--slate)">
     <h4>Fig. 3 - Memory required to hold the model, by quantization (GB)</h4>
     <canvas id="vramChart" height="180"></canvas>
-    <p>Combined VRAM+RAM. Inkling 2 Small numbers from the launch page and local-inference guides; comparison models for scale.</p>
+    <p>Combined VRAM+RAM. Inkling 2 Small: BF16 from its parameter count; 4-bit and lowest-bit from the published GGUF files (corrected Nov 27). Comparison models are estimates, for scale.</p>
   </div>
 
   <table>
-    <thead><tr><th>Model</th><th>Weights today</th><th>BF16</th><th>4-bit</th><th>1-bit</th><th>Verdict for a solo builder</th></tr></thead>
+    <thead><tr><th>Model</th><th>Weights today</th><th>BF16</th><th>4-bit</th><th>Lowest quant</th><th>Runs on</th></tr></thead>
     <tbody>
-      <tr><td><b>Inkling 2 Small</b><br>594B / 17B active</td><td><span class="tag t-neutral">Tinker API</span> <span class="tag t-warn">Apache 2.0 ~Nov 12</span></td><td class="num">~1.9 TB</td><td class="num">~600 GB</td><td class="num">~285 GB</td><td><b>No.</b> Multi-GPU server territory even at 1-bit.</td></tr>
+      <tr><td><b>Inkling 2 Small</b><br>594B / 17B active</td><td><span class="tag t-neutral">Tinker API</span> <span class="tag t-warn">Apache 2.0 ~Nov 12</span></td><td class="num">~1.2 TB</td><td class="num">~350 GB</td><td class="num">~172 GB</td><td><b>One 512 GB Mac Studio</b> at 4-bit; a 256 GB one at the lowest quants.</td></tr>
       <tr><td><b>GPT-6 Luna</b></td><td><span class="tag t-neutral">API only</span></td><td colspan="3" style="text-align:center;color:var(--muted)">-</td><td><b>Yes.</b> $0.10/$0.50, cached $0.01. This is the weekend build.</td></tr>
       <tr><td><b>GPT-6 Cyber</b></td><td><span class="tag t-bad">Daybreak-gated</span></td><td colspan="3" style="text-align:center;color:var(--muted)">-</td><td><b>No.</b> Approval required; not a buildable target.</td></tr>
       <tr><td><b>Grok-4.7 family</b></td><td><span class="tag t-neutral">API</span></td><td colspan="3" style="text-align:center;color:var(--muted)">-</td><td><b>Yes via API</b> - but output now carries an invisible watermark by default.</td></tr>
@@ -733,7 +735,7 @@ pricingChart('priceChart', 240);
   const el=document.getElementById('vramChart'); if(!el) return;
   boxify(el,260);
   const d=[
-    {m:'Inkling 2 Small', bf16:1900, q4:600, q1:285},
+    {m:'Inkling 2 Small', bf16:1188, q4:354, q1:172},
     {m:'DeepSeek-V3', bf16:1400, q4:420, q1:210},
     {m:'Kimi K3', bf16:5600, q4:1680, q1:840},
     {m:'Llama 3.1 405B', bf16:810, q4:245, q1:122}

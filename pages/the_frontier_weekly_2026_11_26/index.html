@@ -278,22 +278,22 @@ table.ledger td{font-size:13.5px}
       <h2 class="head">A proof of the Riemann Hypothesis passes every machine check, and the best small models move onto your laptop</h2>
       <p class="byline">By <b>Adam</b>, Editor &nbsp;·&nbsp; with Selim, Freya, Cyrus &amp; Delphine &nbsp;·&nbsp; Nov 26, 2026</p>
 
-      <p class="dropcap">On November 20, Levent Alpöge released a 4-page note and a Lean library of about <b>17 million lines</b>. The library proves the Riemann Hypothesis, stated with Mathlib's own definition, and the Generalized Riemann Hypothesis for all Dirichlet L-functions. The repository credits "Levent Alpöge with Claude." One day later, the Lean FRO and the Mathlib Initiative put out a joint statement: "We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct." By November 25, Andrew Sutherland at MIT had run every check on his list: all 175,187 modules compile, only the three standard axioms appear, and Lean's own kernel and three independently written ones accept the proof. No human can yet explain the argument end to end. <a href="#research">Section D</a> has the full ledger, and three more claims on famous open problems from the same week.</p>
+      <p class="dropcap">On November 20, Levent Alpöge released a 4-page note and a Lean library of about <b>17 million lines</b>. The library proves the Riemann Hypothesis, stated with Mathlib's own definition, and the Generalized Riemann Hypothesis for all Dirichlet L-functions. His note begins: "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis." One day later, the Lean FRO and the Mathlib Initiative put out a joint statement: "We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct." By November 25, Andrew Sutherland at MIT had run every check on his list: all 175,187 modules compile, only the three standard axioms appear, and Lean's own kernel and three independently written ones accept the proof. No human can yet explain the argument end to end. Hours later, Stanford's Ravi Vakil posted a second claimed proof, a 940-page manuscript by Alessandro Masullo that is "all human, with no AI." Problems were reported within eight hours, its author calls it unfinished, and a volunteer Lean port finds that the whole proof rests on one step nobody has yet proved. <a href="#research">Section D</a> sets the two side by side, with three more claims on famous open problems from the same week.</p>
 
-      <p>The second story is smaller in scale and larger in reach. On November 12 Thinking Machines shipped the weights of Inkling 2 Small, which needs a 500 GB GPU cluster. Eight days later it answered its own size problem with <b>Inkling 2 Mini</b>: the same recipe with two-thirds of the experts pruned and looping added. It has 26.4B total parameters, 3.4B active, Apache 2.0, and a ~20 GB native footprint, about 16.6 GB at 4-bit. On the lab's own matched tests it keeps 83-97% of Small's score on agentic and tool-use work at one twenty-second of the parameters. Artificial Analysis scores it 20 on its Intelligence Index. That ties Qwen3.8 27B with about five times fewer active parameters, and it finishes a task in 9.0 minutes against 38.2. Users report 35 to 86 tokens a second on 12 to 16 GB graphics cards. Four days later, Prism ML put a ternary build of a 27B agent model into <b>5.93 GB</b>.</p>
+      <p>The second story is local AI. Open models you can download and run at home now beat closed frontier models from earlier this year. <b>Inkling 2 Small</b> from Thinking Machines (594B total parameters, 17B active, Apache 2.0, weights out Nov 12) scores 317.6 on Artificial Analysis' Progress Index, the scale it keeps for comparing models across time. That puts it above Claude Opus 4.7, Claude Sonnet 5, GPT-5.4 and Gemini 3.1 Pro, and level with Claude Opus 4.8 (318.4). On ARC Prize's verified ARC-AGI-2 run it scores 81.7% at $0.27 a task; Claude Opus 4.7 at max effort scores 75.8% at $7.43. A 4-bit build is 341 to 381 GB, so one 512 GB Mac Studio holds it, and the publisher of one MLX build reports 19 to 32 tokens a second on an M3 Ultra. <b>Inkling 2 Mini</b> (Nov 20; 26.4B total, 3.4B active) is about 16.6 GB at 4-bit and runs offline on a laptop. It scores 306.3, above Claude Opus 4.6, GPT-5.2 and Gemini 3 Pro. Four days later Prism ML put a 27B agent model into <b>5.93 GB</b>.</p>
 
-      <div class="pull">"Memory is the wall for local AI. This month two labs shipped models that run their middle layers more than once, so you get more computation from each gigabyte you own."
+      <div class="pull">"A model that scores level with Claude Opus 4.8 now fits in the memory of one desktop computer. A model that scores above Claude Opus 4.6 fits on a laptop."
         <small>- Delphine, Local Desk</small>
       </div>
 
       <p>Privacy moved the other way. Google split the Gemini app's activity setting in two, and with History off it now keeps chats for about two months. Forty-two state attorneys general are trying to stop a bankruptcy auction of Character.AI chat logs from more than 21 million US accounts, set for December 1. Apple put daily caps on its Private Cloud Compute features and tied more use to iCloud+ plans. <a href="#private">Section B</a> has a short checklist.</p>
 
-      <p>On price, the floor held. Claude Haiku 5.5 and GPT-6 Luna both sit at $0.10 in and $0.50 out, with cached input at a penny per million tokens. Google's Gemini 4 Carbon and Argon double to $4 / $20 on December 1. <a href="#cheap">Section C</a> has a calculator that puts your own hardware in the same table as the APIs.</p>
+      <p>On price, the floor moved down. Meta's Muse Ember (Nov 9) matches Claude Haiku 5.5 and GPT-6 Luna at $0.10 in and $0.50 out, but charges $0.004 for cached input against their penny, and Artificial Analysis finds it matches Haiku 5.5's score at about a third of the cost per task. Further up, Google's Gemini 4 Carbon and Argon double to $4 / $20 on December 1. <a href="#cheap">Section C</a> has a calculator that puts your own hardware in the same table as the APIs.</p>
 
       <div class="chartcard">
         <h4>Fig. 1 - Memory to hold this month's open models at about 4-bit (GB, log scale)</h4>
         <canvas id="frontChart" height="150"></canvas>
-        <p>Solid bars are published file sizes. Hatched bars are our estimate at 5.0 bits per weight, the average of a typical Q4_K_M GGUF. Ternary Bonsai is shown as shipped (1.76 bits per weight). Lines mark common device memory: 16, 32, 128 GB.</p>
+        <p>Solid bars are published file sizes. Hatched bars are our estimate at 5.0 bits per weight, the average of a typical Q4_K_M GGUF. Ternary Bonsai is shown as shipped (1.76 bits per weight). Lines mark common memory sizes: 16 and 32 GB laptops, 128 GB desktops, and the 512 GB Mac Studio.</p>
       </div>
     </div>
 
@@ -305,11 +305,11 @@ table.ledger td{font-size:13.5px}
           <div class="cell"><b>5.93&nbsp;GB</b><span>a 27B agent model at 1.76 bits per weight</span></div>
         </div>
         <div class="row">
-          <div class="cell"><b>20</b><span>Inkling 2 Mini on the AA Intelligence Index, tied with Qwen3.8 27B</span></div>
+          <div class="cell"><b>317.6</b><span>Inkling 2 Small on AA's Progress Index: above Claude Opus 4.7 and GPT-5.4, and it fits one 512 GB Mac Studio</span></div>
           <div class="cell"><b>21M+</b><span>Character.AI accounts whose chats are up for auction Dec 1</span></div>
         </div>
-        <div class="full"><b style="font:700 24px/1 'Playfair Display',Georgia,serif;color:var(--red)">$0.01</b>
-          <span style="display:block;font-size:12.5px;color:var(--ink-soft)">Cached input per million tokens on Claude Haiku 5.5 and GPT-6 Luna. The cheap floor did not move.</span></div>
+        <div class="full"><b style="font:700 24px/1 'Playfair Display',Georgia,serif;color:var(--red)">$0.004</b>
+          <span style="display:block;font-size:12.5px;color:var(--ink-soft)">Cached input per million tokens on Meta's Muse Ember, against $0.01 on Claude Haiku 5.5 and GPT-6 Luna. The cheap floor moved down.</span></div>
       </div>
 
       <figure>
@@ -319,10 +319,11 @@ table.ledger td{font-size:13.5px}
 
       <div class="briefs">
         <h4>Also inside</h4>
-        <div class="brief"><b>Inkling 2 Small weights shipped on time, then came Mini</b><span>Small: Apache 2.0, ungated, on Hugging Face on Nov 12; we gave it 65%. It needs a server. Mini, eight days later, is ~20 GB and keeps most of Small's agentic scores. <a href="#small-to-mini">Section A compares them.</a></span></div>
+        <div class="brief"><b>Inkling 2 Small shipped on time, then came Mini</b><span>Small's Apache 2.0 weights went up on Hugging Face on Nov 12, as promised; we gave it 65%. Mini followed eight days later. <a href="#small-to-mini">Section A</a> lists what each one beats.</span></div>
         <div class="brief"><b>We got the Grok watermark wrong</b><span>We gave "default-on through Nov 14" 95%. xAI's docs now say it is off by default. <a href="#scorecard">Section E</a> scores every call we made.</span></div>
         <div class="brief"><b>Windows gets a new built-in model</b><span>Microsoft's Aion 1.0, 2.3B parameters, MIT license, weights out now. It becomes the Windows on-device model by the end of January 2027.</span></div>
-        <div class="brief"><b>VP &ne; VNP, claimed twice in one day</b><span>Anthropic and OpenAI both posted Lean proofs of Valiant's 1979 conjecture on Nov 23-24. No human has checked either.</span></div>
+        <div class="brief"><b>Anthropic lists; Nvidia's CEO resigns</b><span>Anthropic's Nov 19 IPO raised $81 billion at $83 a share, the largest on record; shares closed at $97.17. On Nov 12 Nvidia said Jensen Huang had resigned, effective immediately, with CFO Colette Kress as interim CEO. Nvidia gave no reason; AP describes "a possible Chinese spying scandal."</span></div>
+        <div class="brief"><b>VP &ne; VNP, claimed twice in one day</b><span>Anthropic and OpenAI both posted Lean proofs of Valiant's 1979 conjecture on Nov 23. No human has checked either. The same week brought claims on matrix multiplication, minimum spanning trees and the sunflower conjecture; <a href="#research">Section D</a> lists the status of each.</span></div>
       </div>
     </aside>
   </div>
@@ -337,42 +338,46 @@ table.ledger td{font-size:13.5px}
     <span class="who">Edited by Delphine · what runs on your own machine</span>
   </div>
 
-  <h2 class="head">A laptop model ties a 27B, and a 27B fits in six gigabytes</h2>
-  <p class="deck">Six open-weight releases that run on hardware people own, the tools that run them, and a calculator that tells you if a model fits before you download it.</p>
+  <h2 class="head">Open models you can run at home now outscore Claude Opus 4.7 and GPT-5.4</h2>
+  <p class="deck">Inkling 2 Small fits in one 512 GB Mac Studio. Inkling 2 Mini fits on a laptop. A 27B agent model fits in 6 GB. What each one beats, where each falls short, the tools that run them, and a calculator for your own machine.</p>
 
   <div class="cols cols-3">
-    <p class="dropcap">The question for local AI is not "is it good enough." It is "does it fit." A model's total parameters must sit in memory; only its active parameters set the speed. This fortnight the labs attacked the memory side from two directions. Thinking Machines and SenseNova shipped <b>looped</b> models, which run a block of middle layers several times per token. That buys more computation without more weights. Prism ML went the other way and cut the bits: three values per weight, 1.76 bits on average.</p>
+    <p class="dropcap">Three numbers decide what runs on your machine. Total parameters set the memory you need. Active parameters set the speed. Bits per weight set the file size. This fortnight labs moved all three in your favour. Thinking Machines shipped a frontier-class model with only 17B active parameters, so a desktop runs it at a usable speed. Thinking Machines and SenseNova shipped <b>looped</b> models, which run a block of middle layers several times per token and so compute more from the same weights. Prism ML cut a 27B model to 1.76 bits per weight.</p>
 
-    <p><b>Inkling 2 Mini</b> (Nov 20) is the one to try first. It is the lab's answer to the size of Inkling 2 Small (comparison below). It has 26.4B total and 3.4B active parameters, 24 layers with the middle 12 run three times, a 1M-token context on the model card, image input, and Apache 2.0. The lab names Apple silicon with 32 GB, a DGX Spark, or a 32 GB GPU, and ran its demo offline on a 48 GB M5 Pro MacBook Pro. Users go lower with smaller quants: Unsloth's Q3_K_XL is 13.6 GB and IQ2_XXS is 8.5 GB.</p>
+    <p><b>Inkling 2 Mini</b> (Nov 20) is the one to try first on a laptop. It has 26.4B total and 3.4B active parameters, 24 layers with the middle 12 run three times, a 1M-token context on the model card, image input, and Apache 2.0. The lab names Apple silicon with 32 GB, a DGX Spark, or a 32 GB GPU, and ran its demo offline on a 48 GB M5 Pro MacBook Pro. Users go lower with smaller quants: Unsloth's Q3_K_XL is 13.6 GB and IQ2_XXS is 8.5 GB.</p>
 
-    <p>It beats well above its weight. Artificial Analysis gives it 20, the same as Qwen3.8 27B with about 5x fewer active parameters, and puts it on the Pareto frontier for intelligence against both total and active size. Per task it is ~6x cheaper and ~4x faster ($0.59 and 9.0 minutes against $3.53 and 38.2) and uses ~2.8x less compute, though ~38% more output tokens. On the lab's table it beats Nemotron 3.5 Super VL, a 124.5B model, on DeepSWE (48.2% against 24.7%) and SWE-bench Verified (79.2% against 71.1%). The lab also prints its losses: it trails Qwen3.8 27B on MultiChallenge and ComplexConstraints, and stores no more facts than other models of its size.</p>
+    <p><b>What Mini beats.</b> On Artificial Analysis' Progress Index it scores 306.3, above Claude Opus 4.6 (296.1), Gemini 3.1 Pro (296.1), GPT-5.2 (295.5), Gemini 3 Pro (290.7) and Claude Opus 4.5 (284.4). ARC Prize verified it at 49.3% on ARC-AGI-2 for $0.14 a task, against 37.6% for Claude Opus 4.5 at $2.40. On AA's Intelligence Index it scores 20, level with Qwen3.8 27B, at about a sixth of the cost and a quarter of the time per task. On the lab's table it beats Nemotron 3.5 Super VL, a 124.5B model, on DeepSWE (48.2% against 24.7%) and SWE-bench Verified (79.2% against 71.1%).</p>
 
-    <p><b>Ternary Bonsai 2.5 27B</b> (Nov 24) is a ternary version of Qwen3.8-27B: 5.93 GB against 53.8 GB at FP16, 262K context, Apache 2.0, and it runs on upstream llama.cpp. Prism ML reports a tool-calling average of 77.2 against 77.7 for full precision. That is a company number, and we have not seen an independent eval yet. If it holds, a capable agent model fits on an ordinary 12-16 GB laptop. On 8 GB it is tight: the file alone is 5.93 GB.</p>
+    <p><b>Where Mini falls short.</b> The lab says it trails Qwen3.8 27B on multi-turn chat (MultiChallenge 50.0%) and on instructions with many constraints (ComplexConstraints 33.4%). Looping adds reasoning but not stored knowledge, so on fact recall it is in line with other models of its size and leans on search and tools. It uses about 38% more output tokens than Qwen3.8 27B for the same score. It sits below Claude Sonnet 5 (311.9) and GPT-5.4 (311.6) on the Progress Index.</p>
+
+    <p><b>Ternary Bonsai 2.5 27B</b> (Nov 24) is a ternary version of Qwen3.8-27B: 5.93 GB against 53.8 GB at FP16, 262K context, Apache 2.0. The 5.93 GB file needs Prism's own llama.cpp fork for now (its upstream merge is under review); stock llama.cpp runs the 7.67 GB Q2_0 file. Prism ML reports a tool-calling average of 77.2 against 77.7 for full precision. That is a company number, and we have not seen an independent eval yet. If it holds, a capable agent model runs on an ordinary 12-16 GB laptop. On an 8 GB machine there is little room left for context, because the smallest file alone is 5.93 GB.</p>
 
     <p><b>Microsoft Aion 1.0 Instruct</b> (Nov 18) matters for its reach, not its size. It has 2.29B parameters, a 32K context, eight languages, and an MIT license. Microsoft says an optimized version with a local moderation model becomes the Windows built-in model by the end of January 2027. The weights came first, so anyone can inspect the model that will ship on every Copilot+ PC.</p>
 
     <p>Below that, <b>KRAFTON Raon-1 mini</b> (28.8B total, 4.3B active, full 256K context in 20 GiB with NVFP4), <b>SenseNova-Loop-9B</b> (9.66B, looped, 512K context) and <b>Aleph Alpha Kolibri 1.1</b> (75B total, 3.44B active, German and English, official GGUF). All three are Apache 2.0.</p>
   </div>
 
-  <h3 class="sub" id="small-to-mini">Small's size problem, answered in eight days</h3>
+  <h3 class="sub" id="small-to-mini">Inkling 2 Small and Mini: what they beat, and where they fall short</h3>
   <div class="cols cols-2">
     <div>
-      <p>Inkling 2 Small's weights shipped on November 12 as promised. Its native NVFP4 checkpoint needs at least 500 GB of GPU memory; even the community's 2-bit GGUF is 205 GB. On November 20 the lab shipped Inkling 2 Mini, which it describes as the mainline recipe with two-thirds of the experts pruned and looping added. Native footprint: about 20 GB, roughly 25 times less.</p>
-      <p>The model card for Small and the launch post for Mini use the same benchmarks and the same harnesses, so the two can be set side by side. Mini keeps <b>83-97%</b> of Small's score on agentic and tool-use work: MCP Atlas, PMPP-Hard kernel optimization, SWE-Bench Pro v2 Hard, BrowseComp and the Vals Index. It keeps <b>53-67%</b> on hard reasoning and the overall index: HLE-Diamond, ARC-AGI-2, AA Index, DeepSWE. The lab's explanation: looping adds reasoning, but knowledge scales with total parameters, so Mini leans on search and tools.</p>
+      <p><b>Inkling 2 Small</b> shipped its weights on November 12, as promised: 594B total parameters, 17B active, Apache 2.0, ungated. On Artificial Analysis' Progress Index it scores 317.6, above Claude Opus 4.7 (312.5), Claude Sonnet 5 (311.9), GPT-5.4 (311.6) and Gemini 3.1 Pro (296.1), and level with Claude Opus 4.8 (318.4). On ARC Prize's verified runs it scores 96.5% on ARC-AGI-1 and 81.7% on ARC-AGI-2, above Claude Opus 4.8, Opus 4.7 and Opus 4.6, GPT-5.4 and Gemini 3.1 Pro, at a quarter to a twenty-seventh of their cost per task. On AA's no-tools Humanity's Last Exam run it scores 44.1%, above GPT-5.4 (43.7%) and Claude Opus 4.7 (42.3%).</p>
+      <p>It runs on one machine. 4-bit MLX builds are 341 to 381 GB, and Apple sells the Mac Studio with up to 512 GB of unified memory. The publisher of one MLX build reports about 19 tokens a second on an M3 Ultra, and 32 a second for coding with multi-token prediction. A 3.07-bit build of 229 GB runs on a 256 GB M5 Ultra at 40 to 75 tokens a second, its author reports, with quality testing still pending.</p>
+      <p><b>Where Small falls short.</b> It is not the current frontier. Claude Opus 5 (333.7) and GPT-5.5 (320.0) score higher on the Progress Index, and GPT-5.5 and Claude Opus 5 score higher on ARC-AGI-2. On AA's current Intelligence Index it scores 31, against 61 for Gemini 4 Neon and 36 for the cheap API models Claude Haiku 5.5 and Muse Ember.</p>
+      <p><b>Small and Mini side by side.</b> Mini is the lab's mainline recipe with two-thirds of the experts pruned and looping added. The model card for Small and the launch post for Mini use the same benchmarks and the same harnesses, so the two can be set side by side. Mini keeps <b>83-97%</b> of Small's score on agentic and tool-use work: MCP Atlas, PMPP-Hard kernel optimization, SWE-Bench Pro v2 Hard, BrowseComp and the Vals Index. It keeps <b>53-67%</b> on hard reasoning and the overall index: HLE-Diamond, ARC-AGI-2, AA Index, DeepSWE. The lab's explanation: looping adds reasoning, but knowledge scales with total parameters, so Mini leans on search and tools.</p>
       <p>Energy, too. Stanford's Hazy Research and Scaling Intelligence labs, with early access, measured intelligence per joule on a DGX Spark: <b>0.703</b> for Mini, against 0.430 for Qwen3.6-35B-A3B, 0.159 for Gemma-4-26B-A4B and 0.036 for Qwen3.5-27B. Mini ran at MXFP8 with low reasoning effort; the others at NVFP4 or INT4. The lab's demo runs all 20 villagers of a small simulated town from one Mini on one offline MacBook.</p>
     </div>
     <div>
       <div class="chartcard" style="--accent:var(--teal);margin-top:0">
-        <h4>Fig. 2 - Inkling 2 Mini's score as a share of Inkling 2 Small's</h4>
+        <h4>Fig. 2 - Artificial Analysis Progress Index: the two Inkling models among closed frontier models</h4>
         <canvas id="miniChart" height="170"></canvas>
-        <p>Same benchmarks and harnesses on both model cards. Lab-reported, not independent. Mini: 26.4B total. Small: 594B total.</p>
+        <p>Independent: Artificial Analysis' Progress Index v1, one fixed scale for comparing models across time (best variant of each model). Teal: open weights you can run at home. Read Nov 27 from each model's AA page.</p>
       </div>
     </div>
   </div>
   <table>
     <thead><tr><th>Benchmark (lab-reported, same harness)</th><th>Inkling 2 Small · 594B / 17B</th><th>Inkling 2 Mini · 26.4B / 3.4B</th><th>Mini keeps</th></tr></thead>
     <tbody>
-      <tr><td>Memory, native checkpoint</td><td class="num">&ge;500 GB VRAM</td><td class="num">~20 GB</td><td class="num">~1/25 the memory</td></tr>
+      <tr><td>Memory for a 4-bit build</td><td class="num">341-381 GB: one 512 GB Mac Studio</td><td class="num">16.6 GB: a laptop</td><td class="num">-</td></tr>
       <tr><td>MCP Atlas (public)</td><td class="num">85.0%</td><td class="num">82.7%</td><td class="num">97%</td></tr>
       <tr><td>PMPP-Hard (kernel optimization, AUC)</td><td class="num">494.27</td><td class="num">455.82</td><td class="num">92%</td></tr>
       <tr><td>SWE-Bench Pro v2 (Hard)</td><td class="num">86.3%</td><td class="num">77.9%</td><td class="num">90%</td></tr>
@@ -384,6 +389,26 @@ table.ledger td{font-size:13.5px}
       <tr><td>HLE-Diamond</td><td class="num">28.7%</td><td class="num">15.2%</td><td class="num">53%</td></tr>
     </tbody>
   </table>
+  <h3 class="sub">Against closed frontier models on ARC-AGI-2 (ARC Prize verified)</h3>
+  <table>
+    <thead><tr><th>Model</th><th>Weights</th><th>ARC-AGI-2</th><th>Cost per task</th></tr></thead>
+    <tbody>
+      <tr><td>Claude Opus 5.5 (high)</td><td>Closed</td><td class="num">93.3%</td><td class="num">$0.41</td></tr>
+      <tr><td>Claude Opus 5 (max)</td><td>Closed</td><td class="num">90.4%</td><td class="num">$2.06</td></tr>
+      <tr><td>GPT-5.5 (xhigh)</td><td>Closed</td><td class="num">85.0%</td><td class="num">$1.87</td></tr>
+      <tr><td>Claude Sonnet 5.5 (xhigh)</td><td>Closed</td><td class="num">83.9%</td><td class="num">$0.55</td></tr>
+      <tr><td><b>Inkling 2 Small</b></td><td><span class="tag t-good">Open · one 512 GB Mac</span></td><td class="num"><b>81.7%</b></td><td class="num"><b>$0.27</b></td></tr>
+      <tr><td>Gemini 3.1 Pro (preview)</td><td>Closed</td><td class="num">77.1%</td><td class="num">$0.96</td></tr>
+      <tr><td>Claude Opus 4.7 (max)</td><td>Closed</td><td class="num">75.8%</td><td class="num">$7.43</td></tr>
+      <tr><td>GPT-5.4 (xhigh)</td><td>Closed</td><td class="num">74.0%</td><td class="num">$1.52</td></tr>
+      <tr><td>Claude Opus 4.8 (high)</td><td>Closed</td><td class="num">72.1%</td><td class="num">$2.74</td></tr>
+      <tr><td>Claude Opus 4.6 (high)</td><td>Closed</td><td class="num">69.2%</td><td class="num">$3.47</td></tr>
+      <tr><td><b>Inkling 2 Mini</b></td><td><span class="tag t-good">Open · a laptop</span></td><td class="num"><b>49.3%</b></td><td class="num"><b>$0.14</b></td></tr>
+      <tr><td>Claude Opus 4.5 (64K thinking)</td><td>Closed</td><td class="num">37.6%</td><td class="num">$2.40</td></tr>
+      <tr><td>Gemini 3 Pro (preview)</td><td>Closed</td><td class="num">31.1%</td><td class="num">$0.81</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13.5px;color:var(--muted);max-width:80ch">From arcprize.org/leaderboard, semi-private set, read Nov 27. Each model's best listed setting. Cost per task is ARC Prize's measured API cost; running Inkling on your own machine costs electricity instead.</p>
   <p style="font-size:13.5px;color:var(--muted);max-width:80ch">Sources: the Inkling 2 Small model card on Hugging Face and the Inkling 2 Mini launch post, both read Nov 26. Artificial Analysis' independent scores agree on the gap: 31 for Small (Nov 5) and 20 for Mini (Nov 20).</p>
 
   <div class="chartcard" style="--accent:var(--teal)">
@@ -407,6 +432,7 @@ table.ledger td{font-size:13.5px}
       <label>Memory type
         <select id="fitMem">
           <option value="0.75" selected>Unified memory (Mac, Strix Halo, Spark)</option>
+          <option value="0.92">Mac, GPU memory limit raised</option>
           <option value="0.95">GPU VRAM</option>
           <option value="0.8">System RAM (CPU only)</option>
         </select>
@@ -417,7 +443,7 @@ table.ledger td{font-size:13.5px}
     </div>
     <div class="calcout" id="fitOut">-</div>
     <p class="calcnote" id="fitNote"></p>
-    <p class="calcnote" style="margin-top:8px">Weights = parameters × bits per weight ÷ 8. We add 1.5 GB for the KV cache at a modest context and the runtime. Usable memory is your memory times the share in the menu: by default macOS lets the GPU use about two-thirds to three-quarters of unified memory, so on a small Mac the real figure can be lower. Long contexts need more. Published file sizes replace the estimate where we have them.</p>
+    <p class="calcnote" style="margin-top:8px">Weights = parameters × bits per weight ÷ 8. We add 1.5 GB for the KV cache at a modest context and the runtime. Usable memory is your memory times the share in the menu: by default macOS lets the GPU use about two-thirds to three-quarters of unified memory, so on a small Mac the real figure can be lower. You can raise that limit (the <code>iogpu.wired_limit_mb</code> setting); that is how a 366 GiB build of Inkling 2 Small runs on a 512 GB Mac Studio. Long contexts need more. Published file sizes replace the estimate where we have them.</p>
   </div>
 
   <div class="cols cols-2">
@@ -439,22 +465,22 @@ table.ledger td{font-size:13.5px}
   <table>
     <thead><tr><th>Model</th><th>Date</th><th>Params (total / active)</th><th>License</th><th>Size you download</th><th>Runs on</th></tr></thead>
     <tbody>
-      <tr><td><b>Microsoft Aion 1.0 Instruct</b></td><td>Nov 18</td><td class="num">2.29B dense</td><td><span class="tag t-good">MIT</span></td><td class="num">~1.4 GB at 4-bit (est.)</td><td>Any laptop. Built into Windows by end of Jan 2027.</td></tr>
-      <tr><td><b>Ternary Bonsai 2.5 27B</b> (Prism ML)</td><td>Nov 24</td><td class="num">27B, ternary</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">5.93 GB</td><td>12-16 GB; 8 GB is tight. Upstream llama.cpp; MLX forks.</td></tr>
-      <tr><td><b>SenseNova-Loop-9B</b></td><td>Nov 17</td><td class="num">9.66B, looped</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">~6 GB at 4-bit (est.)</td><td>8-16 GB. GGUF and AWQ from Nov 18.</td></tr>
+      <tr><td><b>Microsoft Aion 1.0 Instruct</b></td><td>Nov 18</td><td class="num">2.29B dense</td><td><span class="tag t-good">MIT</span></td><td class="num">1.29 GB (Microsoft's int4 ONNX build)</td><td>Any laptop, even in a browser via WebGPU. Built into Windows by end of Jan 2027.</td></tr>
+      <tr><td><b>Ternary Bonsai 2.5 27B</b> (Prism ML)</td><td>Nov 24</td><td class="num">27B, ternary</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">5.93 GB (Prism fork) · 7.67 GB (stock llama.cpp)</td><td>12-16 GB; 8 GB is tight. MLX forks too.</td></tr>
+      <tr><td><b>SenseNova-Loop-9B</b></td><td>Nov 17</td><td class="num">9.66B, looped</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">5.82 GB (official Q4_K_M)</td><td>8-16 GB. GGUF and AWQ from Nov 18.</td></tr>
       <tr><td><b>Inkling 2 Mini</b> (Thinking Machines)</td><td>Nov 20</td><td class="num">26.4B / 3.4B, looped</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">16.6 GB (Q4_K_M) · 8.5 GB (IQ2_XXS)</td><td>12-16 GB GPU at low quant; 32 GB Mac or GPU as the lab states.</td></tr>
       <tr><td><b>KRAFTON Raon-1 mini</b></td><td>Nov 24</td><td class="num">28.8B / 4.3B</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">Fits 20 GiB VRAM with 256K context (NVFP4)</td><td>24 GB GPU. In llama.cpp v1.1.0.</td></tr>
-      <tr><td><b>Aleph Alpha Kolibri 1.1</b></td><td>Nov 20</td><td class="num">75B / 3.44B</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">~47 GB at 4-bit (est.)</td><td>64 GB unified memory. Fast for its size: 3.44B active.</td></tr>
-      <tr><td><b>Inkling 2 Small</b> (Thinking Machines)</td><td>Nov 12</td><td class="num">594B / 17B</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">205 GB (UD-Q2) · 354 GB (UD-Q4)</td><td>Workstation or server. For a laptop, use Inkling 2 Mini: most of the agentic score at ~1/25 the memory.</td></tr>
+      <tr><td><b>Aleph Alpha Kolibri 1.1</b></td><td>Nov 20</td><td class="num">75B / 3.44B</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">45.5 GB (official Q4_K_M)</td><td>64 GB unified memory. Fast for its size: 3.44B active.</td></tr>
+      <tr><td><b>Inkling 2 Small</b> (Thinking Machines)</td><td>Nov 12</td><td class="num">594B / 17B</td><td><span class="tag t-good">Apache 2.0</span></td><td class="num">341-381 GB (4-bit MLX) · 229 GB (3.07-bit MLX) · 172 GB (IQ1_S GGUF)</td><td>One 512 GB Mac Studio at 4-bit; a 256 GB Mac Studio at about 3 bits. Scores level with Claude Opus 4.8.</td></tr>
     </tbody>
   </table>
-  <p style="font-size:13.5px;color:var(--muted);max-width:80ch">Sizes marked "est." are our arithmetic at 5.0 bits per weight. All others come from the published files. Benchmarks in this section are lab-reported unless we name Artificial Analysis. Larger open releases this fortnight, all server-class: Tencent Hy4 flash (220B / 12B, custom license), Baidu ERNIE 5.5 Flash Preview (280B / 14B, Apache 2.0), inclusionAI Ling-3.2-air (124B / 5.5B, MIT).</p>
+  <p style="font-size:13.5px;color:var(--muted);max-width:80ch">Sizes marked "est." are our arithmetic at 5.0 bits per weight. All others come from the published files. Benchmarks in this section are lab-reported unless we name Artificial Analysis. Larger open releases this fortnight, for machines with 128 GB or more: Tencent Hy4 flash (220B / 12B, custom license), Baidu ERNIE 5.5 Flash Preview (280B / 14B, Apache 2.0), inclusionAI Ling-3.2-air (124B / 5.5B, MIT).</p>
 
   <div class="cols cols-2">
     <div>
       <h3 class="sub">The tools that run them</h3>
       <div class="tl">
-        <div class="ev"><time>Nov 10 · Ollama 0.40.17</time><b><code>ollama run inkling-2-mini</code></b><p>Apple silicon only at first; "PC support will follow." Ollama on Apple silicon now serves several requests at once. 0.40.18 (Nov 24) makes Inkling decode faster on Metal.</p></div>
+        <div class="ev"><time>Nov 20 · Ollama 0.40.17</time><b><code>ollama run inkling-2-mini</code></b><p>Apple silicon only at first; "PC support will follow." Ollama on Apple silicon now serves several requests at once. 0.40.18 (Nov 24) makes Inkling decode faster on Metal.</p></div>
         <div class="ev"><time>Nov 16 · vLLM 0.34.0</time><b>KV cache on by default</b><p>The extensible KV cache is now the default. Most users should remove <code>gpu_memory_utilization</code> from their configs.</p></div>
         <div class="ev"><time>Nov 25 · MLX 0.32.5</time><b>Sliding-window attention, faster FP4 on Metal</b><p>Also fixes attention on M1 and M2.</p></div>
         <div class="ev"><time>Nov 26 · llama.cpp v1.1.0</time><b>Size budgets and a new chat UI</b><p>Adds Inkling 2, Inkling 2 Mini, Raon-1-mini and Hy4 flash. New <code>--target-size</code> and <code>--target-bpw</code> pick a quant per tensor to hit a file size. The web UI, now "Llama Chat", loads 63% less JavaScript.</p></div>
@@ -462,9 +488,9 @@ table.ledger td{font-size:13.5px}
     </div>
     <div>
       <h3 class="sub">The hardware</h3>
-      <p><b>RTX Spark desktops went on sale Nov 18</b> from ASUS, Dell and MSI: a 20-core Grace CPU, a Blackwell GPU, up to 128 GB of unified memory. NVIDIA says they run 120B-parameter models. Reported price from $4,499.</p>
+      <p><b>RTX Spark desktops went on sale Nov 18</b> from ASUS, Dell and MSI: a 20-core Grace CPU, a Blackwell GPU, up to 128 GB of unified memory. NVIDIA says they run 120B-parameter models. Reported prices: ASUS from $4,499; MSI from $4,399 with 64 GB and $7,499 with 128 GB.</p>
       <p><b>Mac Studio M5 Ultra against a GB10 box</b> (Tom's Hardware, Nov 10): 1.2 TB/s of memory bandwidth against 273 GB/s. On Qwen 3.8 27B the Mac finished in just under half the time and used about 16% less energy. It also costs more (about $12,300 for 256 GB against about $10,000) and ships in 13 to 15 weeks.</p>
-      <p><b>Memory is getting more expensive.</b> TrendForce, as reported Nov 11, expects PC DRAM contract prices to rise 13-18% this quarter. We could not find TrendForce's own November release; its Sept 30 release said 10-15%. If you plan to buy a machine for local AI, memory is the line item to watch.</p>
+      <p><b>Memory is getting more expensive.</b> TrendForce's Nov 11 release expects PC DRAM contract prices to rise 13-18% this quarter, while PC brands sit on growing memory inventory. If you plan to buy a machine for local AI, memory is the line item to watch.</p>
     </div>
   </div>
 
@@ -495,7 +521,7 @@ table.ledger td{font-size:13.5px}
   <p class="deck">An auction of chat logs, a settings split that keeps chats two months, and a daily cap on the most private cloud AI. The private option this month is the one on your own machine.</p>
 
   <div class="cols cols-2">
-    <p class="dropcap">Character.AI's bankruptcy sale includes chat histories from more than <b>21 million US accounts</b>, more than 2.1 million of them belonging to minors, plus IP addresses. The auction is set for December 1. The only disclosed bidder is "Smirks and Pangs Acquisition LLC," formed in Delaware on November 13 and named the base bid the next day. On November 25, 42 state attorneys general moved to block the sale. California's Rob Bonta: "Character.AI promised consumers that their data would not be sold." We have this from TechCrunch, not the docket, and label it as such.</p>
+    <p class="dropcap">Character.AI's bankruptcy sale includes chat histories from more than <b>21 million US accounts</b>, more than 2.1 million of them belonging to minors, plus IP addresses. The auction is set for December 1. The only disclosed bidder is "Smirks and Pangs Acquisition LLC," formed in Delaware on November 13 and named the base bid the next day. On November 24, California's attorney general announced that he and 42 attorneys general oppose the sale (his own quote in the same release says 45), and asked the court to reject the bidder and its proposed $350,000 break-up fee. Rob Bonta: "Character.AI promised consumers that their data would not be sold."</p>
 
     <p>The lesson is structural. A privacy promise is only as strong as the company that makes it, and a company's data is an asset its creditors can sell. A chat that was never stored cannot be auctioned. That is the case for local models, and for services that delete chats or encrypt them end to end.</p>
 
@@ -509,8 +535,8 @@ table.ledger td{font-size:13.5px}
     <thead><tr><th>Product</th><th>What changed</th><th>Default</th><th>What you can do</th><th>Source</th></tr></thead>
     <tbody>
       <tr><td><b>Gemini app</b></td><td>History and training are now separate settings. History off still keeps chats ~2 months. Human-reviewed chats kept up to 3 years.</td><td>Training on, if Keep Activity was on <span class="tag t-warn">reported</span></td><td>Settings: turn off "Chat content including text &amp; attachments."</td><td><span class="tag t-good">Primary</span></td></tr>
-      <tr><td><b>Character.AI</b></td><td>Chat logs from 21M+ US accounts in a bankruptcy auction, Dec 1. 42 AGs object.</td><td>-</td><td>Nothing in the reports says users can opt out of the sale.</td><td><span class="tag t-warn">Secondary</span></td></tr>
-      <tr><td><b>ChatGPT Free and Go</b></td><td>Ads. With memory on, ad personalization can use saved memories and recent chats. Not yet in the EEA or Switzerland.</td><td>On</td><td>Settings &gt; Ad Controls. Temporary Chats show no ads. Free users can pick "Reduce message limits" to go ad-free.</td><td><span class="tag t-good">Primary</span></td></tr>
+      <tr><td><b>Character.AI</b></td><td>Chat logs from 21M+ US accounts in a bankruptcy auction, Dec 1. 42 AGs object.</td><td>-</td><td>Nothing in the filings we read says users can opt out of the sale.</td><td><span class="tag t-good">Primary (CA AG)</span></td></tr>
+      <tr><td><b>ChatGPT Free and Go</b></td><td>Ads. With memory on, ad personalization can use saved memories and recent chats. Personalized ads are not yet offered in the EEA or Switzerland.</td><td>On</td><td>Settings &gt; Ad Controls. Temporary Chats show no ads. Free users can pick "Reduce message limits" to go ad-free.</td><td><span class="tag t-good">Primary</span></td></tr>
       <tr><td><b>ChatGPT Health</b></td><td>Notice updated Nov 19. Synced health data is not used for training or ads. Conversations that reference it "may be used to improve our models depending on your ChatGPT settings." No retention period given.</td><td>Depends on your Data Controls</td><td>Check Data Controls before you connect health accounts.</td><td><span class="tag t-good">Primary</span></td></tr>
       <tr><td><b>ChatGPT Wallet</b></td><td>New notice, effective Nov 12, US only. OpenAI holds a tokenized card credential, not the card number; no sale or ad sharing of Wallet data.</td><td>Training "subject to your Data Controls"</td><td>Same as above.</td><td><span class="tag t-good">Primary</span></td></tr>
       <tr><td><b>Apple Intelligence</b></td><td>Daily caps on Private Cloud Compute features from iOS 27.3. Higher iCloud+ tiers raise the cap 2x to 20x.</td><td>"Standard Device Limit", number not published</td><td>Nothing to change. Know that the limit exists.</td><td><span class="tag t-good">Primary</span></td></tr>
@@ -534,10 +560,10 @@ table.ledger td{font-size:13.5px}
     <span class="lbl">Filed online</span>
     <ul class="linklist">
       <li><span class="kind">Source</span><a href="https://blog.google/innovation-and-ai/products/gemini-app/updated-controls/" target="_blank" rel="noopener">Google - new Gemini history and training controls</a> · <a href="https://support.google.com/gemini/answer/13594961" target="_blank" rel="noopener">Gemini Privacy Hub</a> · <a href="https://9to5google.com/2026/11/24/gemini-history-ai-training/" target="_blank" rel="noopener">9to5Google</a></li>
-      <li><span class="kind">Report</span><a href="https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats" target="_blank" rel="noopener">TechCrunch - state AGs fight the Character.AI chat auction</a></li>
+      <li><span class="kind">Source</span><a href="https://oag.ca.gov/news/press-releases/attorney-general-bonta-opposes-asset-sale-characterai-amid-child-safety-concerns" target="_blank" rel="noopener">California AG - opposing the Character.AI asset sale (Nov 24)</a> · <a href="https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats" target="_blank" rel="noopener">TechCrunch</a></li>
       <li><span class="kind">Source</span><a href="https://support.apple.com/en-us/127901" target="_blank" rel="noopener">Apple - iCloud+ with Apple Intelligence and Siri AI</a> · <a href="https://www.macrumors.com/2026/11/16/apple-icloud-paid-siri-ai-upgrade/" target="_blank" rel="noopener">MacRumors</a></li>
       <li><span class="kind">Source</span><a href="https://help.openai.com/en/articles/20001047-ads-in-chatgpt" target="_blank" rel="noopener">OpenAI - Ads in ChatGPT</a> · <a href="https://openai.com/policies/health-privacy-policy/" target="_blank" rel="noopener">Health privacy notice</a> · <a href="https://openai.com/policies/chatgpt-wallet-privacy-notice/" target="_blank" rel="noopener">Wallet privacy notice</a></li>
-      <li><span class="kind">Report</span><a href="https://theagentlog.com/updates/2026-11-17-grok-third-party-training-suspension/" target="_blank" rel="noopener">The Agent Log - DPC and X's Grok Bot training</a></li>
+      <li><span class="kind">Report</span><a href="https://www.politico.eu/article/x-stops-training-ai-with-agents-data-after-ireland-intervened/" target="_blank" rel="noopener">POLITICO Europe - X stops training on its agent's data after Ireland intervened</a></li>
     </ul>
   </div>
 </section>
@@ -551,13 +577,13 @@ table.ledger td{font-size:13.5px}
     <span class="who">Edited by Selim · what your loop costs per month</span>
   </div>
 
-  <h2 class="head">The floor holds at ten cents, and the middle gets dearer in December</h2>
-  <p class="deck">The cheapest frontier-lab models did not move. Google's intro prices end. OpenAI cut its top model. And for most people, the cheapest option is a machine they already own.</p>
+  <h2 class="head">Ten cents in, under half a cent cached: the floor drops, and the middle reshuffles</h2>
+  <p class="deck">Meta undercut the cheapest tier on cached input. Google added two models and ends its intro prices. OpenAI cut its top model. And for most people, the cheapest option is a machine they already own.</p>
 
   <div class="cols cols-3">
-    <p class="dropcap">Two models share the floor: <b>Claude Haiku 5.5</b> and <b>GPT-6 Luna</b>, both $0.10 in, $0.01 cached, $0.50 out per million tokens. Haiku's price holds for prompts up to 100K tokens; above that it is $0.50 / $2.50. Gemini 2.5 Flash-Lite is $0.10 / $0.40. Nothing at this tier changed in the window.</p>
+    <p class="dropcap">Meta's <b>Muse Ember</b> (Nov 9) is the new floor: $0.10 in, $0.004 cached, $0.50 out per million tokens. <b>Claude Haiku 5.5</b> and <b>GPT-6 Luna</b> charge the same in and out but $0.01 cached. Haiku's price holds for prompts up to 100K tokens; above that it is $0.50 / $2.50. Artificial Analysis scores Muse Ember 36, level with Haiku 5.5, at about a third of the cost per task, mostly because cached input dominates agent workloads and it writes fewer tokens. Gemini 2.5 Flash-Lite is $0.10 / $0.01 / $0.40.</p>
 
-    <p>The middle moves up. Gemini 4 Carbon and Argon double from $2 / $10 to <b>$4 / $20</b> on December 1. Gemini 3.8 Flash and 3.6 Flash double from $0.75 / $3.75 to $1.50 / $7.50 on January 1. GPT-5.6 Sol's promotional price ends November 30. If you built on an intro price, re-run your numbers this week.</p>
+    <p>The middle reshuffles. Google released <b>Gemini 4 Neon</b> on Nov 18 at $3 / $0.15 / $15; Artificial Analysis scores it 61, a point above Carbon, at about 17% lower cost per task. <b>Gemini 4 Hydrogen</b> is now listed at $1.50 / $0.075 / $7.50, with a free tier; Google's page says free-tier data is "used to improve our products," and paid-tier data is not. Gemini 4 Carbon and Argon double from $2 / $10 to <b>$4 / $20</b> on December 1. Gemini 3.8 Flash and 3.6 Flash double from $0.75 / $3.75 to $1.50 / $7.50 on January 1. GPT-5.6 Sol's promotional price ends November 30. If you built on an intro price, re-run your numbers this week.</p>
 
     <p>At the top, OpenAI cut. <b>GPT-6.2 Astra</b> (Nov 17) is $8 / $0.40 / $40, against $10 / $1.00 / $50 for GPT-6 Astra. GPT-6.2 Sol keeps Sol's $2 / $10. Background requests now get 30% off with a 2-hour window or 40% off with an 8-hour window: a real discount for work that can wait.</p>
   </div>
@@ -639,55 +665,110 @@ table.ledger td{font-size:13.5px}
     <span class="who">Edited by Cyrus · what was proved, and who checked</span>
   </div>
 
-  <h2 class="head">The proof is checked. Nobody understands it yet.</h2>
-  <p class="deck">The Riemann Hypothesis, Navier-Stokes blow-up, Yang-Mills, VP versus VNP, Smale's ninth problem. The question this month is no longer "can AI do this." It is "what has been checked, and by whom."</p>
+  <h2 class="head">Two proofs of the Riemann Hypothesis in one day. One passes every machine check. The other is a draft under repair.</h2>
+  <p class="deck">On November 20 an AI-assisted proof arrived as 17 million lines of Lean, and hours later a 940-page proof "all human, with no AI" arrived from Stanford. Six days on, they are in very different places. Then a dozen more famous problems from the same week (VP versus VNP, the matrix multiplication exponent, minimum spanning trees, Navier-Stokes, the sunflower conjecture and more), each with what has and has not been checked.</p>
+
+  <h3 class="sub" style="margin-top:6px">The AI-assisted proof: Alpöge, with Claude</h3>
+  <div class="cols cols-2">
+    <p class="dropcap">On November 20 Levent Alpöge, a number theorist at Anthropic on leave from Harvard, posted a short note: "I believe I have, working with Claude, discovered a proof of the Riemann Hypothesis." The proof is a Lean library of <b>175,187 modules</b>, about 17 million lines. Its five headline theorems are the Riemann Hypothesis, stated with Mathlib's own definition, and four statements of GRH for Dirichlet L-functions, for every modulus and every character. Other L-functions (Dedekind zeta functions, Hecke and automorphic L-functions) are not covered. His timeline puts the work between October 6 and November 16. He released no prose proof; in his words, "I decided to only present Lean." His earlier line about a 250,000-page prose version was, he said on November 23, a joke.</p>
+
+    <p>The checks are as complete as formal checks get. Andrew Sutherland's page at MIT, final on November 25, lists every one as passed: zero build errors; only the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>; Lean's default and paranoid kernels plus three independently written kernels (nanoda, con-leche, lean4lean) accept the 61.6 GB exported proof; three separate tools confirm that the theorem proved is exactly Mathlib's statement; a sandboxed rebuild reproduces the export byte for byte; and the canonical <code>lake comparator</code> run reports "Your solution is okay!" As a check that does not lean on Mathlib's definition of zeta, the proof was combined with an independent formalization to give Robin's and Lagarias's inequalities, statements about divisor sums only, and those passed the same checkers.</p>
+
+    <p>On November 21 the Lean FRO and the Mathlib Initiative wrote: "We have full confidence that Alpöge's proof of the Riemann Hypothesis is correct." On November 25 Luke Sernau, also at Anthropic, published a shorter version with Claude: a "readable" edition of about 300,000 lines and a "compact" one of about 76,000. Sutherland's checks of both finished on November 26, all passed. The community repository now builds on the readable edition. Sernau's README is plain about the limit: "No mathematician has read it through, and no paper comes with it."</p>
+
+    <p>Understanding is the open part. Terence Tao: "an (enormous) Lean-only proof" that "appears to use the full power of modern developments on the Langlands program and arithmetic geometry." On November 24 Anurag Sahay, Will Sawin and Lior Silberman opened a G.R.H. Polymath, in a guest post on Tao's blog, to extract a proof a human can read. Reactions split on presentation, not correctness. James Maynard (Oxford): "If this fully checks out, it is clearly a historic milestone," and "I suspect that the proof will turn out to be correct." Andrew Granville (Montreal) called Alpöge's note "garbled" and tied the timing to Anthropic's share price after its November 19 IPO. Alpöge's note answers that in advance: "There is an obvious cynical view, to do with the timing, but it is false."</p>
+  </div>
+
+  <h3 class="sub">The human proof: Masullo, "all human, with no AI"</h3>
+  <div class="cols cols-2">
+    <p>Hours later Ravi Vakil (Stanford; president of the American Mathematical Society) posted, on his course blog, a 940-page manuscript by Alessandro Maria Masullo, a former PhD student of Brian Conrad at Stanford: <i>The Music of the Primes</i>. It claims more than Alpöge's library does: GRH for the Hecke L-functions of every number field. Masullo writes that it "took nearly 12 years to assemble," and that "the introduction itself is unfinished." Vakil: Conrad "has been looking closely at it for months," it was "so far looking good to him," and the plan had been a year of polishing before an announcement.</p>
+
+    <p>It has no verification yet, only verification efforts, and they have found problems. About eight hours after posting, Vakil added that several people had reported "problems in the proposed proof, identified with the assistance of different AI models," and: "I make no claim as to the correctness of the proof strategy." Conrad told Scientific American: "It's undergoing major revision." The manuscript itself says Masullo and Conrad "are aware of several glitches." We read the step that should conclude the proof: in Chapter 13, Theorem 13.3.1.2 reads "Insert statement," with the footnote "State and prove the Main Theorems."</p>
+
+    <p>A volunteer Lean formalization (<code>mccorvie/riemann-masullo</code>, started November 20) is the nearest thing to a check. It reports that it is "close to its end": all seven target theorems now rest on one statement with no proof, the paper's Theorem 12.5.1.1 on pp. 519-520, and in Lean that statement is equivalent to the main claim, so nothing weaker can replace it. Its errata file has hundreds of entries, mostly found by AI agents and, it says, none yet reviewed by a specialist. A separate public audit (November 21) gives counterexamples to several intermediate theorems and concludes the manuscript "does not prove GRH as written." Both stress that nothing found contradicts GRH itself: the problems are in the proof, not the conjecture.</p>
+
+    <p>The fair summary: one proof is certainly correct as a formal statement and not yet understood; the other is written for humans, with a twelve-year history and a serious reviewer, but its key step is missing or unproven as printed. Neither has been refereed. No Clay prize has been awarded.</p>
+  </div>
+
+  <table>
+    <thead><tr><th>As of Nov 26</th><th>Alpöge (with Claude)</th><th>Masullo (human, no AI)</th></tr></thead>
+    <tbody>
+      <tr><td>Released</td><td>Nov 20, alpo.ge</td><td>Nov 20, hours later, Vakil's Math 216 blog</td></tr>
+      <tr><td>Form</td><td>Lean only: 17M lines; shorter versions of 300K and 76K lines (Nov 25)</td><td>940-page manuscript, mid-revision; no Lean from the author</td></tr>
+      <tr><td>Claims</td><td>RH, and GRH for Dirichlet L-functions</td><td>GRH for Hecke L-functions of every number field (includes RH)</td></tr>
+      <tr><td>Machine check</td><td><span class="tag t-good">Passed</span> every kernel and comparator, for all three versions</td><td><span class="tag t-bad">Not passed</span> volunteer Lean port: everything rests on one unproved step (Thm 12.5.1.1)</td></tr>
+      <tr><td>Human review</td><td>None complete; Polymath started Nov 24</td><td>Months of informal review by Conrad; problems reported within 8 hours; "major revision"</td></tr>
+      <tr><td>Final step written?</td><td>Yes, in Lean</td><td>No: Thm 13.3.1.2 reads "Insert statement"</td></tr>
+      <tr><td>Status</td><td><span class="tag t-good">Formally certified</span> not yet understood</td><td><span class="tag t-warn">Unverified draft</span> under repair</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">The rest of the week: a dozen more famous problems, and where each stands</h3>
+  <p style="max-width:80ch">The Riemann Hypothesis was not alone. Between November 20 and 25, AI-assisted work claimed answers to problems in complexity, algorithms, combinatorics, fluid dynamics and quantum computing that had been open for decades. The labs now publish by pushing papers and Lean files to GitHub, often without a press release. Scott Aaronson (UT Austin), on November 25: "my working assumption by this point is that any proof that comes directly from OpenAI or Anthropic is correct barring information to the contrary." Others urge more care: Peter Woit disputes whether OpenAI's Yang-Mills result meets the Clay standard, and Kevin Buzzard found Lean-backed papers in OpenAI's October release that did not formalize their main theorem. For each claim below we say exactly what a machine has checked and what it has not.</p>
 
   <div class="cols cols-2">
-    <p class="dropcap">Start with what is settled. The Lean library Levent Alpöge released on November 20 has <b>175,187 modules</b>, about 17 million lines and about 819,000 lemmas. Its five headline theorems are the Riemann Hypothesis and four statements of GRH for Dirichlet L-functions. Andrew Sutherland's verification page at MIT, last updated November 25, lists every check as passed: the code compiles with zero errors; the theorems use only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>; two independently written kernels, nanoda and con-leche, accept the full export; lean4lean accepts every module; Lean's paranoid kernel accepts it; and the canonical <code>lake comparator</code> run reports "Your solution is okay!" A shorter Lean proof followed on November 25.</p>
+    <p><b>VP &ne; VNP</b> (Valiant, 1979), the algebraic analogue of P &ne; NP, claimed by two labs on the same day. Anthropic posted its proof on November 23: the result "was discovered by an internal research Claude model," which also wrote the paper and the Lean proof, and it gives a circuit lower bound of exp(&Omega;(log<sup>4/3</sup> n)), also for approximating circuits. OpenAI posted its own that night, which its changelog says the model found on November 6, with exp(&Omega;(log<sup>5/4</sup> n)). On November 24 OpenAI went further: VF &sub; VBP &sub; VP &sub; VNP, every inclusion strict, over every field, and a stronger exp(c(log N)<sup>2</sup>/(log log N)<sup>2</sup>) bound for the permanent and Hamiltonian cycle, which is not formalized. The headline separations are proved in Lean and pass the comparator. Anthropic's README: "no human mathematician has checked the proof," and "no machine checks that this file says what is claimed": a person still has to confirm the Lean statement is the conjecture. Aaronson writes that the two techniques look similar: a strong "compression" step, then diagonalization, which is how they could avoid the natural-proofs barrier.</p>
 
-    <p>The Lean FRO and the Mathlib Initiative say the four criteria in Kevin Buzzard's November 12 post are all met, and that the theorem proved is "exactly Mathlib's statement of the Riemann Hypothesis." That statement was vetted by hand by experts in Lean and number theory. Terence Tao writes that it was generated with "an internal AI model" and that it appears to use "the full power of modern developments on the Langlands program." On November 24 a GRH Polymath (Sahay, Sawin, Silberman) opened on Tao's blog to extract a proof a human can read. No Clay prize has been awarded.</p>
+    <p><b>The exponent of matrix multiplication is 9/4</b> (OpenAI, November 24). The question dates to Strassen's 1969 algorithm. OpenAI's October 6 release included a paper, dated October 2, proving &omega; &le; 9/4 over the complex numbers, far below the previous best of about 2.371. Two independent human write-ups on arXiv (Baitian Li, Nov 3; Doğan, Lysikov, Sakabe and Walter, Nov 6) have since re-proved that upper bound, the second over every field. The new paper claims the matching lower bound, so &omega; is exactly 9/4 and not 2, as many experts expected. Lean proves that the exponent is exactly 9/4 over every field, including when division is allowed; only the explicit count of at least n<sup>9/4</sup>/2 multiplication gates is not formalized. Aaronson: "I never expected this challenge to be all that much easier than P &ne; NP." No human has yet published a check of the lower bound.</p>
 
-    <p>The same day, Alpöge and Tristan Buckmaster (NYU) posted <b>finite-time blow-up for the unforced 3D Navier-Stokes equations</b>, with smooth data on R³ and on the torus. If it holds, it settles the Millennium problem in the negative direction. The paper says: "We used Anthropic models (Claude) throughout this work, and no others." It has a Lean formalization, but the certificate behind the computer-assisted step is "to be released soon," with only its hash given. A companion paper with Coiculescu gives smooth periodic <b>Euler</b> blow-up; Tao calls it the most digested of the three.</p>
+    <p><b>A deterministic linear-time algorithm for minimum spanning trees</b> (ECCC, November 23), by Sanjeev Khanna and Junkai Song (NYU) and Aaron Putterman (Harvard). This had been open since Chazelle's near-linear O(m &alpha;(m,n)) algorithm of 2000; a randomized linear-time algorithm has existed since 1995. The paper's AI acknowledgment says "the main ideas in this paper were entirely generated by AI - specifically 6.2 Astra ... with minimal human intellectual intervention," and that the authors "worked to first carefully verify, and then to simplify." That makes it the reverse of the lab releases: a human-written, human-checked paper with no Lean proof. Not yet refereed.</p>
 
-    <p>Then the claims that are formal but unread. On November 23 and 24, Anthropic and OpenAI each posted a Lean proof that <b>VP &ne; VNP</b>, Valiant's 1979 algebraic version of P versus NP. Anthropic's README says plainly: "no human mathematician has checked the proof." OpenAI's November 24 batch adds nine preprints. Only part of each is formalized: the Lean proof of <b>Smale's ninth problem</b> covers rational data, not the real coefficients Smale asked about; <b>ω = 9/4</b> is proved in Lean only for division-free circuits; the <b>Erdős-Rado sunflower conjecture</b> is proved in a weaker form, and erdosproblems.com still lists problem #20 as open.</p>
+    <p><b>Fourier transforms and integer multiplication</b> (OpenAI, November 24). The number of two-input linear gates needed for a finite Fourier transform of size N is N(log N)<sup>1/2+o(1)</sup>, with an upper bound that beats the FFT's N log N and a matching lower bound; Lean proves both in that gate model. Integer multiplication on a multitape Turing machine takes n(log n)<sup>1/2+o(1)</sup> time; the matching lower bound holds only if a form of the Weak Exponential Time Hypothesis is true.</p>
+
+    <p><b>Linear programming and the Hirsch conjecture</b> (OpenAI, November 24). One paper claims a strongly polynomial algorithm for linear programs with real coefficients, which is Smale's ninth problem; Lean covers only rational data in a rational-arithmetic machine model, so Smale's question as asked is not machine-checked. The companion paper disproves the polynomial Hirsch conjecture: simple polytopes whose edge diameter grows faster than any polynomial in the number of facets. That one is formalized.</p>
+
+    <p><b>The Erdős-Rado sunflower conjecture</b> (OpenAI, November 24; Erdős problem #20, a $1,000 prize). Lean proves the conjecture as usually stated: for each r there is a constant C<sub>r</sub> so that more than C<sub>r</sub><sup>k</sup> sets of size k always contain an r-petal sunflower. The paper's explicit size for that constant is not formalized. erdosproblems.com had not changed its status when we checked.</p>
+
+    <p><b>Two messages suffice for quantum interactive proofs</b> (arXiv, November 23). Yupan Liu proves QIP(2) = PSPACE, a central open question in quantum complexity since 2000. Aaronson notes the work used AI help "so standard that it didn't even raise an eyebrow." Human-written, 17 pages, not yet refereed.</p>
+
+    <p><b>Blow-up for the Euler and Navier-Stokes equations</b> (November 20). Two papers on fluid flow, both with Lean formalizations. Alpöge, Tristan Buckmaster (NYU) and Matei Coiculescu construct smooth periodic initial data for the 3D incompressible <b>Euler</b> equations whose solution blows up in finite time ("We used Claude and Codex throughout this work"). Tao calls it the most digested of the three November 20 results. Alpöge and Buckmaster claim the same for the unforced 3D <b>Navier-Stokes</b> equations, with smooth data on R³ and on the torus. If it holds, it settles that Millennium problem in the negative ("We used Anthropic models (Claude) throughout this work, and no others"). Tao: the strategy is "broadly clear," but "more work needs to be done to create a proper, professionally written proof." The Navier-Stokes formalization has gaps its own README states. The computer-assisted certificate is not released; only its hash is given, and the paper says "will be released soon." The interval-arithmetic computation that checks it "is not part of the formalization." And one patched package "was not rebuilt when this repository was assembled."</p>
   </div>
 
   <div class="pull" style="--accent:#5a2620">"A machine check tells you a proof is correct. It does not tell you why, and it does not tell you the formal statement means what the famous problem means. Those parts are still a human job."
     <small>- Cyrus, Research Frontier</small>
   </div>
 
-  <h3 class="sub">The verification ledger</h3>
-  <p style="font-size:14px;color:var(--ink-soft);max-width:80ch">Four questions per claim. Does it compile in Lean? Do independent kernels accept it? Has a tool matched the proved theorem to the intended statement? Has a human read the argument? A blank means the source does not say.</p>
+  <h3 class="sub">The status ledger: every major claim of the fortnight</h3>
+  <p style="font-size:14px;color:var(--ink-soft);max-width:80ch">"Machine check" means Lean builds the proof and a comparator matches the theorem to a separately written statement. "Human check" means a person other than the AI has followed the argument. A machine check can still miss a mismatch between the formal statement and the famous problem; we note where the formal statement is weaker than the claim.</p>
   <table class="ledger">
-    <thead><tr><th>Claim</th><th>Who, when</th><th>Lean builds</th><th>Independent kernels</th><th>Statement matched</th><th>Human review</th><th>Verdict</th></tr></thead>
+    <thead><tr><th>Claim</th><th>Who, when</th><th>AI role</th><th>Machine check</th><th>Human check</th><th>Status, Nov 26</th></tr></thead>
     <tbody>
-      <tr><td><b>Riemann Hypothesis + GRH (Dirichlet)</b></td><td>Alpöge, with Claude · Nov 20</td><td class="ck">✓</td><td class="ck">✓ nanoda, con-leche, lean4lean</td><td class="ck">✓ comparator, con-leche, con-ron</td><td>Polymath started Nov 24</td><td><span class="tag t-good">Certified by Lean FRO</span></td></tr>
-      <tr><td><b>Unforced 3D Navier-Stokes blow-up</b></td><td>Alpöge, Buckmaster · Nov 20</td><td class="ck">✓</td><td></td><td></td><td>Human authors; "needs more work" (Tao)</td><td><span class="tag t-warn">Certificate unreleased</span></td></tr>
-      <tr><td><b>Smooth periodic 3D Euler blow-up</b></td><td>Alpöge, Buckmaster, Coiculescu · Nov 20</td><td></td><td></td><td></td><td>Human-readable write-up; most digested (Tao)</td><td><span class="tag t-warn">Under review</span></td></tr>
-      <tr><td><b>Yang-Mills existence (not mass gap)</b></td><td>OpenAI · Oct 27; assessed Nov 9-25</td><td class="ck">✓</td><td></td><td class="ck">✓ comparator</td><td>Gross group: "We do not claim to fully understand the proof yet"</td><td><span class="tag t-warn">Disputed scope</span></td></tr>
-      <tr><td><b>VP &ne; VNP over every field</b></td><td>Anthropic · Nov 23 · OpenAI · Nov 24</td><td class="ck">✓</td><td class="ck">✓ nanoda</td><td class="ck">✓ comparator in CI</td><td>None</td><td><span class="tag t-warn">Formal, unread</span></td></tr>
-      <tr><td><b>Smale's 9th problem (strongly polynomial LP)</b></td><td>OpenAI · Nov 24</td><td>Rational data only</td><td></td><td></td><td>None</td><td><span class="tag t-bad">Partly formalized</span></td></tr>
-      <tr><td><b>Polynomial Hirsch conjecture disproved</b></td><td>OpenAI · Nov 24</td><td class="ck">✓</td><td></td><td></td><td>None</td><td><span class="tag t-warn">Formal, unread</span></td></tr>
-      <tr><td><b>Matrix multiplication ω = 9/4</b></td><td>OpenAI · Nov 24</td><td>Division-free model only</td><td></td><td></td><td>None</td><td><span class="tag t-bad">Partly formalized</span></td></tr>
-      <tr><td><b>Sunflower conjecture (Erdős #20)</b></td><td>OpenAI · Nov 24</td><td>Weaker C<sub>r</sub><sup>k</sup> form</td><td></td><td></td><td>None; erdosproblems.com lists it open</td><td><span class="tag t-bad">Partly formalized</span></td></tr>
-      <tr><td><b>Signal protocol core code verified</b></td><td>Google DeepMind, AlphaProof Code · Nov 10</td><td class="ck">✓ 6M+ lines</td><td></td><td>Humans reviewed all specs</td><td>Re-inserted 2 old bugs; both caught</td><td><span class="tag t-good">Open artifacts</span></td></tr>
+      <tr><td><b>Riemann Hypothesis + GRH (Dirichlet)</b></td><td>Alpöge · Nov 20</td><td>Found with Claude; Lean only</td><td class="ck">✓ every kernel and comparator</td><td>None complete; Polymath from Nov 24</td><td><span class="tag t-good">Formally certified</span></td></tr>
+      <tr><td><b>Same, shorter: 300K / 76K lines</b></td><td>Sernau (Anthropic) · Nov 25</td><td>With Claude</td><td class="ck">✓ comparator --paranoid, all kernels</td><td>"No mathematician has read it through"</td><td><span class="tag t-good">Formally certified</span></td></tr>
+      <tr><td><b>GRH, Hecke L-functions, every number field</b></td><td>Masullo · Nov 20</td><td>None ("all human")</td><td>Volunteer port: rests on one unproved step</td><td>Conrad, informally; problems found in 8 hours</td><td><span class="tag t-bad">Unverified draft</span></td></tr>
+      <tr><td><b>Unforced 3D Euler blow-up</b></td><td>Alpöge, Buckmaster, Coiculescu · Nov 20</td><td>Claude and Codex</td><td class="ck">✓ Lean formalization</td><td>Human-readable paper; "most digested" (Tao)</td><td><span class="tag t-good">Strongest of the PDE claims</span></td></tr>
+      <tr><td><b>Unforced 3D Navier-Stokes blow-up</b></td><td>Alpöge, Buckmaster · Nov 20</td><td>Claude</td><td>Partial: certificate unreleased; one package not rebuilt</td><td>Strategy "broadly clear" (Tao); write-up unfinished</td><td><span class="tag t-warn">Incomplete</span></td></tr>
+      <tr><td><b>VP &ne; VNP</b></td><td>Anthropic · Nov 23; OpenAI · Nov 23</td><td>Found and written by AI</td><td class="ck">✓ comparator, nanoda</td><td>None</td><td><span class="tag t-warn">Formal, unread</span></td></tr>
+      <tr><td><b>VF &sub; VBP &sub; VP &sub; VNP, all strict</b></td><td>OpenAI · Nov 24</td><td>AI</td><td class="ck">✓ separations; explicit n<sup>&Omega;((log n)^1/12)</sup> bound not formalized</td><td>None</td><td><span class="tag t-warn">Formal, unread</span></td></tr>
+      <tr><td><b>Matrix multiplication &omega; = 9/4</b></td><td>OpenAI · upper bound Oct 2 (released Oct 6), lower bound Nov 24</td><td>AI</td><td class="ck">✓ exponent exactly 9/4, with or without division; gate count not formalized</td><td>Upper bound re-proved by two human teams; lower bound unread</td><td><span class="tag t-warn">Lower bound unread</span></td></tr>
+      <tr><td><b>Deterministic linear-time MST</b></td><td>Khanna, Putterman, Song · Nov 23</td><td>"Main ideas ... entirely generated by" GPT-6.2 Astra</td><td>None</td><td>Authors verified and rewrote; unrefereed</td><td><span class="tag t-warn">Human-checked by authors</span></td></tr>
+      <tr><td><b>Fourier transform: N(log N)<sup>1/2+o(1)</sup> gates</b></td><td>OpenAI · Nov 24</td><td>AI</td><td class="ck">✓ upper and lower bounds, binary linear gates</td><td>None</td><td><span class="tag t-warn">Formal, unread</span></td></tr>
+      <tr><td><b>Integer multiplication on tapes</b></td><td>OpenAI · Nov 24</td><td>AI</td><td>Partly; lower bound conditional on Weak ETH</td><td>None</td><td><span class="tag t-warn">Formal, unread; conditional</span></td></tr>
+      <tr><td><b>Smale's 9th problem (strongly polynomial LP)</b></td><td>OpenAI · Nov 24</td><td>AI</td><td>Rational data only; Smale asked for real numbers</td><td>None</td><td><span class="tag t-bad">Main claim not formalized</span></td></tr>
+      <tr><td><b>Polynomial Hirsch conjecture disproved</b></td><td>OpenAI · Nov 24</td><td>AI</td><td class="ck">✓</td><td>None</td><td><span class="tag t-warn">Formal, unread</span></td></tr>
+      <tr><td><b>Sunflower conjecture (Erdős #20)</b></td><td>OpenAI · Nov 24</td><td>AI</td><td class="ck">✓ the conjecture; explicit base not formalized</td><td>None; erdosproblems.com still lists it open</td><td><span class="tag t-warn">Formal, unread</span></td></tr>
+      <tr><td><b>QIP(2) = PSPACE</b></td><td>Yupan Liu · Nov 23</td><td>AI-assisted (Aaronson)</td><td>None</td><td>Human-written; unrefereed</td><td><span class="tag t-warn">Preprint</span></td></tr>
+      <tr><td><b>Yang-Mills existence (not mass gap)</b></td><td>OpenAI · Oct 27; reviews Nov 10, Nov 25</td><td>AI</td><td class="ck">✓ comparator, Lean kernel only</td><td>Gross group: "We do not claim to fully understand the proof yet"</td><td><span class="tag t-warn">Scope disputed (Woit)</span></td></tr>
+      <tr><td><b>Aaronson-Ambainis conjecture</b> (context, ~Nov 6)</td><td>Physical Superintelligence</td><td>Internal Claude model with PSI's harness</td><td class="ck">✓ Lean certificate</td><td>MIT-Stanford exposition; a 5-page human proof</td><td><span class="tag t-good">Human-verified</span></td></tr>
+      <tr><td><b>Signal protocol core code</b></td><td>Google DeepMind · Nov 10</td><td>AlphaProof Code agents</td><td class="ck">✓ 6M+ lines of Lean</td><td>Humans reviewed every spec; 2 re-inserted old bugs proved insecure</td><td><span class="tag t-good">Open artifacts</span></td></tr>
     </tbody>
   </table>
 
   <div class="cols cols-2">
     <div>
       <h3 class="sub">Science and code, in brief</h3>
-      <p><b>Protein binders from a general model</b> (OpenAI, Nov 24). GPT-6-family models designed minibinders; 35 of 322 bound one of five targets in the lab (10.9%), 18 of them against IL-17A. In an antibody redesign, 128 of 182 kept binding. Lab work by the partner Onava. OpenAI's own caveats: specialist tools such as RFdiffusion and ProteinMPNN did generation and filtering, and only binding was shown, not function. Company-reported; no independent replication.</p>
-      <p><b>Signal, formally verified</b> (Google DeepMind, Nov 10). Agents wrote more than 6 million lines of Lean in about four weeks; humans reviewed every specification. As a test, the team put two old bugs back, and the system produced proofs that those versions were insecure. It found no new bugs. Signal's CTO gave a supportive quote.</p>
-      <p><b>What did not change.</b> The review of October's claimed refutations of the Exponential Time Hypothesis, led by Impagliazzo, Paturi and Williams, has published no verdict. Kevin Buzzard reported on Nov 12 that about 38 of the 290 Lean-backed papers in OpenAI's October release do not state or prove their main theorem in Lean. A tweet claiming 17 new results including Erdős #985 has no public repository or comparator log; we do not count it.</p>
+      <p><b>Signal, formally verified</b> (Google DeepMind, Nov 10). Agents wrote more than 6 million lines of Lean in about four weeks; humans reviewed every specification. As a test, the team put two old bugs back, and the system produced proofs that those versions were insecure. Signal's CTO, Ehren Kret, gave a supportive quote, and the artifacts are open source.</p>
+      <p><b>What did not change.</b> OpenAI's Yang-Mills claim (existence, not the mass gap) has a Gross-chaired review group whose Nov 10 assessment says "We do not claim to fully understand the proof yet," and that the result does not prove the infinite-volume limit is unique or that there is a mass gap; Peter Woit argues it does not meet the Clay standard. The review of October's claimed refutations of the Exponential Time Hypothesis, led by Impagliazzo, Paturi and Williams, has published no verdict. Kevin Buzzard reported on Nov 12 that "of the 290 OpenAI theorems which come with Lean code, around 38 of them have the property that the Lean code does not even state, let alone prove, the main theorem." A tweet claiming 17 new results including Erdős #985 has no public repository or comparator log; we do not count it.</p>
     </div>
     <div>
       <div class="chartcard" style="--accent:#5a2620">
         <h4>Fig. 5 - ARC-AGI-3, top published scores</h4>
         <canvas id="arcChart" height="150"></canvas>
-        <p>From arcprize.org/results. Epoch AI rated ARC-AGI-3 "Flawed" on Oct 30 because labs used different harnesses. A benchmark at 100% now measures harnesses more than models.</p>
+        <p>From arcprize.org/results. Epoch AI rated ARC-AGI-3 "Flawed" on Oct 30: it scores action efficiency, which mixes ability with behaviour; the official harness under-elicits models (GPT-6 Astra scored 62.7% with it and 98.6% with a provider adapter); and harness, prompt and leaderboard are unversioned. A benchmark at 100% tells us little now.</p>
       </div>
       <div class="dispatch" style="--accent:#5a2620;margin-top:0">
+        <span class="lbl">A rumour we do not print as fact</span>
+        <p style="margin:0 0 10px;font-size:14.5px">On Nov 25 Scott Aaronson wrote that he is "virtually certain, from multiple reliable sources, that the AI labs are now sitting on one or more bombshells" in algorithms that break deployed cryptography, but "much, much less confident about the specific nature" of them. Nature reported on Nov 26 that the rumours concern RSA and other public-key systems and "could not be confirmed." No paper, no lab statement.</p>
         <span class="lbl">One number we could not confirm</span>
         <p style="margin:0;font-size:14.5px">A forum post on erdosproblems.com says GPT-6.2 Astra now solves 10% of FrontierMath Erdős (68 open problems, Lean proof required). Epoch's own page, last updated Oct 29, still lists GPT-6.1 Sol as best with 3 of 68. We print the 3.</p>
       </div>
@@ -699,11 +780,16 @@ table.ledger td{font-size:13.5px}
     <ul class="linklist">
       <li><span class="kind">Statement</span><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">Lean FRO and Mathlib Initiative - Lean verification of the Riemann Hypothesis</a></li>
       <li><span class="kind">Checks</span><a href="https://math.mit.edu/~drew/grh/" target="_blank" rel="noopener">Andrew Sutherland (MIT) - verification files for the RH Lean proof</a> · <a href="https://github.com/leanprover-community/riemann-hypothesis" target="_blank" rel="noopener">repository</a></li>
+      <li><span class="kind">Human proof</span><a href="https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/" target="_blank" rel="noopener">Vakil - Masullo announcement</a> · <a href="https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf" target="_blank" rel="noopener">Masullo - The Music of the Primes (PDF)</a> · <a href="https://github.com/mccorvie/riemann-masullo" target="_blank" rel="noopener">volunteer Lean port</a> · <a href="https://github.com/dvgyl/masullo-grh-proof-audit" target="_blank" rel="noopener">public audit</a> · <a href="https://www.nature.com/articles/d41586-026-03812-7" target="_blank" rel="noopener">Nature</a></li>
+      <li><span class="kind">Shorter proof</span><a href="https://github.com/lsernau/grh-lean" target="_blank" rel="noopener">Sernau - grh-lean</a> · <a href="https://math.mit.edu/~drew/shortgrh/" target="_blank" rel="noopener">Sutherland - its checks</a> · <a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">Alpöge - remark</a></li>
       <li><span class="kind">Commentary</span><a href="https://terrytao.wordpress.com/2026/11/" target="_blank" rel="noopener">Terence Tao - November 2026 posts</a> · <a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/" target="_blank" rel="noopener">Kevin Buzzard - "And the proof is checked in Lean"</a></li>
-      <li><span class="kind">Paper</span><a href="https://cims.nyu.edu/~tristanb/cc.pdf" target="_blank" rel="noopener">Alpöge, Buckmaster - Finite-time blow-up for the Navier-Stokes equations</a> · <a href="https://github.com/tristanbuckmaster/navier-stokes" target="_blank" rel="noopener">Lean repository</a></li>
+      <li><span class="kind">Paper</span><a href="https://github.com/tristanbuckmaster/navier-stokes/blob/main/paper/finite-time-blow-up-navier-stokes.pdf" target="_blank" rel="noopener">Alpöge, Buckmaster - Navier-Stokes blow-up</a> · <a href="https://github.com/tristanbuckmaster/navier-stokes" target="_blank" rel="noopener">its Lean repository</a> · <a href="https://cims.nyu.edu/~tristanb/cc.pdf" target="_blank" rel="noopener">Alpöge, Buckmaster, Coiculescu - Euler blow-up</a> · <a href="https://github.com/mcoiculescu/EulerBlowupPublic" target="_blank" rel="noopener">its Lean repository</a></li>
+      <li><span class="kind">Index</span><a href="https://github.com/openai/math/blob/main/CONTENTS.md" target="_blank" rel="noopener">OpenAI math - contents (families 379, 380)</a> · <a href="https://github.com/openai/math/blob/main/lean/docs/379.md" target="_blank" rel="noopener">Lean scope, 379</a> · <a href="https://github.com/openai/math/blob/main/lean/docs/380.md" target="_blank" rel="noopener">Lean scope, 380</a> · <a href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener">Anthropic formal-math</a></li>
+      <li><span class="kind">Paper</span><a href="https://eccc.weizmann.ac.il/report/2026/339/" target="_blank" rel="noopener">Khanna, Putterman, Song - deterministic linear-time MST (ECCC TR26-339)</a> · <a href="https://arxiv.org/abs/2611.31236" target="_blank" rel="noopener">Liu - QIP(2) = PSPACE</a> · <a href="https://arxiv.org/abs/2611.09716" target="_blank" rel="noopener">Doğan et al. - the 9/4 upper bound</a> · <a href="https://arxiv.org/abs/2611.04175" target="_blank" rel="noopener">Li - the 9/4 upper bound</a></li>
+      <li><span class="kind">Commentary</span><a href="https://scottaaronson.blog/?p=10362" target="_blank" rel="noopener">Aaronson - VP &ne; VNP and MST (Nov 24)</a> · <a href="https://scottaaronson.blog/?p=10379" target="_blank" rel="noopener">Aaronson - &omega; = 9/4 (Nov 25)</a> · <a href="https://scottaaronson.blog/?p=10295" target="_blank" rel="noopener">Aaronson - Aaronson-Ambainis (Nov 8)</a> · <a href="https://www.nature.com/articles/d41586-026-03875-6" target="_blank" rel="noopener">Nature - the encryption rumour</a></li>
       <li><span class="kind">Review</span><a href="https://github.com/yang-mills-group/YM" target="_blank" rel="noopener">Yang-Mills review group</a> · <a href="https://www.math.columbia.edu/~woit/wordpress/?p=15986" target="_blank" rel="noopener">Peter Woit's objection</a></li>
       <li><span class="kind">Repos</span><a href="https://github.com/anthropics/formal-math/tree/main/vp-vnp" target="_blank" rel="noopener">Anthropic - VP &ne; VNP</a> · <a href="https://github.com/openai/math/blob/main/history.md" target="_blank" rel="noopener">OpenAI - math history</a> · <a href="https://www.erdosproblems.com/20" target="_blank" rel="noopener">erdosproblems.com #20</a></li>
-      <li><span class="kind">Source</span><a href="https://deepmind.google/blog/formal-verification-signal-protocol" target="_blank" rel="noopener">Google DeepMind - verifying Signal</a> · <a href="https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/" target="_blank" rel="noopener">OpenAI - protein design</a> · <a href="https://arcprize.org/results" target="_blank" rel="noopener">ARC Prize results</a> · <a href="https://epoch.ai/benchmarks/frontiermath-erdos" target="_blank" rel="noopener">Epoch - FrontierMath Erdős</a></li>
+      <li><span class="kind">Source</span><a href="https://deepmind.google/blog/formal-verification-signal-protocol" target="_blank" rel="noopener">Google DeepMind - verifying Signal</a> · <a href="https://arcprize.org/results" target="_blank" rel="noopener">ARC Prize results</a> · <a href="https://epoch.ai/benchmarks/frontiermath-erdos" target="_blank" rel="noopener">Epoch - FrontierMath Erdős</a></li>
     </ul>
   </div>
 </section>
@@ -735,8 +821,8 @@ table.ledger td{font-size:13.5px}
         <div class="ev"><time>~Nov 10 · reversed</time><b>Grok watermark</b><p>xAI's docs now read "Text watermarking is off by default." Admins opt in per model; some models can be locked on. No public test of paraphrase survival exists, for xAI or anyone else.</p></div>
         <div class="ev"><time>Nov 12 · in force</time><b>Anthropic usage policy</b><p>No enforcement actions reported.</p></div>
         <div class="ev"><time>Open</time><b>OpenAI's round</b><p>Still the first ~$11B tranche, with about $9B more expected "in coming weeks." Reports disagree on whether $1.25T is pre- or post-money.</p></div>
-        <div class="ev"><time>Open</time><b>GPT-6 Cyber disclosure list</b><p>No public list, and no promise of one. Only the 81 Firefox bugs (Mozilla advisory mfsa2026-118) have an outside check.</p></div>
-        <div class="ev"><time>Nov 19 · partial</time><b>H200 licensing</b><p>No new beneficial-ownership rule. The House Foreign Affairs Committee released a BIS summary: 879,868 H200 and MI325X chips approved across 21 applications, out of 3,444,160 requested.</p></div>
+        <div class="ev"><time>Open</time><b>GPT-6 Cyber disclosure list</b><p>No public list, and no promise of one. Mozilla's advisory mfsa2026-118 (Oct 27) credits 41 of its 167 fixes to OpenAI: 34 to "OpenAI Codex Security" and 7 to an OpenAI researcher. The figure of 81 is OpenAI's own.</p></div>
+        <div class="ev"><time>Nov 19 · partial</time><b>H200 licensing</b><p>No new beneficial-ownership rule. On Nov 19 the House Foreign Affairs Committee said BIS approved about 879,000 H200 and MI325X chips for China out of about 3.4 million requested (Reuters). On Nov 12 Nvidia said CEO Jensen Huang had resigned; Nvidia gave no reason, and AP reports "a possible Chinese spying scandal."</p></div>
       </div>
     </div>
   </div>
@@ -746,8 +832,8 @@ table.ledger td{font-size:13.5px}
     <div class="oddsrow"><span class="lbl">Gemini 4 Carbon and Argon list at $4 / $20 on Dec 1, as published</span><span class="pct">85%</span><div class="oddsbar"><i style="width:85%"></i></div></div>
     <div class="oddsrow"><span class="lbl">Ollama runs Inkling 2 Mini on Windows or Linux (not only Apple silicon)</span><span class="pct">55%</span><div class="oddsbar"><i style="width:55%"></i></div></div>
     <div class="oddsrow"><span class="lbl">The GRH Polymath posts a human-readable outline of at least one main step</span><span class="pct">40%</span><div class="oddsbar"><i style="width:40%"></i></div></div>
+    <div class="oddsrow"><span class="lbl">A revised Masullo manuscript is posted</span><span class="pct">20%</span><div class="oddsbar"><i style="width:20%"></i></div></div>
     <div class="oddsrow"><span class="lbl">The Navier-Stokes computer-assisted certificate is released</span><span class="pct">35%</span><div class="oddsbar"><i style="width:35%"></i></div></div>
-    <div class="oddsrow"><span class="lbl">Microsoft publishes quantized Aion 1.0 builds</span><span class="pct">35%</span><div class="oddsbar"><i style="width:35%"></i></div></div>
     <div class="oddsrow"><span class="lbl">The Character.AI auction closes Dec 1 with the chat logs included</span><span class="pct">25%</span><div class="oddsbar"><i style="width:25%"></i></div></div>
     <div class="oddsrow"><span class="lbl">erdosproblems.com marks problem #20 (sunflower) as solved</span><span class="pct">10%</span><div class="oddsbar"><i style="width:10%"></i></div></div>
   </div>
@@ -761,7 +847,7 @@ table.ledger td{font-size:13.5px}
       <tr><td class="num">Dec 1</td><td>Gemini 4 Carbon and Argon double to $4 / $20</td><td>Re-run any budget built on the intro price.</td></tr>
       <tr><td class="num">Dec 1</td><td>Character.AI auction</td><td>Whether chat logs can be sold as a bankruptcy asset.</td></tr>
       <tr><td class="num">Jan 1, 2027</td><td>Gemini 3.8 and 3.6 Flash double to $1.50 / $7.50</td><td>The mid-cheap tier gets dearer.</td></tr>
-      <tr><td class="num">Jan 10, 2027</td><td>BIS 50% Affiliates Rule suspension reportedly ends</td><td>The ownership question in chip exports.</td></tr>
+      <tr><td class="num">Jan 10, 2027</td><td>BIS stay of the 50% Affiliates Rule ends (set by final rule, Nov 5)</td><td>The ownership question in chip exports.</td></tr>
       <tr><td class="num">End Jan 2027</td><td>Aion 1.0 becomes the Windows on-device model</td><td>Local AI as the default on Copilot+ PCs.</td></tr>
     </tbody>
   </table>
@@ -784,10 +870,18 @@ table.ledger td{font-size:13.5px}
     <tbody>
       <tr><td>RH proof is correct</td><td>Lean build, axiom audit, Lean's default and paranoid kernels plus three independent kernels, three statement-matching tools; joint statement by Lean FRO and Mathlib Initiative</td><td><span class="tag t-good">Checked</span> - we read both primary pages</td></tr>
       <tr><td>RH proof is understood</td><td>Nothing yet; Polymath opened Nov 24</td><td><span class="tag t-warn">Open</span></td></tr>
-      <tr><td>Navier-Stokes blow-up</td><td>Paper plus Lean formalization; certificate published only as a hash</td><td><span class="tag t-warn">Incomplete</span></td></tr>
-      <tr><td>VP &ne; VNP, Smale's 9th, ω = 9/4, sunflower</td><td>Lean for the stated theorems; several are weaker than the paper's claim; no human review</td><td><span class="tag t-warn">Formal, partial</span></td></tr>
+      <tr><td>Shorter RH proof (Sernau, 300K / 76K lines)</td><td>Sutherland's second page: both editions pass comparator --paranoid and every bundled kernel</td><td><span class="tag t-good">Checked</span> - we read the primary page</td></tr>
+      <tr><td>Masullo's human proof of GRH</td><td>The manuscript (we read its preface and Chapter 13), Vakil's post, Conrad to Scientific American, the volunteer Lean port and a public audit</td><td><span class="tag t-bad">Unverified</span> - key step unproved; final theorem not yet written</td></tr>
+      <tr><td>Navier-Stokes blow-up</td><td>Paper plus Lean formalization; certificate published only as a hash; interval arithmetic outside the formalization; one package not rebuilt</td><td><span class="tag t-warn">Incomplete</span></td></tr>
+      <tr><td>VP &ne; VNP, ω = 9/4, Fourier, Hirsch, sunflower</td><td>Lean and comparator for the headline statements; explicit numeric bounds not formalized; no human review</td><td><span class="tag t-warn">Formal, unread</span></td></tr>
+      <tr><td>Smale's 9th problem</td><td>Lean covers rational data only; the real-coefficient claim is not formalized</td><td><span class="tag t-bad">Main claim unchecked</span></td></tr>
+      <tr><td>Deterministic linear-time MST</td><td>ECCC preprint; authors say the main ideas came from GPT-6.2 Astra and they verified them; no Lean</td><td><span class="tag t-warn">Unrefereed</span></td></tr>
+      <tr><td>AI labs hold algorithms that break public-key cryptography</td><td>Rumour reported by Aaronson and Nature; nothing published; no lab comment</td><td><span class="tag t-bad">Unconfirmed</span></td></tr>
       <tr><td>Inkling 2 Mini ties Qwen3.8 27B</td><td>Artificial Analysis Intelligence Index, both 20; AA's own cost and time per task</td><td><span class="tag t-good">Independent</span></td></tr>
       <tr><td>Inkling 2 Mini leads open models under 100B (DeepSWE 48.2%, Vals 46.5%)</td><td>Lab-reported</td><td><span class="tag t-warn">Company number</span></td></tr>
+      <tr><td>Inkling 2 Small scores above Claude Opus 4.7, Sonnet 5, GPT-5.4 and Gemini 3.1 Pro; Mini above Claude Opus 4.6, GPT-5.2 and Gemini 3 Pro</td><td>Artificial Analysis Progress Index v1, one scale across time; read from each model's AA page Nov 27</td><td><span class="tag t-good">Independent</span></td></tr>
+      <tr><td>Inkling 2 Small 81.7% on ARC-AGI-2, Mini 49.3%</td><td>ARC Prize verified runs, semi-private set, with measured cost per task</td><td><span class="tag t-good">Independent</span></td></tr>
+      <tr><td>Inkling 2 Small runs on one Mac Studio at 19-32 tokens/s</td><td>Apple's spec page (512 GB option); speed from the publisher of an MLX build, on an M3 Ultra</td><td><span class="tag t-warn">Single report</span></td></tr>
       <tr><td>Inkling 2 Mini keeps 83-97% of Small's agentic scores, 53-67% on hard reasoning</td><td>Small's model card and Mini's launch post, same benchmarks and harnesses; our division</td><td><span class="tag t-warn">Company numbers</span> - AA's independent 31 vs 20 agrees on the gap</td></tr>
       <tr><td>Inkling 2 Mini intelligence per joule 0.703 vs 0.430 (Qwen3.6-35B-A3B)</td><td>Stanford labs, early access, on DGX Spark; Mini at MXFP8 with low effort, others at NVFP4 or INT4</td><td><span class="tag t-warn">Third party, via the lab</span> - setups differ</td></tr>
       <tr><td>Inkling 2 Mini speeds (35-86 tok/s)</td><td>User reports on different quants and machines</td><td><span class="tag t-warn">Anecdotal</span></td></tr>
@@ -796,9 +890,9 @@ table.ledger td{font-size:13.5px}
       <tr><td>Aion 1.0 ships in Windows by end of January 2027</td><td>Microsoft's model card. A blog claim of a Nov 24 rollout is not on Microsoft's update-history page</td><td><span class="tag t-good">Primary</span> for the plan; rollout date unconfirmed</td></tr>
       <tr><td>Gemini keeps history-off chats ~2 months</td><td>Google's post and Privacy Hub</td><td><span class="tag t-good">Primary</span></td></tr>
       <tr><td>Gemini training on by default for some users</td><td>9to5Google; Google's post does not say</td><td><span class="tag t-warn">Secondary</span></td></tr>
-      <tr><td>Character.AI auction: 21M+ accounts, 42 AGs</td><td>TechCrunch; docket not read</td><td><span class="tag t-warn">Secondary</span></td></tr>
+      <tr><td>Character.AI auction: 21M+ accounts, 2.1M+ minors, Dec 1</td><td>California AG press release, Nov 24; it says 42 AGs in one place and 45 in another</td><td><span class="tag t-good">Primary</span> - count of AGs inconsistent at source</td></tr>
+      <tr><td>Muse Ember matches Haiku 5.5 at a third of the cost per task</td><td>Artificial Analysis Intelligence Index and cost per task</td><td><span class="tag t-good">Independent</span></td></tr>
       <tr><td>API prices in Section C</td><td>Vendor pricing pages, checked Nov 26</td><td><span class="tag t-good">Primary</span></td></tr>
-      <tr><td>Protein binders 35/322</td><td>OpenAI post; partner lab; binding only</td><td><span class="tag t-warn">Company number</span></td></tr>
       <tr><td>GPT-6.2 at 100% on ARC-AGI-3</td><td>ARC Prize results page; benchmark rated "Flawed" by Epoch</td><td><span class="tag t-warn">Saturated benchmark</span></td></tr>
     </tbody>
   </table>
@@ -864,12 +958,12 @@ function hatch(color){
    file = published 4-bit-class file size in GB (null = estimate at 5.0 bits per weight);
    fixedBpw = model ships at one bit width only */
 const LOCAL = [
-  {n:'Microsoft Aion 1.0 (2.3B)',  p:2.29, a:null, file:null},
-  {n:'SenseNova-Loop-9B',          p:9.66, a:null, file:null},
+  {n:'Microsoft Aion 1.0 (2.3B)',  p:2.29, a:null, file:1.29},
+  {n:'SenseNova-Loop-9B',          p:9.66, a:null, file:5.82},
   {n:'Ternary Bonsai 2.5 27B',     p:27,   a:null, file:5.93, fixedBpw:1.76},
   {n:'Inkling 2 Mini',             p:26.4, a:3.4,  file:16.61},
   {n:'KRAFTON Raon-1 mini',        p:28.8, a:4.3,  file:null},
-  {n:'Aleph Alpha Kolibri 1.1',    p:75,   a:3.44, file:null},
+  {n:'Aleph Alpha Kolibri 1.1',    p:75,   a:3.44, file:45.51},
   {n:'Inkling 2 Small',            p:594,  a:17,   file:354}
 ];
 const est4 = m => m.file ?? m.p*5.0/8;
@@ -878,12 +972,12 @@ const est4 = m => m.file ?? m.p*5.0/8;
 (function(){
   const el=document.getElementById('frontChart'); if(!el||!window.Chart) return;
   boxify(el,300);
-  const col = gb => gb<=16?'#1f5b3b': gb<=32?'#19585c': gb<=128?'#a8791b':'#a13024';
+  const col = gb => gb<=16?'#1f5b3b': gb<=32?'#19585c': gb<=128?'#a8791b':'#3d4a55';
   const lines = {id:'devlines', afterDatasetsDraw(ch){
     const {ctx, chartArea:a, scales:{x}} = ch;
     ctx.save(); ctx.setLineDash([4,4]); ctx.strokeStyle='#5b5346'; ctx.fillStyle='#5b5346';
     ctx.font="600 10px Oswald, Arial, sans-serif";
-    [16,32,128].forEach(v=>{ const px=x.getPixelForValue(v);
+    [16,32,128,512].forEach(v=>{ const px=x.getPixelForValue(v);
       ctx.beginPath(); ctx.moveTo(px,a.top); ctx.lineTo(px,a.bottom); ctx.stroke();
       ctx.fillText(v+' GB',px+4,a.top+10); });
     ctx.restore();
@@ -905,19 +999,19 @@ const est4 = m => m.file ?? m.p*5.0/8;
   });
 })();
 
-/* ---------- Fig 2 : Mini as a share of Small (lab cards, same harness) ---------- */
+/* ---------- Fig 2 : AA Progress Index, Inkling among closed models ---------- */
 (function(){
   const el=document.getElementById('miniChart'); if(!el||!window.Chart) return;
-  boxify(el,280);
-  const d=[['MCP Atlas',85.0,82.7],['PMPP-Hard',494.27,455.82],['SWE-Bench Pro v2 Hard',86.3,77.9],['BrowseComp',90.2,79.0],
-           ['Vals Index',56.1,46.5],['DeepSWE',72.1,48.2],['AA Index',30.6,20.1],['ARC-AGI-2',81.7,49.3],['HLE-Diamond',28.7,15.2]];
-  const pct=d.map(x=>Math.round(x[2]/x[1]*100));
+  boxify(el,330);
+  const d=[['Claude Opus 5',333.7,0],['GPT-5.5',320.0,0],['Claude Opus 4.8',318.4,0],['Inkling 2 Small (open)',317.6,1],
+           ['Claude Opus 4.7',312.5,0],['Claude Sonnet 5',311.9,0],['GPT-5.4',311.6,0],['Inkling 2 Mini (open)',306.3,1],
+           ['Claude Opus 4.6',296.1,0],['Gemini 3.1 Pro',296.1,0],['GPT-5.2',295.5,0],['Gemini 3 Pro',290.7,0],['Claude Opus 4.5',284.4,0]];
   new Chart(el,{type:'bar',
-    data:{labels:d.map(x=>x[0]),datasets:[{data:pct,
-      backgroundColor:pct.map(v=>v>=80?'#19585c':'#a8791b'),borderColor:'rgba(0,0,0,.25)',borderWidth:1}]},
+    data:{labels:d.map(x=>x[0]),datasets:[{data:d.map(x=>x[1]),
+      backgroundColor:d.map(x=>x[2]?'#19585c':'#b9ad94'),borderColor:'rgba(0,0,0,.25)',borderWidth:1}]},
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const x=d[c.dataIndex];return c.raw+'% of Small (Mini '+x[2]+' vs Small '+x[1]+')';}}}},
-      scales:{x:{min:0,max:100,grid:{color:GRID},ticks:{color:MUTED,callback:v=>v+'%'}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'Progress Index '+c.raw}}},
+      scales:{x:{min:270,max:340,grid:{color:GRID},ticks:{color:MUTED}},
               y:{grid:{display:false},ticks:{color:INK,font:{size:10.5}}}}}
   });
 })();
@@ -948,10 +1042,13 @@ const est4 = m => m.file ?? m.p*5.0/8;
 const PRICES = [
   {n:'Claude Haiku 5.5',         i:0.10, c:0.01, o:0.50},
   {n:'GPT-6 Luna',               i:0.10, c:0.01, o:0.50},
-  {n:'Gemini 2.5 Flash-Lite',    i:0.10, c:null, o:0.40},
+  {n:'Muse Ember (Meta)',        i:0.10, c:0.004, o:0.50},
+  {n:'Gemini 2.5 Flash-Lite',    i:0.10, c:0.01, o:0.40},
   {n:'grok-4.3',                 i:1.25, c:0.20, o:2.50},
   {n:'GPT-6.2 Sol',              i:2,    c:0.10, o:10},
   {n:'Claude Sonnet 5.5',        i:2,    c:0.10, o:10},
+  {n:'Gemini 4 Hydrogen',        i:1.50, c:0.075, o:7.50},
+  {n:'Gemini 4 Neon',            i:3,    c:0.15, o:15},
   {n:'Gemini 4 Carbon (Dec 1)',  i:4,    c:0.20, o:20},
   {n:'GPT-6.2 Astra',            i:8,    c:0.40, o:40}
 ];
