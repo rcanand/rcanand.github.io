@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Frontier Daily - Friday, December 4, 2026</title>
+<meta name="description" content="The Frontier Daily, No. 2: Qwen4-35B-A3B open weights, SGLang Paged Experts, Millie 2 on a phone, and what still fits in 192 GB.">
+<style>
+:root{--paper:#f3ead6;--ink:#241d15;--ink-soft:#4a4034;--muted:#6f6350;--rule:#c9b998;--rule-dk:#8d7c5e;
+--red:#a13024;--teal:#19585c;--blue:#1d3f63;--gold:#8a6410;--slate:#3d4a55;--red-ink:#8f2b20;
+--serif:"Old Standard TT","Libre Baskerville",Georgia,"Times New Roman",serif;
+--display:"Playfair Display","Didot","Bodoni 72",Georgia,"Times New Roman",serif;
+--label:"Oswald","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--serif);background-color:var(--paper);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"),
+radial-gradient(1200px 600px at 15% -10%,rgba(255,250,235,.85),rgba(255,250,235,0) 60%),linear-gradient(180deg,#f6eeda 0%,#f1e6cf 45%,#efe2c6 100%);background-attachment:fixed}
+.paper{max-width:1240px;margin:0 auto;padding:0 26px}
+.sitebar{max-width:1240px;margin:0 auto;padding:10px 26px 0;display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font:600 11px/1.3 var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sitebar nav{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline}
+.sitebar a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.sitebar a:hover,.sitebar a.on{color:var(--red);border-bottom-color:var(--red)}
+.topstrip{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--rule-dk);padding:10px 0 7px;font:600 10.5px/1.3 var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.topstrip .dot{color:var(--red)}
+.masthead{padding:22px 0 10px;text-align:center}
+.masthead h1{font:900 clamp(44px,9vw,104px)/.95 var(--display);letter-spacing:-.02em;margin:0}
+.masthead .tagline{font:600 12px/1.4 var(--label);letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);margin-top:10px}
+.masthead .ornament{color:var(--red);letter-spacing:.5em;margin-top:6px}
+hr.rule-double{border:0;border-top:3px double var(--ink);margin:6px 0 0}
+.rail{display:flex;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;border-bottom:1px solid var(--rule-dk);padding:8px 0;font:600 10.5px/1.3 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.rail nav{display:flex;gap:16px;flex-wrap:wrap}
+.rail a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.rail a:hover{color:var(--red);border-bottom-color:var(--red)}
+.section{padding:26px 0 8px;border-bottom:1px solid var(--rule)}
+.deskhead{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.deskhead .stamp{flex:0 0 auto;background:var(--accent,var(--ink));color:#f7efdd;font:600 10px/1 var(--label);letter-spacing:.22em;text-transform:uppercase;padding:8px 10px 7px}
+.deskhead .name{font:600 12px/1.2 var(--label);letter-spacing:.3em;text-transform:uppercase;color:var(--accent,var(--ink));white-space:nowrap}
+.deskhead .fill{flex:1 1 auto;height:1px;background:var(--rule-dk)}
+.deskhead .who{font:italic 13px/1.2 var(--serif);color:var(--muted)}
+.deck{font:italic 20px/1.45 var(--serif);color:var(--ink-soft);margin:0 0 14px;max-width:70ch}
+h2.head{font:900 clamp(28px,3.6vw,44px)/1.04 var(--display);margin:0 0 6px;letter-spacing:-.015em}
+h3.sub{font:700 21px/1.2 var(--display);margin:0 0 4px}
+h3.sub a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule-dk)}
+h3.sub a:hover{color:var(--red)}
+p{margin:0 0 12px}
+a{color:var(--red-ink);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:#7c1f16}
+.byline{font:600 10.5px/1.5 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.byline b{color:var(--ink)}
+.dropcap:first-letter{float:left;font:900 62px/.82 var(--display);padding:6px 10px 0 0;color:var(--accent,var(--ink))}
+.frontgrid{display:grid;grid-template-columns:2.05fr 1fr;gap:26px}
+.lead h2{font-size:clamp(32px,4.4vw,56px)}
+.kickerline{font:600 11px/1.3 var(--label);letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.pull{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin:16px 0;padding:12px 0;font:italic 22px/1.35 var(--display);color:#1d1610}
+.pull small{display:block;font:600 10px/1.3 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:8px;font-style:normal}
+.statbox{border:1px solid var(--rule-dk);background:rgba(255,252,240,.55);margin:0 0 18px}
+.statbox .sbhead{background:var(--ink);color:#f7efdd;font:600 10px/1 var(--label);letter-spacing:.22em;text-transform:uppercase;padding:8px 10px}
+.statbox .row{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule)}
+.statbox .cell{background:rgba(250,245,232,.94);padding:10px 11px}
+.statbox .cell b,.statbox .full b{display:block;font:700 24px/1 var(--display);color:var(--red)}
+.statbox .cell span,.statbox .full span{display:block;font:400 12.5px/1.35 var(--serif);color:var(--ink-soft);margin-top:3px}
+.statbox .full{background:rgba(250,245,232,.94);padding:10px 11px;border-top:1px solid var(--rule)}
+.briefs{border-top:3px solid var(--ink);padding-top:10px;margin-top:6px}
+.briefs h4{font:600 11px/1.3 var(--label);letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+.brief{border-bottom:1px dotted var(--rule-dk);padding:9px 0}
+.brief:last-child{border-bottom:0}
+.brief b{font:700 16px/1.2 var(--display);display:block}
+.brief span{font-size:14.5px;color:var(--ink-soft)}
+.chartcard{background:rgba(255,252,242,.62);border:1px solid var(--rule);padding:14px 14px 8px;margin:16px 0;break-inside:avoid}
+.chartcard h4{font:600 11px/1.4 var(--label);letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px;color:var(--accent,var(--ink))}
+.chartcard p{font:13px/1.45 var(--serif);color:var(--muted);margin:8px 0 0}
+svg.chart{width:100%;height:auto;display:block;color:var(--slate)}
+svg.chart .grid{stroke:#d3c4a2;stroke-width:1}
+svg.chart .ax{font:11.5px var(--label);fill:#6f6350;letter-spacing:.04em}
+svg.chart .lab{font:14px var(--serif);fill:#241d15}
+svg.chart .note{font:italic 11.5px var(--serif);fill:#6f6350}
+svg.chart .val{font:600 12px var(--mono);fill:#241d15}
+svg.chart .val.sm{font-size:11px}
+svg.chart .val.red{fill:#a13024}
+svg.chart .na{font:10px var(--label);fill:#8d7c5e}
+svg.chart .ref{stroke-width:1.5;stroke-dasharray:5 3}
+svg.chart .ref.red{stroke:#a13024}svg.chart .ref.gold{stroke:#8a6410}
+svg.chart .refl{font:600 11px var(--label);letter-spacing:.06em}
+svg.chart .refl.red{fill:#a13024}svg.chart .refl.gold{fill:#8a6410}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;background:rgba(255,252,242,.45)}
+th{font:600 10px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:#f2e8d3;background:var(--accent,#2a2419);text-align:left;padding:8px 9px;border:1px solid rgba(0,0,0,.25)}
+td{padding:8px 9px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
+tbody tr:nth-child(even) td{background:rgba(226,214,188,.25)}
+td.num{font-family:var(--mono);font-size:12.5px}
+.tablewrap{overflow-x:auto}
+.tag{display:inline-block;font:600 9.5px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;padding:4px 6px;border:1px solid currentColor;white-space:nowrap;margin-right:6px;vertical-align:middle}
+.t-warn{color:#8a6410}.t-bad{color:#9c2b1e}.t-good{color:#1f5b3b}.t-neutral{color:var(--slate)}.t-stale{color:#7a6d59;border-style:dashed}
+.dateline{display:flex;flex-wrap:wrap;gap:4px 0;align-items:center;margin:0 0 8px}
+.story{padding:0 0 18px;margin:0 0 18px;border-bottom:1px dotted var(--rule-dk)}
+.story:last-child{border-bottom:0}
+.storygrid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.storygrid>div{min-width:0}
+.srcline{font:12.5px/1.5 var(--serif);color:var(--muted);margin:6px 0 0}
+.srcline .kind,.linklist .kind{font:600 9.5px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:8px}
+.srcline a{margin-right:12px;word-break:break-word}
+.dispatch{border-left:4px solid var(--accent,var(--ink));background:rgba(255,252,240,.6);padding:10px 14px;margin:12px 0;font-size:15px}
+.dispatch .lbl{display:block;font:600 9.5px/1.3 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.dispatch.local{--accent:var(--teal)}.dispatch.caution{--accent:var(--gold)}
+ul.tight{margin:6px 0 12px;padding-left:20px}ul.tight li{margin:4px 0}
+.linklist{list-style:none;padding:0;margin:10px 0}
+.linklist li{padding:7px 0;border-bottom:1px dotted var(--rule-dk);font-size:14px;word-break:break-all}
+.linklist li:last-child{border-bottom:0}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end}
+.calc label{display:block;font:600 10px/1.3 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.calc input,.calc select{width:100%;margin-top:5px;padding:8px 9px;border:1px solid var(--rule-dk);background:#fffcf3;color:var(--ink);font:14px var(--mono);border-radius:0}
+.fitbar{display:inline-block;height:9px;background:var(--teal);vertical-align:middle;margin-right:6px}
+.fitbar.no{background:var(--red)}
+#fit-table td.yes{color:#1f5b3b;font-weight:700}#fit-table td.no{color:#9c2b1e;font-weight:700}
+.stale-corner{border:2px dashed var(--rule-dk);padding:12px 16px;background:rgba(255,252,240,.4)}
+.stale-corner li{margin:6px 0}
+.cols-2{column-count:2;column-gap:26px;column-rule:1px solid var(--rule)}
+.cols-2>*{break-inside:avoid}
+footer{padding:26px 0 44px;font:13px/1.6 var(--serif);color:var(--muted)}
+footer b{color:var(--ink-soft)}
+#S-A{--accent:var(--teal)}#S-B{--accent:var(--blue)}#S-C{--accent:#5a2620}#S-D{--accent:var(--slate)}#S-E{--accent:#7a4b12}#S-F{--accent:#4b4f2a}#S-G{--accent:var(--red)}#S-H{--accent:var(--teal)}#S-I{--accent:#6f6350}#S-J{--accent:#5a2620}#front{--accent:var(--red)}
+@media (max-width:960px){.frontgrid,.storygrid{grid-template-columns:1fr}.cols-2{column-count:1}.paper,.sitebar{padding-left:16px;padding-right:16px}.deskhead .who{display:none}.deskhead .name{white-space:normal}}
+@media print{body{background:#fff;font-size:11.5pt}.sitebar,.rail,.calc{display:none}.paper{max-width:none;padding:0}
+.chartcard,.dispatch,.story,.statbox{break-inside:avoid}a{color:inherit;text-decoration:none}
+.srcline a::after{content:" (" attr(href) ")";font-size:8pt;color:#555;word-break:break-all}.tag{border-color:#555}
+.deskhead .stamp,th,.statbox .sbhead{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<div class="sitebar">
+  <nav aria-label="Site"><a href="/">&larr; Home</a><a href="/news/">News</a></nav>
+  <nav aria-label="Editions"><span>Editions:</span>
+    <a href="/pages/the_frontier_daily_2026_12_04/" class="on" aria-current="page">Dec 4, 2026</a>
+    <a href="/pages/the_frontier_daily_2026_12_03/">Dec 3, 2026</a>
+  </nav>
+</div>
+<div class="paper">
+
+<div class="topstrip">
+  <span>Vol. I &nbsp;&middot;&nbsp; No. 2 <span class="dot">&#9679;</span> The Daily Edition</span>
+  <span>Friday, December 4, 2026</span>
+  <span>Research cut-off Dec 4, about 11 AM PT <span class="dot">&#9679;</span> Price: your attention</span>
+</div>
+
+<header class="masthead">
+  <h1>The Frontier Daily</h1>
+  <div class="tagline">What runs on your machine &nbsp;&middot;&nbsp; What it costs &nbsp;&middot;&nbsp; What can be trusted</div>
+  <div class="ornament">&#10022; &#10022; &#10022;</div>
+</header>
+<hr class="rule-double">
+<div class="rail">
+  <nav>
+    <a href="#front">Front Page</a>
+    <a href="#S-A">A &middot; Open Models</a>
+    <a href="#S-B">B &middot; Agents &amp; Harnesses</a>
+    <a href="#S-C">C &middot; Security &amp; Crypto</a>
+    <a href="#S-D">D &middot; Infrastructure &amp; Chips</a>
+    <a href="#S-E">E &middot; Industry</a>
+    <a href="#S-F">F &middot; Research Briefs</a>
+    <a href="#S-G">G &middot; Analysis Desk</a>
+    <a href="#S-H">H &middot; Local-First Note</a>
+    <a href="#S-I">I &middot; Stale Corner</a>
+    <a href="#S-J">J &middot; Evidence Desk</a>
+  </nav>
+  <span>22 of 35 digest items opened</span>
+</div>
+
+<section class="section" id="front">
+ <div class="frontgrid">
+  <div class="lead">
+    <div class="kickerline">Lead story &middot; Open models</div>
+    <h2 class="head" style="font-size:clamp(30px,4.2vw,52px)">Qwen opens a 35B multimodal MoE with about 3.8B active parameters, day-0 MLX and llama.cpp, and a 1M-token context that fits a Mac Studio</h2>
+    <p class="byline">By <b>The Frontier Daily desk</b> &nbsp;&middot;&nbsp; Dec 4, 2026 &nbsp;&middot;&nbsp; sources opened today, linked in each section</p>
+
+    <p class="dropcap"><b>Qwen4-35B-A3B</b> is out on Hugging Face under Apache 2.0. The Hugging Face launch post, written with the Qwen team, describes a natively multimodal mixture-of-experts model with about 35 billion main parameters, about 3.8 billion active per token, and about 20.5 billion per-layer n-gram embedding (PLE) parameters, or about 56 billion in total. It takes text, image and video and returns text, with a native 1,048,576-token context. The model card rounds the same design to &ldquo;35B with 3B activated, plus 20B n-gram embedding and 2B MTP.&rdquo; Both descriptions are the developers'. Day-0 runtimes include transformers, llama.cpp, Llama App, vLLM, SGLang and MLX.</p>
+
+    <p>The memory arithmetic is friendly to a 192 GB Mac Studio. Hugging Face metadata shows a community MLX 4-bit build at 32.17 GB and a text-only 4-bit build at 31.28 GB. The official ggml-org GGUF Q4_K_M shards add up to about 32.9 GB. The official BF16 repo is 113.66 GB of stored files; the FP8 repo is 60.18 GB. vLLM says it keeps the 20.5 GB n-gram table in host memory, so the model and a full 1M-token context can fit on one GPU, with 8 GiB of NVFP4 cache for that context. Those GPU figures are vLLM's, on NVIDIA hardware, not measurements on Apple silicon.</p>
+
+    <div class="pull">&ldquo;We got great results using 3 draft tokens: generation speed increased 22% on an Apple Silicon M5 with the Q4 quant.&rdquo;
+      <small>Hugging Face launch post, llama.cpp section. That is an M5, not an M2 Ultra, and we did not repeat the run.</small></div>
+
+    <p>Two other releases today push the same idea further: keep more of a model than the accelerator can hold, and fetch what each token needs. SGLang's Paged Experts pages MoE experts in from RAM or disk and says outputs can be bit-identical to an unpaged run for unquantized, FP8 and INT8 experts. Its own docs report about 14 tokens per second for DeepSeek-V4-Flash (137 GiB of experts) on a 16 GB RTX 5070 Ti with 62 GB of RAM. Separately, Millie 2, an adaptation of Qwen3.8-Flash-Next (177 billion text parameters), reports 14.1 tokens per second at short context and 9.9 at a million-token document on an iPhone 18 Pro with 12 GB of RAM, by streaming experts and attention from storage. Those phone figures are the author's.</p>
+
+    <p>Treat the quality claims as vendor claims. The Qwen card's visible evaluation footers include 61.8 on DeepSWE, 86.9 on GPQA Diamond and 21.2 on Terminal-Bench 4.1; the full comparison table on the card did not extract as text, so we do not repeat scores we could not read. The official description says the model outperforms dense Qwen3.8-27B and matches Qwen3.8-Flash-Next at about one-third the size. We have not run it. <a href="#S-G">The Analysis Desk</a> puts the sizes next to yesterday's Flint 1.1 and Inkling 2 Mini; <a href="#S-H">Section H</a> says what we would try first on a Mac Studio.</p>
+
+    <div class="chartcard">
+      <h4>Fig. 1 &mdash; Total versus active parameters (billions, log scale)</h4>
+      <svg viewBox="0 0 760 328" role="img" aria-label="Total versus active parameters, log scale" class="chart" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hatchp1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f3ead6"/><rect width="3" height="6" fill="currentColor"/></pattern></defs><line x1="230.0" y1="20" x2="230.0" y2="308" class="grid"/><text x="230.0" y="322" class="ax" text-anchor="middle">1B</text><line x1="345.0" y1="20" x2="345.0" y2="308" class="grid"/><text x="345.0" y="322" class="ax" text-anchor="middle">10B</text><line x1="460.0" y1="20" x2="460.0" y2="308" class="grid"/><text x="460.0" y="322" class="ax" text-anchor="middle">100B</text><line x1="575.0" y1="20" x2="575.0" y2="308" class="grid"/><text x="575.0" y="322" class="ax" text-anchor="middle">1,000B</text><line x1="690.0" y1="20" x2="690.0" y2="308" class="grid"/><text x="690.0" y="322" class="ax" text-anchor="middle">10,000B</text><text x="220" y="40" class="lab" text-anchor="end">MiniCPM5-15B-A2.5B</text><text x="220" y="53" class="note" text-anchor="end">Apache 2.0; repo Nov 18</text><rect x="230" y="29" width="135.3" height="12" fill="#3d4a55"/><text x="370.3" y="39" class="val">15B total</text><rect x="230" y="44" width="45.8" height="12" fill="#a13024"/><text x="280.8" y="54" class="val red">2.5B active</text><text x="220" y="80" class="lab" text-anchor="end">Molmo 3 8B (Ai2)</text><text x="220" y="93" class="note" text-anchor="end">dense VLM; 4B also released</text><rect x="230" y="69" width="103.9" height="12" fill="#3d4a55"/><text x="338.9" y="79" class="val">8B total</text><rect x="230" y="84" width="103.9" height="12" fill="#a13024"/><text x="338.9" y="94" class="val red">8B active</text><text x="220" y="120" class="lab" text-anchor="end">Inkling 2 Mini (Dec 3)</text><text x="220" y="133" class="note" text-anchor="end">5.4B effective: 3 loop passes</text><rect x="230" y="109" width="163.5" height="12" fill="#3d4a55"/><text x="398.5" y="119" class="val">26.4B total</text><rect x="230" y="124" width="61.1" height="12" fill="#a13024"/><text x="296.1" y="134" class="val red">3.4B active</text><text x="220" y="160" class="lab" text-anchor="end">Flint 1.1 (Dec 3)</text><text x="220" y="173" class="note" text-anchor="end">MoE, 256 experts</text><rect x="230" y="149" width="184.0" height="12" fill="#3d4a55"/><text x="419.0" y="159" class="val">39.8B total</text><rect x="230" y="164" width="45.8" height="12" fill="#a13024"/><text x="280.8" y="174" class="val red">2.5B active</text><text x="220" y="200" class="lab" text-anchor="end">Qwen4-35B-A3B</text><text x="220" y="213" class="note" text-anchor="end">main + PLE; card also names 2B MTP</text><rect x="230" y="189" width="201.0" height="12" fill="#3d4a55"/><text x="436.0" y="199" class="val">56B total</text><rect x="230" y="204" width="66.7" height="12" fill="#a13024"/><text x="301.7" y="214" class="val red">3.8B active</text><text x="220" y="240" class="lab" text-anchor="end">Millie 2</text><text x="220" y="253" class="note" text-anchor="end">adapted Qwen3.8-Flash-Next; ~6.7B/token</text><rect x="230" y="229" width="258.5" height="12" fill="#3d4a55"/><text x="493.5" y="239" class="val">177B total</text><rect x="230" y="244" width="95.0" height="12" fill="#a13024"/><text x="330.0" y="254" class="val red">6.7B active</text><text x="220" y="280" class="lab" text-anchor="end">MiniMax M4 (weights not out)</text><text x="220" y="293" class="note" text-anchor="end">vendor; API only for now</text><rect x="230" y="269" width="395.3" height="12" fill="#3d4a55"/><text x="630.3" y="279" class="val">2,740B total</text><rect x="230" y="284" width="209.2" height="12" fill="#a13024"/><text x="444.2" y="294" class="val red">66B active</text></svg>
+      <p>Qwen4's total bar uses the launch post's about-56B figure (main plus PLE). The card also names a 2B MTP module, which is not added again here. Millie 2's 6.7B is the paper's &ldquo;about 6.7 billion parameters per token.&rdquo; MiniMax M4 weights are not downloadable yet. Comparator rows from yesterday (Flint 1.1, Inkling 2 Mini) are unchanged.</p>
+    </div>
+  </div>
+
+  <aside>
+    <div class="statbox">
+      <div class="sbhead">Five numbers that define the day</div>
+      <div class="row">
+        <div class="cell"><b>~3.8B</b><span>active parameters per token in Qwen4-35B-A3B, out of about 56B total (HF launch post)</span></div>
+        <div class="cell"><b>32.2&nbsp;GB</b><span>Qwen4 as a community MLX 4-bit build (Hugging Face metadata)</span></div>
+      </div>
+      <div class="row">
+        <div class="cell"><b>+22%</b><span>llama.cpp MTP speed-up reported on an Apple Silicon M5 with the Q4 quant, not an M2 Ultra</span></div>
+        <div class="cell"><b>14 tok/s</b><span>about, for a 137 GiB-expert DeepSeek-V4-Flash on a 16 GB GPU, in SGLang's own docs</span></div>
+      </div>
+      <div class="full"><b>45 / 70</b><span>WebArena Lite tasks Millie 2 completed on an iPhone 18 Pro, against 43 for the parent model on a server. Author-reported.</span></div>
+    </div>
+
+    <div class="briefs">
+      <h4>Also inside</h4>
+      <div class="brief"><b>MiniMax M4 is 2.74T, and the weights are not out</b><span>66B active, 1M context, $0.80 / $3.10 per million tokens. MiniMax says it will open the weights within weeks, after safety reviews, and that it attenuated cyber capabilities in the public version. <a href="#S-A">Section A</a>.</span></div>
+      <div class="brief"><b>Molmo 3 adds 3D understanding to a 4B/8B open VLM</b><span>Ai2 releases weights, data and code, and reports a 28.7% success rate on RoboTwin 2.0 Hard against 16.3% for Qwen3.5-4B. <a href="#S-A">Section A</a>.</span></div>
+      <div class="brief"><b>Cisco's Sec-ACE: no model leads every security family</b><span>1,294 tasks. GPT-6 Cyber leads CTF at 78.9%; Claude Opus 5.5 leads defense at 76.6%. <a href="#S-C">Section C</a>.</span></div>
+      <div class="brief"><b>Token volume rose faster than the bill</b><span>On Ramp, volume grew 11.1&times; while spend grew 4.7&times;. Kilo's advice is to track cost per task. <a href="#S-E">Section E</a>.</span></div>
+      <div class="brief"><b>Cognition raises more than $3B at a $78B valuation</b><span>It says run-rate grew from nearly $900M to over $1.4B, and daily merged Devin PRs rose 95%. <a href="#S-E">Section E</a>.</span></div>
+    </div>
+  </aside>
+ </div>
+</section>
+
+<section class="section" id="S-A">
+  <div class="deskhead"><span class="stamp">Desk A</span><span class="name">Open Models</span><span class="fill"></span><span class="who">weights you can download, and one you cannot yet</span></div>
+  <p class="deck">The day's open-weight story is a mid-size multimodal MoE with launch-day Apple silicon builds, plus two smaller open VLMs and a 2.74T model that is still API-only.</p>
+
+  <div class="storygrid">
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 4</span><span class="tag t-neutral">Developer-reported</span></div>
+      <h3 class="sub"><a href="https://huggingface.co/blog/qwen4">Qwen4-35B-A3B: hybrid attention, a 20.5B embedding table, and day-0 local runtimes</a></h3>
+      <p>The text decoder repeats a four-layer pattern ten times: three Gated DeltaNet layers, which update a fixed-size memory, then one Qwen Sparse Attention layer. A small indexer groups tokens in fours and picks up to 512 groups, so the attention layer reads up to 2,048 selected tokens plus at most three more at the end. There are 256 routed experts, with eight selected plus one shared expert. Each token starts as four residual streams of a 2,048-dimensional embedding. In the second decoder layer, the PLE table is read 16 rows at a time: eight for the last two tokens and eight for the last three.</p>
+      <p>Reasoning effort is adjustable: <span class="tag t-neutral">xhigh</span> <span class="tag t-neutral">high</span> <span class="tag t-neutral">low</span> <span class="tag t-neutral">off</span>, defaulting to high. llama.cpp ships Q4_K_M, Q6_K and Q8_0 GGUFs and supports a multi-token-prediction drafter. The launch post's only Apple silicon speed figure is the 22% MTP gain on an M5 with the Q4 quant, already quoted above. On a single NVIDIA H200, the same post reports about 330 tokens per second for one request on vLLM and about 260 on SGLang, with about 2,660 and 2,180 output tokens per second across 64 concurrent requests. vLLM's own day-0 post reports 514 tokens per second for one request on a B300 with the FP8 checkpoint.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Property</th><th>As stated</th><th>Source</th></tr></thead>
+        <tbody>
+        <tr><td>Main / active / PLE / total</td><td class="num">~35B / ~3.8B / ~20.5B / ~56B</td><td>HF launch post</td></tr>
+        <tr><td>Card's rounded counts</td><td class="num">35B / 3B active + 20B n-gram + 2B MTP</td><td>Model card</td></tr>
+        <tr><td>Experts</td><td class="num">256 routed, 8 + 1 shared selected</td><td>Card and launch post</td></tr>
+        <tr><td>Context</td><td class="num">1,048,576 tokens, native</td><td>Model card</td></tr>
+        <tr><td>License</td><td>Apache 2.0</td><td>Card front matter</td></tr>
+        <tr><td>DeepSWE / GPQA Diamond / Terminal-Bench 4.1</td><td class="num">61.8 / 86.9 / 21.2</td><td>Card evaluation footers; settings not in the extracted text</td></tr>
+        </tbody></table></div>
+      <div class="dispatch caution"><span class="lbl">Read with care</span>The full benchmark table on the model card did not extract as text (it appears to be a figure), so we do not repeat a numeric comparison with Qwen3.8-27B or Qwen3.8-Flash-Next. The 61.8 / 86.9 / 21.2 footers are self-reported, and the evaluation settings were not in the extracted text. Parameter rounding also differs: the launch post says about 3.8B active and 20.5B PLE; the card rounds to 3B and 20B plus 2B MTP. The only Apple silicon speed in the launch post is a 22% MTP gain on an M5, which is not an M2 Ultra figure. We did not run the MLX or GGUF builds.</div>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://huggingface.co/blog/qwen4" rel="noopener">Hugging Face launch post</a><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen4-35B-A3B model card</a><a href="https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b" rel="noopener">vLLM day-0 post</a></p>
+    </article>
+
+    <article class="story">
+      <div class="dateline"><span class="tag t-warn">First seen Dec 3; HF repo created Nov 18</span><span class="tag t-neutral">Developer-reported</span></div>
+      <h3 class="sub"><a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B">MiniCPM5-15B-A2.5B: a smaller on-device MoE, already on MLX</a></h3>
+      <p>OpenBMB's model is a 15B-total, 2.5B-active MoE under Apache 2.0, aimed at on-device agents. The card says it scores 11 on the AA-Index and ranks first among models under 20B, and that on an iPhone 18 Pro Max it reaches 52 tokens per second with no memory constraints, or 30 tokens per second at about 3 GB of memory. A community MLX repo on Hugging Face is 9.22 GB. The BF16 repo was created Nov 18, so this is not a Dec 4 release; it appeared in today's reading list.</p>
+      <p>The card also states an official gold-medal certification at CMO 2026 (123 of 126) and a self-evaluation of 32 on IMO 2026, above a 29 cutoff, and calls itself the first on-device model to reach IMO gold-medal level. Those are the developer's claims; we did not check the contest records.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B" rel="noopener">Hugging Face model card</a></p>
+    </article>
+  </div>
+
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 3</span><span class="tag t-neutral">Ai2-reported</span></div>
+      <h3 class="sub"><a href="https://huggingface.co/blog/allenai/molmo3">Ai2 Molmo 3: 4B and 8B open VLMs with 3D understanding</a></h3>
+      <p>Molmo 3 is the last of Ai2's &ldquo;Beyond the Model&rdquo; week. It estimates depth and surface normals, locates the same point across camera views, and grounds instructions in points, masks or 3D boxes, while keeping Molmo 2's general image and video understanding, with a small drop on long-video tasks that Ai2 attributes to skipping long-context fine-tuning. Weights, data and training code are released, including a vLLM implementation of the pointing and segmentation heads.</p>
+      <p>Ai2 says Molmo 3 outperforms Gemini 4 Argon and GPT-6 Astra on point-to-depth and point-to-normal prediction, and leads the general-purpose open-weight models it evaluated, including Qwen3.8-27B, on 2D pointing and, on average, spatial and embodied question answering. As a vision-language-action backbone, Molmo 3 4B reaches a 28.7% success rate on RoboTwin 2.0 Hard against 16.3% for Qwen3.5-4B, and 62.8% against 58.0% on RoboSPA-Spatial. Hugging Face metadata shows 19.52 GB for the 4B repo and 34.79 GB for the 8B repo; we did not break those figures into weight files versus extras.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://huggingface.co/blog/allenai/molmo3" rel="noopener">Hugging Face blog</a></p>
+    </article>
+
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 3</span><span class="tag t-neutral">Vendor; weights not out</span></div>
+      <h3 class="sub"><a href="https://www.minimax.io/blog/m4">MiniMax M4: 2.74T total, 66B active, weights &ldquo;within the next few weeks&rdquo;</a></h3>
+      <p>MiniMax calls M4 a natively multimodal MoE with a 1-million-token context, 68 attention layers using MSA2 sparse attention, and MFlashKV, which offloads most of the KV cache to SSDs. It reports that MSA2 cuts per-token KV requirements by 4&times; against the previous version and raises prefilling and decoding throughput by 4.48&times; and 8&times;. Official API pricing, also on the company blog and the pricing page, is $0.80 per million input tokens, $3.10 per million output tokens, and $0.05 per million cached input tokens.</p>
+      <p>The weights are not downloadable. The launch post says MiniMax will open-source them after internal and third-party safety evaluations, and hopes to finish &ldquo;within the next few weeks.&rdquo; Until then it is an API model, available through the MiniMax API, M Plan and MiniMax Code. MiniMax also says that during development the model broke peer-reviewed cryptographic schemes, found previously unknown high-severity vulnerabilities, and chained exploits to escape sandboxes, and that it attenuated certain cybersecurity capabilities in the public version. Those are the company's claims; we have no independent account of the incidents.</p>
+      <div class="dispatch caution"><span class="lbl">Read with care</span>The weights are not released, so M4 is an API product today, not a local model. The 2.74T / 66B figures, the 4&times; / 4.48&times; / 8&times; throughput claims, the security incidents and the attenuation of cyber capabilities are all MiniMax's. Our memory sketch (about 1,540 GB at 4.5 bits per weight) is arithmetic on the advertised total, not a file size. Do not plan a local deployment until the files exist and can be measured.</div>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://www.minimax.io/blog/m4" rel="noopener">MiniMax blog</a><a href="https://platform.minimax.io/docs/pricing/overview" rel="noopener">Official pricing</a></p>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section class="section" id="S-B">
+  <div class="deskhead"><span class="stamp">Desk B</span><span class="name">Agents &amp; Harnesses</span><span class="fill"></span><span class="who">the loop around the model, and how it is served</span></div>
+  <p class="deck">Today's agent news is mostly about where the weights live: paged on a GPU, streamed on a phone, or declared as Terraform.</p>
+  <div class="storygrid">
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-warn">First seen Dec 4; PR opened Nov 8, merge date not confirmed</span></div>
+      <h3 class="sub"><a href="https://docs.sglang.io/docs/advanced_features/paged_experts">SGLang Paged Experts: MoE models larger than VRAM, with a correctness claim</a></h3>
+      <p>Paged Experts keeps K of E routed experts per layer in GPU slots and the rest in pinned host memory, copying in the ones a step needs before the expert GEMM. Computation stays on the GPU. The feature is off by default and is turned on with <span class="tag t-neutral">--enable-paged-experts</span>. Optional flags page leftover experts from disk and cap host memory.</p>
+      <p>The docs are unusually precise about correctness. With deterministic inference, unquantized, FP8 and INT8 experts are bit-identical to an unpaged run. Marlin-quantized formats can differ within the kernel's own run-to-run noise. On GSM8K (200 questions), the docs report gpt-oss-20b MXFP4 at 0.96 to 0.97 paged (16 of 32 experts resident) against 0.975 unpaged. On a 16 GB GPU, Qwen3-30B-A3B-GPTQ-Int4 is logged at 208 tokens per second with K = 63 of 128 experts at the model's 40,960-token context, 231 tokens per second at a 16,384-token context (K = 86), and 233 at 10,240 tokens (K = 92).</p>
+      <p>For a model that does not fit in host RAM, the docs give a worked example: DeepSeek-V4-Flash, 137 GiB of experts, on an RTX 5070 Ti (16 GB) with 62 GB of RAM, about 14 tokens per second decode, experts paged from disk. That is not the 167 GB / 13 tok/s figure that appeared in some newsletters; we could not find those numbers in the official page we read, so we do not repeat them.</p>
+      <div class="dispatch local"><span class="lbl">Local-first angle</span>The official examples are NVIDIA GPUs plus host RAM or NVMe, not Apple silicon or MLX. Newsletter figures of a 167 GB model at about 13 tokens per second, and of Qwen3-Next at 116 tokens per second, were not on the docs page we read, so we do not use them. The idea, page experts and keep compute on the accelerator, is close to what Millie 2 does on a phone, but the runtimes are different. That last comparison is our reading, not a claim in the docs.</div>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://docs.sglang.io/docs/advanced_features/paged_experts" rel="noopener">SGLang docs</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-warn">First seen Dec 3</span><span class="tag t-neutral">Author-reported</span></div>
+      <h3 class="sub"><a href="https://arxiv.org/abs/2611.41874">Millie 2: a 177B model on a 12 GB iPhone, by streaming what does not fit</a></h3>
+      <p>The paper, by Ben Krause at LLMs For All, adapts Qwen3.8-Flash-Next (177 billion text parameters) to run with a million-token context on a phone. Even compressed, the main Q3 checkpoint is 56.3 GB; the ternary checkpoint is 36.9 GB. At a million tokens, keys and values add 13.1 GB, for 69.5 GB together, against 12 GB of RAM on the iPhone 18 Pro used in the tests. The model uses about 6.7 billion parameters per token. Q3 is a three-bit code on routed experts (2.54 effective bits per weight for the whole model); ternary uses three values (1.66 effective bits).</p>
+      <p>On that iPhone, the paper reports 14.1 tokens per second at short context and 9.9 tokens per second when answering a question about a million-token document. On WebArena Lite (70 tasks), the Q3 checkpoint on the phone completes 45 tasks (64.3%) against 43 (61.4%) for the parent on a server; both complete 39 of the same tasks. On AndroidWorld (116 tasks), a ternary checkpoint on a Samsung Galaxy S26 Ultra scores 69.0 against the parent's 75.9. The runtime, built on llama.cpp, has a macOS Metal path in its README. We did not run it, and we did not build the iPhone app.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://arxiv.org/abs/2611.41874" rel="noopener">arXiv 2611.41874</a><a href="https://www.reddit.com/r/LocalLLM/comments/1ybd0lu/i_got_a_177b_model_running_on_my_iphone_at_10/" rel="noopener">Author post on Reddit</a><a href="https://github.com/llmsforall/millie-runtime" rel="noopener">millie-runtime README</a></p>
+    </article>
+  </div>
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-warn">First seen Dec 3</span><span class="tag t-neutral">Public beta docs</span></div>
+      <h3 class="sub"><a href="https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform">Anthropic's Terraform provider for Managed Agents enters public beta</a></h3>
+      <p>The provider manages Claude Platform resources as code, including <span class="tag t-neutral">anthropic_beta_agent</span> and <span class="tag t-neutral">anthropic_beta_environment</span>. It needs Terraform 1.11 or later and the <span class="tag t-neutral">ant</span> CLI. The docs warn that resource types can change during the beta, that <span class="tag t-neutral">anthropics/anthropic</span> is the only official source address, and that deletion protection is on by default, so a destroy fails until it is turned off. This is infrastructure-as-code for yesterday's Managed Agents announcement, not a new agent capability.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform" rel="noopener">Anthropic docs</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 3</span><span class="tag t-neutral">Developer-reported</span></div>
+      <h3 class="sub"><a href="https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini">Salesforce SOV-Omni-1-Mini: an Apache 2.0 speech-understanding model on Gemma 4</a></h3>
+      <p>The model pairs a speech encoder with a Gemma 4 31B backbone and is meant to understand speech, reason, and call tools in one model. It needs a separate text-to-speech model for spoken replies. Salesforce reports it is the top open-weight model on &tau;-Voice 2.0 at 44.9% of scenarios (#12 overall), on Scale's Audio MultiChallenge at 59.69% (#5 overall on the text-output board), and on VoiceBench at 90.60, and #2 open-weight on Big Bench Audio at 97.0%. Rankings are as of Dec 3, 2026, and are the company's reading of those leaderboards.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini" rel="noopener">Hugging Face blog</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-bad">Not opened</span></div>
+      <h3 class="sub">In the digest, not opened here</h3>
+      <ul class="tight">
+        <li><a href="https://www.reddit.com/r/MachineLearning/comments/1ybyb53/train_the_context_not_the_weights_optimizing_only/">Train the context, not the weights</a>. Yesterday's digest already noted the post returned 403; we did not get past that either.</li>
+        <li><a href="https://x.com/AravSrinivas/status/2128582554756501684">Perplexity Code Mode</a> and <a href="https://x.com/Azaliamirh/status/2128571529348935702">Stanford &ldquo;Proactive Compute&rdquo;</a> were X posts we did not open.</li>
+      </ul>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section class="section" id="S-C">
+  <div class="deskhead"><span class="stamp">Desk C</span><span class="name">Security &amp; Crypto</span><span class="fill"></span><span class="who">what can be measured, and what is still a claim</span></div>
+  <p class="deck">A new open cyber benchmark is the solid object on this desk. Several other security items in today's list lived only on X or behind a blocked PDF.</p>
+  <div class="storygrid">
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 2</span><span class="tag t-neutral">Vendor benchmark</span></div>
+      <h3 class="sub"><a href="https://blogs.cisco.com/ai/cisco-foundation-ai-sec-ace-measuring-cybersecurity-agents">Cisco Foundation AI Sec-ACE: 1,294 security-agent tasks, and no model wins every family</a></h3>
+      <p>Sec-ACE tests whether an agent can do security work rather than answer a quiz: 850 Capture-the-Flag challenges, 229 live exploitation environments, 325 scored defensive questions across 37 scenarios, and 178 vulnerability-remediation tasks from real GitHub Security Advisories, including pip, Axios, LangChain and MCP SDKs. The release covers 18 categories. CTF and exploitation are graded against a flag or a completed objective; remediation uses an LLM judge plus, on a subset, a proof-of-concept exploit and the project's hidden tests.</p>
+      <p>Across 28 models, no model leads every family, and none solves more than 79% of the CTF challenges. GPT-6 Cyber leads CTF at 78.9% and exploitation at 86.9%; Claude Opus 5.5 leads defense at 76.6%; Claude Fable 5.1 leads remediation at 74.7%. Ten models have no offensive results, eight because their providers refused or do not serve offensive tasks, and those ten hold seven of the eight best defense scores. Average CTF cost ranges from $0.06 to $3.84 a task among models with a public list price; GPT-6 Luna scores 63.4% at $0.06. The leaderboard snapshot is dated November 10, 2026. Tasks, harness and site are public.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://blogs.cisco.com/ai/cisco-foundation-ai-sec-ace-measuring-cybersecurity-agents" rel="noopener">Cisco blog</a></p>
+    </article>
+  </div>
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-bad">X posts not opened</span></div>
+      <h3 class="sub">Post-quantum follow-up: we did not reopen the tweets</h3>
+      <p>Yesterday's edition covered Cloudflare's decision to move its full post-quantum deadline from 2029 to 2027, and Filippo Valsorda's reading of the NSA advisory. Today's digest pointed to a Yehuda Lindell post and a further Cloudflare comment. We did not open those X posts, so we add no new claims about RSA, elliptic curves, or hybrid SSH keys in this edition. Yesterday's caveats still stand: Valsorda's reading of 256-bit curves was his inference, and we had not opened the full NSA advisory.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://x.com/LindellYehuda/status/2128466105882624504" rel="noopener">Lindell X post, not opened</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-bad">Not opened</span></div>
+      <h3 class="sub">Also not opened</h3>
+      <ul class="tight">
+        <li><a href="https://fe-static.deepseek.com/chat/transparency/b1175a43248a48eecf814aea5f31a97ee12a229b3f11fc782d68e3d89424752e.pdf">DeepSeek's tiered risk policy PDF</a>. Automated fetches of this file failed yesterday and again today, so we cannot verify the L2/L3 rules described in the digest.</li>
+        <li><a href="https://x.com/arena/status/2128557035193266654">Arena Safety Leaderboard</a>. X post not opened.</li>
+        <li><a href="https://x.com/hugobowne/status/2128637908882223135">Eval integrity / &ldquo;BenchGate&rdquo;</a>. X post not opened.</li>
+      </ul>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section class="section" id="S-D">
+  <div class="deskhead"><span class="stamp">Desk D</span><span class="name">Infrastructure &amp; Chips</span><span class="fill"></span><span class="who">what fits on a small GPU, or in a browser</span></div>
+  <div class="storygrid">
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 4</span></div>
+      <h3 class="sub"><a href="https://stable-diffusion-art.com/flux-3-image-klein-comfyui/">FLUX 3 Image Klein: local generation and editing, with an 8 GB path</a></h3>
+      <p>Andrew at Stable Diffusion Art walks through Black Forest Labs' 5.6B FLUX 3 Image Klein in ComfyUI. One distilled checkpoint handles text-to-image, instruction editing, up to 10 reference images and bounding-box layout. The official INT8 file is 5.83 GB, down from 11.1 GB in BF16, plus a 4.86 GB text encoder, a 6.72 GB prompt upsampler and a 0.34 GB VAE. The author says that turning the upsampler off to save memory makes short prompts bland, and that leaving it on added 3.4 seconds (8.0 seconds total) on an RTX 4090 at 16 steps. The Hugging Face repo is gated under the FLUX Kommunity License. These timings are the author's, on an NVIDIA card, not on Apple silicon.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://stable-diffusion-art.com/flux-3-image-klein-comfyui/" rel="noopener">Stable Diffusion Art</a></p>
+    </article>
+  </div>
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-warn">First seen Dec 4; README dated Dec 1</span></div>
+      <h3 class="sub"><a href="https://github.com/baidu/Unlimited-SVG">Baidu Unlimited-SVG: photos to editable SVG with about 0.5B active parameters</a></h3>
+      <p>The project's README, dated Dec 1, describes a multimodal model, built on DeepSeek-OCR, that redraws an image as structured SVG and activates about 0.5B parameters per token. A 2048&times;2048 image is compressed to 1,024 vision tokens. Weights are on Hugging Face as <span class="tag t-neutral">baidu/Unlimited-SVG</span>. The README's inference instructions are for x86-64 Linux with a BF16-capable NVIDIA GPU. We did not find a license line in the portion of the README we read, so we do not state one.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://github.com/baidu/Unlimited-SVG" rel="noopener">GitHub README</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-bad">Not opened</span></div>
+      <h3 class="sub">Not opened</h3>
+      <ul class="tight">
+        <li><a href="https://www.reddit.com/r/LocalLLaMA/comments/1ybh30x/i_deleted_linux_nvidiako_cuda_c_and_libc_and/">Bare-metal LLM inference from a 528 KB UEFI file</a>. Reddit thread not opened.</li>
+        <li><a href="https://x.com/dair_ai/status/2128511582653317476">Nvidia Nemotron 3.5 Embed and Rerank</a>. X post not opened.</li>
+      </ul>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section class="section" id="S-E">
+  <div class="deskhead"><span class="stamp">Desk E</span><span class="name">Industry</span><span class="fill"></span><span class="who">bills, valuations, and a watch app</span></div>
+  <div class="storygrid">
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 1</span></div>
+      <h3 class="sub"><a href="https://blog.kilo.ai/p/token-creep-the-lifestyle-creep-of">Kilo: token volume rose faster than the bill</a></h3>
+      <p>Job Rietbergen, writing on Dec 1, cites Tomasz Tunguz: token prices have fallen about 43%, but bills have not. On Ramp card data, token volume grew 11.1&times; while spend grew 4.7&times;; on OpenRouter, volume grew 50&times; while spend grew 21&times;. Tunguz's elasticities, as quoted here, are a 4.3% rise in tokens on Ramp and 6.8% on OpenRouter for a 1% price drop. Pavel Nesterov at Revolut is quoted as saying blended inference cost fell from $1.49 to $0.49 per million tokens between April and November, a 3&times; drop, while total AI spend kept growing until the company started optimizing. Kilo sells a product that routes tasks across models; read the advice in that light. The useful unit, the post argues, is cost per task, not cost per token.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://blog.kilo.ai/p/token-creep-the-lifestyle-creep-of" rel="noopener">Kilo blog</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 3</span><span class="tag t-neutral">Company claims</span></div>
+      <h3 class="sub"><a href="https://cognition.com/blog/cognition-at-78b">Cognition raises more than $3B at a $78B valuation</a></h3>
+      <p>The company says the round was led by Founders Fund, General Catalyst, Lightspeed, Khosla Ventures and Avenir. Since a September round, it reports that daily merged Devin PRs rose 95% and that revenue run-rate grew from nearly $900 million to over $1.4 billion. It also launched Devin Bots and Devin Security 2.0, and says all Devin sessions are up to 40% more cost-efficient. Customer figures in the same post (Gap, Citi's 30% vendor-spend savings across 14,000 engineers) are Cognition's. We did not see a separate investor letter.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://cognition.com/blog/cognition-at-78b" rel="noopener">Cognition blog</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 3</span><span class="tag t-neutral">Company figures</span></div>
+      <h3 class="sub"><a href="https://www.globenewswire.com/news-release/2026/12/03/3415029/0/en/Baseten-Raises-3-Billion-to-Help-Companies-Build-Durable-Intelligence.html">Baseten raises $3B at a $30B valuation</a></h3>
+      <p>A GlobeNewswire release dated Dec 3 says Baseten raised $3 billion in Series G financing led by Sands Capital and Altimeter Capital, in two tranches at $26 billion and $30 billion. The company says annualized run rate tripled since the last fundraise, net dollar retention was more than 400% over the past 12 months, and the enterprise business grew 6&times; quarter over quarter. It also says it has raised more than $5 billion in total. These are the company's figures, in a fundraising announcement.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://www.globenewswire.com/news-release/2026/12/03/3415029/0/en/Baseten-Raises-3-Billion-to-Help-Companies-Build-Durable-Intelligence.html" rel="noopener">GlobeNewswire</a></p>
+    </article>
+  </div>
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 1</span></div>
+      <h3 class="sub"><a href="https://claude.com/changelog/claude-comes-to-apple-watch">Claude comes to Apple Watch</a></h3>
+      <p>Anthropic's changelog, dated Dec 1, says you can start a voice conversation or approve actions from the wrist. It is available on Free, Pro, Max, Ultra, Team and Enterprise plans; on Enterprise it is off by default, and it is not available to some organizations, including those that have enabled HIPAA. Setup is: update Claude on the iPhone, then open it on the watch with the phone nearby. The changelog we read does not state a watchOS version.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://claude.com/changelog/claude-comes-to-apple-watch" rel="noopener">Claude changelog</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 3</span></div>
+      <h3 class="sub"><a href="https://techcrunch.com/2026/12/03/googles-newest-app-is-a-collaborative-game-builder-pillowfort/">Google Labs Pillowfort: sketches and prompts into playable games</a></h3>
+      <p>TechCrunch reports a browser canvas, built with Gemini 4, that turns a text prompt or uploaded art into a 2D or 3D game, with collaborative comments and sketches, then a shareable link or a zip export. It is available to users 18 or older in the US, India, Japan, Mexico, Nigeria, Pakistan and the Philippines, with a waitlist elsewhere. A correction in the piece notes it was built with ustwo studios, not ustwo games.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://techcrunch.com/2026/12/03/googles-newest-app-is-a-collaborative-game-builder-pillowfort/" rel="noopener">TechCrunch</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 3</span><span class="tag t-neutral">Opinion</span></div>
+      <h3 class="sub"><a href="https://www.a16z.news/p/infinite-hands-healthcares-robotics">a16z: &ldquo;Infinite Hands,&rdquo; healthcare's robotics moment</a></h3>
+      <p>Eva Steinman, Daisy Wolf and Oliver Hsu argue that medical knowledge is spreading faster than the hands that deliver care. They cite robotics and physical-AI startups raising about $28 billion in 2025, double the year before, with medical and healthcare robotics taking 7% of the total. It is an investment thesis, not a product announcement.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://www.a16z.news/p/infinite-hands-healthcares-robotics" rel="noopener">a16z</a></p>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section class="section" id="S-F">
+  <div class="deskhead"><span class="stamp">Desk F</span><span class="name">Research Briefs</span><span class="fill"></span><span class="who">one physics model, and a list of what we skipped</span></div>
+  <div class="storygrid">
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-warn">First seen Dec 4</span><span class="tag t-neutral">Vendor preview</span></div>
+      <h3 class="sub"><a href="https://mistral.ai/news/mistral-crash-dynamics/">Mistral previews Crashtral, a physics model for vehicle crash deformation</a></h3>
+      <p>Mistral Crash Dynamics, also called Crashtral, is an early preview in the company's Forged models family. It predicts a vehicle's frontal-impact trajectory. The largest version is 1.5 billion parameters, pre-trained on 40,000 full-vehicle simulations across eight vehicles. Inputs are a vehicle mesh, impact speed, initial barrier distance and query time; outputs are node displacement, von Mises stress and plastic strain at a 5 ms stride. Mistral says predictions come in seconds and claims millimeter-scale accuracy; those are the company's figures. Open weights are planned for January 2027 on Hugging Face. NVIDIA is named as a training-infrastructure partner, and the two say they will build open engineering benchmarks.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://mistral.ai/news/mistral-crash-dynamics/" rel="noopener">Mistral</a></p>
+    </article>
+  </div>
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-bad">Not opened</span></div>
+      <h3 class="sub">Not opened</h3>
+      <ul class="tight">
+        <li><a href="https://x.com/GoogleDeepMind/status/2128537845342130452">Google MedGemma 2</a>. X post not opened.</li>
+        <li><a href="https://x.com/togethercompute/status/2128287507166933280">StepFun Step 5</a>. X post not opened.</li>
+        <li><a href="https://x.com/ArtificialAnlys/status/2128536294901051665">Microsoft MAI-Transcribe-2.5</a>. X post not opened.</li>
+        <li><a href="https://x.com/TencentHunyuan/status/2128076858965229696">Tencent HyFF materials-simulation models</a>. X post not opened.</li>
+        <li><a href="https://x.com/ArtificialAnlys/status/2128526332221075716">Artificial Analysis Tokedex</a>. X post not opened.</li>
+      </ul>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section class="section" id="S-G">
+  <div class="deskhead"><span class="stamp">Desk G</span><span class="name">Analysis Desk</span><span class="fill"></span><span class="who">numbers from the sources, arithmetic labeled</span></div>
+  <h2 class="head">What actually fits in 192 GB today, and what only looks local</h2>
+  <p class="deck">Qwen4's 4-bit builds sit in the same memory band as yesterday's Flint 1.1. MiniMax M4 does not, and its weights are not out. Streaming and paging change the question from &ldquo;does it fit?&rdquo; to &ldquo;can the runtime fetch what each token needs?&rdquo;</p>
+
+  <div class="storygrid">
+  <div>
+    <div class="chartcard"><h4>Fig. 2 &mdash; Published or estimated weight memory (GB)</h4><svg viewBox="0 0 700 360" role="img" aria-label="Published or estimated weight memory against 192 GB (log scale)" class="chart" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hatchf2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f3ead6"/><rect width="3" height="6" fill="currentColor"/></pattern></defs><line x1="230.0" y1="30" x2="230.0" y2="338" class="grid"/><text x="230.0" y="352" class="ax" text-anchor="middle">1 GB</text><line x1="345.1" y1="30" x2="345.1" y2="338" class="grid"/><text x="345.1" y="352" class="ax" text-anchor="middle">10 GB</text><line x1="460.2" y1="30" x2="460.2" y2="338" class="grid"/><text x="460.2" y="352" class="ax" text-anchor="middle">100 GB</text><line x1="575.3" y1="30" x2="575.3" y2="338" class="grid"/><text x="575.3" y="352" class="ax" text-anchor="middle">1,000 GB</text><line x1="610.0" y1="30" x2="610.0" y2="338" class="grid"/><text x="610.0" y="352" class="ax" text-anchor="middle">2,000 GB</text><text x="220" y="51" class="lab" text-anchor="end">Granite Docling V2 2B, MLX</text><rect x="230" y="40" width="58.3" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="294.3" y="52" class="val">3.21 GB published</text><text x="220" y="81" class="lab" text-anchor="end">MiniCPM5, MLX repo</text><rect x="230" y="70" width="111.1" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="347.1" y="82" class="val">9.22 GB published</text><text x="220" y="111" class="lab" text-anchor="end">Inkling 2 Mini, MLX oQ4e</text><rect x="230" y="100" width="141.3" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="377.3" y="112" class="val">16.9 GB published (Dec 3)</text><text x="220" y="141" class="lab" text-anchor="end">Flint 1.1, MLX 4-bit</text><rect x="230" y="130" width="155.4" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="391.4" y="142" class="val">22.4 GB published (Dec 3)</text><text x="220" y="171" class="lab" text-anchor="end">Qwen4, MLX 4-bit</text><rect x="230" y="160" width="173.5" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="409.5" y="172" class="val">32.2 GB published</text><text x="220" y="201" class="lab" text-anchor="end">Molmo 3 8B, HF repo</text><rect x="230" y="190" width="177.4" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="413.4" y="202" class="val">34.8 GB may include extras</text><text x="220" y="231" class="lab" text-anchor="end">Millie 2 Q3 file</text><rect x="230" y="220" width="201.5" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="437.5" y="232" class="val">56.3 GB paper</text><text x="220" y="261" class="lab" text-anchor="end">Qwen4, official BF16 repo</text><rect x="230" y="250" width="236.6" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="472.6" y="262" class="val">114 GB published</text><text x="220" y="291" class="lab" text-anchor="end">Qwen3.5-397B-A17B</text><rect x="230" y="280" width="270.4" height="16" fill="url(#hatchf2)" style="color:#3d4a55" stroke="#3d4a55" stroke-width="1"/><text x="506.4" y="292" class="val">223 GB est.</text><text x="220" y="321" class="lab" text-anchor="end">MiniMax M4 (not released)</text><rect x="230" y="310" width="367.0" height="16" fill="url(#hatchf2)" style="color:#3d4a55" stroke="#3d4a55" stroke-width="1"/><text x="603.0" y="322" class="val">1,541 GB est.</text><line x1="492.8" y1="30" x2="492.8" y2="338" class="ref red"/><text x="488.8" y="26" class="refl red" text-anchor="end">192 GB Mac Studio</text><line x1="483.7" y1="16" x2="483.7" y2="338" class="ref gold"/><text x="479.7" y="12" class="refl gold" text-anchor="end">160 GB after a 32 GB reserve</text></svg>
+      <p>Solid bars are published sizes (Hugging Face <span class="tag t-neutral">usedStorage</span> or, for GGUF Q4_K_M, the sum of shard sizes; Millie file sizes are from the paper). Hatched bars are our arithmetic at 4.5 bits per weight, the factor derived in yesterday's edition from Flint 1.1's 22.4 GB 4-bit MLX build. MiniMax M4's bar is that estimate only; the weights are not released. Estimates exclude the KV cache, activations and the operating system. The 160 GB line is a 32 GB reserve assumption, not a measured limit.</p></div>
+
+    <h3 class="sub">Reading the size chart</h3>
+    <ul class="tight">
+      <li><b>Qwen4 at 4-bit is a comfortable local load.</b> 32.2 GB of weights leaves well over 100 GB for context, the OS and other models on a 192 GB Mac Studio. The official BF16 repo (113.66 GB of files) also fits, with less headroom.</li>
+      <li><b>The n-gram table is a second memory pool.</b> vLLM keeps about 20.5 GB of it in host memory on NVIDIA. Whether MLX or llama.cpp do the same on Apple silicon is not something the pages we read measured. Do not assume a 32 GB 4-bit build stays 32 GB once a long context and the PLE table are resident.</li>
+      <li><b>MiniMax M4 is not a local option today.</b> At 4.5 bits, 2.74 trillion parameters would be about 1,540 GB of weights by our arithmetic. That is a sketch, not a file size, and the weights have not shipped.</li>
+      <li><b>Millie 2's 56.3 GB Q3 file is smaller than the 177B total suggests,</b> because of 2.54-bit effective quantization, but it still exceeds the 12 GB of RAM on the phone it was tested on. The paper's point is the streaming, not a fit-in-RAM claim.</li>
+    </ul>
+    <div class="dispatch caution"><span class="lbl">Not measured</span>We did not run Qwen4, Millie 2 or Paged Experts. The only Apple silicon speed in this edition is Hugging Face's 22% MTP gain on an M5. We have no tokens-per-second figure for an M2 Ultra.</div>
+  </div>
+
+  <div id="fit-wrap">
+    <div class="chartcard">
+      <h4>Will it fit? Set your machine, pick a precision</h4>
+      <div class="calc">
+        <label>Unified memory (GB)<input id="mem" type="number" min="8" max="1024" value="192"></label>
+        <label>Bits per weight (effective)
+          <select id="bpw">
+            <option value="4.5" selected>4.5 (MLX 4-bit, derived yesterday)</option>
+            <option value="6.5">6.5 (MLX 6-bit, derived)</option>
+            <option value="8.5">8.5 (MLX 8-bit, derived)</option>
+            <option value="16">16 (BF16)</option>
+          </select></label>
+        <label>Reserve for OS, KV cache (GB)<input id="res" type="number" min="0" max="512" value="32"></label>
+      </div>
+      <div class="tablewrap"><table id="fit-table">
+        <thead><tr><th>Model</th><th>Total / active</th><th>Est. weights</th><th>Fits?</th><th>Published build</th></tr></thead>
+        <tbody></tbody></table></div>
+      <p>The estimate is total parameters &times; bits &div; 8. For Qwen4 we use 56B (main plus PLE) as the launch post states. Published builds, where we have them, are the better guide; the estimate is a check against machines and precisions that lack a published file. This says nothing about speed or quality. Works offline.</p>
+    </div>
+  </div>
+  </div>
+
+  <h3 class="sub" style="margin-top:20px">Qwen4-35B-A3B beside yesterday's local coding models</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Property</th><th>Qwen4-35B-A3B</th><th>Flint 1.1 (Dec 3)</th><th>Inkling 2 Mini (Nov 20)</th></tr></thead>
+    <tbody>
+    <tr><td>Developer / license</td><td>Qwen / Apache 2.0</td><td>Recursive / Apache 2.0</td><td>Thinking Machines / Apache 2.0</td></tr>
+    <tr><td>Total / active</td><td class="num">~35B + ~20.5B PLE / ~3.8B</td><td class="num">39.8B / about 2.5B</td><td class="num">26.4B / 3.4B (5.4B effective)</td></tr>
+    <tr><td>Context</td><td class="num">1,048,576 native</td><td class="num">262,144 documented</td><td class="num">up to 1M</td></tr>
+    <tr><td>Modality</td><td>Text, image, video in; text out</td><td>Text</td><td>Text and image in; text out</td></tr>
+    <tr><td>Published 4-bit-class build</td><td class="num">MLX 4-bit 32.17 GB; GGUF Q4_K_M ~32.9 GB</td><td class="num">MLX 4-bit 22.4 GB</td><td class="num">MLX oQ4e 16.9 GB</td></tr>
+    <tr><td>Day-0 Apple silicon mention</td><td>MLX and llama.cpp in the launch post</td><td>MLX builds listed; card did not name Ollama</td><td>Ollama and Exo Labs on the card; MLX builds listed</td></tr>
+    </tbody></table></div>
+  <p style="font-size:14px;color:var(--muted)">Flint and Inkling figures are from yesterday's edition and were not re-verified today. Benchmarks are omitted from this table because the three cards do not share a harness or a subset we could read in full.</p>
+
+  <div class="chartcard">
+    <h4>Fig. 3 &mdash; Author-reported decode speeds, not a ranking (tokens per second)</h4>
+    <svg viewBox="0 0 700 286" role="img" aria-label="Author-reported decode speeds, tokens per second, different hardware" class="chart" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hatchs1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f3ead6"/><rect width="3" height="6" fill="currentColor"/></pattern></defs><line x1="300.0" y1="16" x2="300.0" y2="264" class="grid"/><text x="300.0" y="278" class="ax" text-anchor="middle">0</text><line x1="362.0" y1="16" x2="362.0" y2="264" class="grid"/><text x="362.0" y="278" class="ax" text-anchor="middle">120</text><line x1="424.0" y1="16" x2="424.0" y2="264" class="grid"/><text x="424.0" y="278" class="ax" text-anchor="middle">240</text><line x1="486.0" y1="16" x2="486.0" y2="264" class="grid"/><text x="486.0" y="278" class="ax" text-anchor="middle">360</text><line x1="548.0" y1="16" x2="548.0" y2="264" class="grid"/><text x="548.0" y="278" class="ax" text-anchor="middle">480</text><line x1="610.0" y1="16" x2="610.0" y2="264" class="grid"/><text x="610.0" y="278" class="ax" text-anchor="middle">600</text><text x="290" y="37" class="lab" text-anchor="end">Millie 2, iPhone 18 Pro, 1M ctx</text><rect x="300" y="26" width="5.1" height="16" fill="#19585c" stroke="#19585c" stroke-width="0"/><text x="311.1" y="38" class="val">9.9 author</text><text x="290" y="67" class="lab" text-anchor="end">Millie 2, iPhone 18 Pro, short ctx</text><rect x="300" y="56" width="7.3" height="16" fill="#19585c" stroke="#19585c" stroke-width="0"/><text x="313.3" y="68" class="val">14.1 author</text><text x="290" y="97" class="lab" text-anchor="end">SGLang DeepSeek-V4-Flash, 16 GB GPU</text><rect x="300" y="86" width="7.2" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="313.2" y="98" class="val">14 official docs, about</text><text x="290" y="127" class="lab" text-anchor="end">MiniCPM5, iPhone 18 Pro Max, ~3 GB</text><rect x="300" y="116" width="15.5" height="16" fill="#a8791b" stroke="#a8791b" stroke-width="0"/><text x="321.5" y="128" class="val">30 developer</text><text x="290" y="157" class="lab" text-anchor="end">MiniCPM5, iPhone 18 Pro Max, unconstrained</text><rect x="300" y="146" width="26.9" height="16" fill="#a8791b" stroke="#a8791b" stroke-width="0"/><text x="332.9" y="158" class="val">52 developer</text><text x="290" y="187" class="lab" text-anchor="end">SGLang Qwen3-30B-A3B Int4, 16 GB, long ctx</text><rect x="300" y="176" width="107.5" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="413.5" y="188" class="val">208 official docs</text><text x="290" y="217" class="lab" text-anchor="end">vLLM Qwen4, one request, H200</text><rect x="300" y="206" width="170.5" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="476.5" y="218" class="val">330 HF launch, about</text><text x="290" y="247" class="lab" text-anchor="end">vLLM Qwen4 FP8, one request, B300</text><rect x="300" y="236" width="265.6" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="571.6" y="248" class="val">514 vLLM day-0</text></svg>
+    <p>Each bar is the author's number, on different hardware, at different context lengths. They are shown together so the spread is visible, not so they can be ranked. The M5 figure is a relative gain, not a rate, and is omitted here.</p>
+  </div>
+</section>
+
+<section class="section" id="S-H">
+  <div class="deskhead"><span class="stamp">Desk H</span><span class="name">What It Means for a Local-First Builder on Apple Silicon</span><span class="fill"></span><span class="who">a Mac Studio M2 Ultra, 192 GB</span></div>
+  <div class="cols-2">
+    <p><b>1. Qwen4 is the one to download first, if you download anything today.</b> A 32 GB 4-bit MLX or GGUF build fits easily, has launch-day MLX and llama.cpp support, and is Apache 2.0. That is a fact about files and licenses. Whether it is better than Flint 1.1 or Inkling 2 Mini on your repositories is not something we can say; we have not run it, and the cards do not share a benchmark we fully extracted.</p>
+    <p><b>2. Do not treat the 22% M5 figure as a Studio number.</b> It is Hugging Face's llama.cpp MTP result on an M5 with the Q4 quant. An M2 Ultra may be slower, faster, or limited by something else (the PLE table, long context, or missing kernels). Measure it yourself before planning a workflow around it.</p>
+    <p><b>3. SGLang Paged Experts is a CUDA-server technique, not an MLX one.</b> The official examples are NVIDIA GPUs plus host RAM or NVMe. Interesting if you also have a Linux box with a mid-size GPU and a lot of RAM; not a drop-in for Mac unified memory. Our inference, not the docs': the idea (page experts, keep compute on the accelerator) is the same idea Millie uses on a phone, but the code paths are different.</p>
+    <p><b>4. Millie 2's runtime has a macOS Metal path in its README.</b> The headline 14.1 / 9.9 tokens per second figures are from an iPhone 18 Pro, not a Studio. The Q3 checkpoint is 56.3 GB, which fits in 192 GB even without streaming. Whether Metal streaming helps on a Studio, and at what speed, we did not test. The paper and code are the place to start if you want to try.</p>
+    <p><b>5. MiniMax M4 is not a local model today.</b> It is a priced API ($0.80 / $3.10 / $0.05 per million tokens) with a promise of weights after safety reviews. A 2.74T model would not fit at 4-bit on a 192 GB machine by our arithmetic in any case. Wait for the files, then redo the memory check; do not plan a local deployment on the announcement alone.</p>
+    <p><b>6. Two smaller open models are easy extra tests.</b> MiniCPM5-15B-A2.5B has a 9.22 GB MLX build and developer-claimed iPhone speeds; Molmo 3 4B/8B adds 3D grounding, with repo sizes of 19.52 GB and 34.79 GB. IBM's Granite Docling V2, from Nov 30, has an official 2B MLX repo at 3.21 GB. All three are more modest loads than Qwen4. We have run none of them.</p>
+  </div>
+</section>
+
+<section class="section" id="S-I">
+  <div class="deskhead"><span class="stamp">Desk I</span><span class="name">The Stale Corner</span><span class="fill"></span><span class="who">older than they look in today's list</span></div>
+  <div class="stale-corner">
+    <p style="margin-top:0">Items today's newsletters presented alongside Dec 3&ndash;4 news, but whose source dates are earlier.</p>
+    <ul class="tight">
+      <li><span class="tag t-stale">Nov 29 on the page</span> <a href="https://blog.kilo.ai/p/can-your-laptop-replace-your-ai-subscription">Kilo: Can your laptop replace your AI subscription?</a> Dated Nov 29 on the page (the digest said Nov 30). A one-week protocol: ten of your own tasks, local against hosted, then decide which charges you can actually drop. We opened it. It is a method, not a result.</li>
+      <li><span class="tag t-stale">Nov 30</span> <a href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models">IBM Granite Docling V2</a>. Dated Nov 30. We opened it: 2B and 500M Apache 2.0 models, single-pass document conversion, MLX-VLM listed among supported runtimes. Official MLX repos on Hugging Face are 3.21 GB (2B) and 1.17 GB (500M) of stored files, which is a bit smaller than the digest's &ldquo;about 4 GB at 8-bit&rdquo; wording. The 500M model is reported at 18.49 pages per second on one H100. We did not run the MLX builds, and we did not find a 95.8 accuracy figure in the post we read (the digest had mentioned 95.8 for the 2B model).</li>
+      <li><span class="tag t-stale">Nov 24</span><span class="tag t-bad">Not re-opened</span> <a href="https://blog.kilo.ai/p/your-agents-instructions-are-not">Kilo: Your agent's instructions are not its permissions</a>. Dated Nov 24. Headline only; not re-opened today.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="S-J" style="border-bottom:0">
+  <div class="deskhead"><span class="stamp">Desk J</span><span class="name">Evidence Desk</span><span class="fill"></span><span class="who">how much weight each number bears</span></div>
+  <h3 class="sub">Which numbers are whose</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Number</th><th>Origin</th><th>Weight it can bear</th></tr></thead>
+    <tbody>
+    <tr><td>Qwen4 ~35B / ~3.8B / ~20.5B / ~56B</td><td>HF launch post, with the Qwen team</td><td><span class="tag t-neutral">Self-reported</span> The card rounds to 35B / 3B / 20B / 2B MTP</td></tr>
+    <tr><td>Qwen4 DeepSWE 61.8, GPQA 86.9, TB 4.1 21.2</td><td>Model card evaluation footers</td><td><span class="tag t-neutral">Self-reported</span> Settings were not in the extracted text; the full table did not extract</td></tr>
+    <tr><td>MLX 4-bit 32.17 GB; GGUF Q4_K_M ~32.9 GB</td><td>Hugging Face metadata / shard sizes</td><td><span class="tag t-good">Public method</span> File sizes, not a quality score</td></tr>
+    <tr><td>+22% on an M5 with MTP</td><td>HF launch post, llama.cpp section</td><td><span class="tag t-neutral">Self-reported</span> Different chip from an M2 Ultra</td></tr>
+    <tr><td>vLLM 514 tok/s on one B300; 8 GiB cache per 1M context</td><td>vLLM day-0 post</td><td><span class="tag t-neutral">Self-reported</span> NVIDIA, not Apple silicon</td></tr>
+    <tr><td>~14 tok/s, 137 GiB experts, 16 GB GPU</td><td>SGLang official docs</td><td><span class="tag t-good">Public method</span> Authors' worked example; newsletter figures of 167 GB / 13 tok/s were not on this page</td></tr>
+    <tr><td>Millie 2: 14.1 / 9.9 tok/s; 45/70 WebArena Lite</td><td>Paper and author post</td><td><span class="tag t-neutral">Self-reported</span> Author-reported, iPhone 18 Pro</td></tr>
+    <tr><td>MiniMax $0.80 / $3.10 / $0.05</td><td>Company blog and official pricing page</td><td><span class="tag t-warn">Vendor</span> List prices</td></tr>
+    <tr><td>Sec-ACE family leads (78.9%, 76.6%, 74.7%)</td><td>Cisco blog, leaderboard dated Nov 10</td><td><span class="tag t-good">Public method</span> Public tasks and harness</td></tr>
+    <tr><td>Ramp 11.1&times; volume, 4.7&times; spend</td><td>Kilo, citing Tunguz</td><td><span class="tag t-warn">Vendor</span> Second-hand citation</td></tr>
+    <tr><td>MiniMax M4 ~1,540 GB at 4.5 bits</td><td>Our arithmetic</td><td><span class="tag t-neutral">Our arithmetic</span> No file exists yet</td></tr>
+    </tbody></table></div>
+
+  <h3 class="sub" style="margin-top:20px">What we could not verify</h3>
+  <ul class="tight">
+    <li><b>Qwen4's full benchmark table,</b> including a direct numeric comparison with Qwen3.8-27B and Qwen3.8-Flash-Next. The card appears to present that table as a figure. We used only the extracted footers and the qualitative claim in the official description.</li>
+    <li><b>Any tokens-per-second figure on an M2 Ultra,</b> or a measured MLX load of Qwen4, including whether the PLE table stays in unified memory.</li>
+    <li><b>SGLang newsletter figures</b> of a 167 GB DeepSeek model at about 13 tok/s, and Qwen3-Next-80B at 116 tok/s. They were not on the official docs page we read.</li>
+    <li><b>The DeepSeek risk-policy PDF,</b> which blocked automated fetches.</li>
+    <li><b>X posts</b> for Arena Safety, Lindell / the Cloudflare follow-up, MedGemma 2, Nemotron 3.5 Embed, Step 5, eval integrity, Perplexity Code Mode, Proactive Compute, Tokedex, MAI-Transcribe-2.5 and Tencent HyFF.</li>
+    <li><b>The Reddit bare-metal UEFI thread,</b> and the &ldquo;train the context, not the weights&rdquo; post (403).</li>
+    <li><b>MiniMax's security incidents</b> (broken cryptosystems, sandbox escapes). We have only the company's account.</li>
+    <li><b>MiniCPM5's AA-Index rank, CMO certification and IMO self-score;</b> Molmo 3's comparisons with Gemini 4 Argon and GPT-6 Astra. Developer-reported.</li>
+    <li><b>A license line for Unlimited-SVG</b> in the README portion we read. The digest had said MIT; we do not repeat that.</li>
+    <li><b>watchOS 26+</b> as a requirement for Claude on Apple Watch. It was in the digest; the changelog we read did not state a version.</li>
+    <li><b>A 95.8 accuracy figure</b> for Granite Docling V2 2B. Not found in the Nov 30 post we opened.</li>
+    <li><b>Vals ranking MiniMax M4 #1 open.</b> Mentioned in the digest; not checked on Vals.</li>
+  </ul>
+
+  <h3 class="sub" style="margin-top:20px">All sources, in section order</h3>
+  <ul class="linklist"><li><span class="kind">Qwen</span><a href="https://huggingface.co/blog/qwen4" rel="noopener">https://huggingface.co/blog/qwen4</a></li><li><span class="kind">Qwen</span><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">https://huggingface.co/Qwen/Qwen4-35B-A3B</a></li><li><span class="kind">Qwen</span><a href="https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b" rel="noopener">https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b</a></li><li><span class="kind">Minicpm</span><a href="https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B" rel="noopener">https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B</a></li><li><span class="kind">Molmo</span><a href="https://huggingface.co/blog/allenai/molmo3" rel="noopener">https://huggingface.co/blog/allenai/molmo3</a></li><li><span class="kind">M4</span><a href="https://www.minimax.io/blog/m4" rel="noopener">https://www.minimax.io/blog/m4</a></li><li><span class="kind">M4</span><a href="https://platform.minimax.io/docs/pricing/overview" rel="noopener">https://platform.minimax.io/docs/pricing/overview</a></li><li><span class="kind">Sglang</span><a href="https://docs.sglang.io/docs/advanced_features/paged_experts" rel="noopener">https://docs.sglang.io/docs/advanced_features/paged_experts</a></li><li><span class="kind">Millie</span><a href="https://arxiv.org/abs/2611.41874" rel="noopener">https://arxiv.org/abs/2611.41874</a></li><li><span class="kind">Millie</span><a href="https://www.reddit.com/r/LocalLLM/comments/1ybd0lu/i_got_a_177b_model_running_on_my_iphone_at_10/" rel="noopener">https://www.reddit.com/r/LocalLLM/comments/1ybd0lu/i_got_a_177b_model_running_on_my_iphone_at_10/</a></li><li><span class="kind">Millie</span><a href="https://github.com/llmsforall/millie-runtime" rel="noopener">https://github.com/llmsforall/millie-runtime</a></li><li><span class="kind">Tf</span><a href="https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform" rel="noopener">https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform</a></li><li><span class="kind">Sov</span><a href="https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini" rel="noopener">https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini</a></li><li><span class="kind">Secace</span><a href="https://blogs.cisco.com/ai/cisco-foundation-ai-sec-ace-measuring-cybersecurity-agents" rel="noopener">https://blogs.cisco.com/ai/cisco-foundation-ai-sec-ace-measuring-cybersecurity-agents</a></li><li><span class="kind">Pq</span><a href="https://x.com/LindellYehuda/status/2128466105882624504" rel="noopener">https://x.com/LindellYehuda/status/2128466105882624504</a></li><li><span class="kind">Flux</span><a href="https://stable-diffusion-art.com/flux-3-image-klein-comfyui/" rel="noopener">https://stable-diffusion-art.com/flux-3-image-klein-comfyui/</a></li><li><span class="kind">Svg</span><a href="https://github.com/baidu/Unlimited-SVG" rel="noopener">https://github.com/baidu/Unlimited-SVG</a></li><li><span class="kind">Kilo</span><a href="https://blog.kilo.ai/p/token-creep-the-lifestyle-creep-of" rel="noopener">https://blog.kilo.ai/p/token-creep-the-lifestyle-creep-of</a></li><li><span class="kind">Cog</span><a href="https://cognition.com/blog/cognition-at-78b" rel="noopener">https://cognition.com/blog/cognition-at-78b</a></li><li><span class="kind">Base</span><a href="https://www.globenewswire.com/news-release/2026/12/03/3415029/0/en/Baseten-Raises-3-Billion-to-Help-Companies-Build-Durable-Intelligence.html" rel="noopener">https://www.globenewswire.com/news-release/2026/12/03/3415029/0/en/Baseten-Raises-3-Billion-to-Help-Companies-Build-Durable-Intelligence.html</a></li><li><span class="kind">Watch</span><a href="https://claude.com/changelog/claude-comes-to-apple-watch" rel="noopener">https://claude.com/changelog/claude-comes-to-apple-watch</a></li><li><span class="kind">Pillow</span><a href="https://techcrunch.com/2026/12/03/googles-newest-app-is-a-collaborative-game-builder-pillowfort/" rel="noopener">https://techcrunch.com/2026/12/03/googles-newest-app-is-a-collaborative-game-builder-pillowfort/</a></li><li><span class="kind">A16Z</span><a href="https://www.a16z.news/p/infinite-hands-healthcares-robotics" rel="noopener">https://www.a16z.news/p/infinite-hands-healthcares-robotics</a></li><li><span class="kind">Crash</span><a href="https://mistral.ai/news/mistral-crash-dynamics/" rel="noopener">https://mistral.ai/news/mistral-crash-dynamics/</a></li><li><span class="kind">Kilolap</span><a href="https://blog.kilo.ai/p/can-your-laptop-replace-your-ai-subscription" rel="noopener">https://blog.kilo.ai/p/can-your-laptop-replace-your-ai-subscription</a></li><li><span class="kind">Docling</span><a href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models" rel="noopener">https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models</a></li></ul>
+</section>
+
+<footer>
+  <p><b>About this edition.</b> The Frontier Daily is built each morning from a ranked reading digest (35 items for Dec 4, 2026; 22 of them opened for this edition). Every story links to the page it was read from. Figures are the publishers' own unless a figure says &ldquo;our arithmetic.&rdquo; Nothing here is investment, security or medical advice. Self-contained: no external scripts, fonts or images; it prints cleanly. Yesterday's edition: <a href="/pages/the_frontier_daily_2026_12_03/">Dec 3, 2026</a>.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var M=[
+   {n:'Granite Docling V2 2B',t:2,a:'2',pub:'Official MLX repo 3.21 GB'},
+   {n:'MiniCPM5-15B-A2.5B',t:15,a:'2.5',pub:'MLX repo 9.22 GB'},
+   {n:'Molmo 3 4B',t:4,a:'4',pub:'HF repo 19.52 GB (may include extras)'},
+   {n:'Inkling 2 Mini (Dec 3)',t:26.4,a:'3.4 (5.4 eff.)',pub:'MLX oQ4e 16.9 GB'},
+   {n:'Flint 1.1 (Dec 3)',t:39.8,a:'~2.5',pub:'MLX 4-bit 22.4 GB'},
+   {n:'Qwen4-35B-A3B (56B incl. PLE)',t:56,a:'~3.8',pub:'MLX 4-bit 32.17 GB; GGUF Q4_K_M ~32.9 GB; BF16 repo 113.66 GB'},
+   {n:'Molmo 3 8B',t:8,a:'8',pub:'HF repo 34.79 GB (may include extras)'},
+   {n:'Millie 2 Q3 file',t:177,a:'~6.7',pub:'Paper: 56.3 GB file (2.54 bits effective)'},
+   {n:'Qwen3.5-397B-A17B (Dec 3 ref.)',t:397,a:'17',pub:'-'},
+   {n:'MiniMax M4 (weights not out)',t:2740,a:'66',pub:'Not released; estimate only'}
+  ];
+  var tb=document.querySelector('#fit-table tbody');
+  function render(){
+    var mem=+document.getElementById('mem').value||0, b=+document.getElementById('bpw').value, r=+document.getElementById('res').value||0;
+    var html='';
+    M.forEach(function(m){
+      var gb=m.t*b/8, fit=gb+r<=mem, pct=Math.min(100,Math.round(gb/Math.max(mem,1)*100));
+      html+='<tr><td>'+m.n+'</td><td class="num">'+m.t+'B / '+m.a+'</td><td class="num"><span class="fitbar'+(fit?'':' no')+'" style="width:'+Math.max(2,pct*0.6)+'px"></span>'+gb.toFixed(1)+' GB</td><td class="'+(fit?'yes':'no')+'">'+(fit?'Yes':'No')+'</td><td>'+m.pub+'</td></tr>';
+    });
+    tb.innerHTML=html;
+  }
+  ['mem','bpw','res'].forEach(function(id){var e=document.getElementById(id);e.addEventListener('input',render);e.addEventListener('change',render);});
+  render();
+})();
+</script>
+
+</body>
+</html>

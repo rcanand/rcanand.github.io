@@ -1,5 +1,19 @@
 # News editions, newest first. Feeds the News menu in the nav, the News
 # section on the home page, and /news/.
+- name: The Frontier Daily
+  short_date: Dec 4 2026
+  date: 2026-12-04
+  url: /pages/the_frontier_daily_2026_12_04/
+  issue: Vol. I, No. 2
+  headline: Qwen opens a 35B multimodal MoE with about 3.8B active parameters, and a 1M-token context that fits a Mac Studio
+  summary: Qwen4-35B-A3B open weights with day-0 MLX and llama.cpp, SGLang Paged Experts, Millie 2 on a phone, and what still fits in 192 GB.
+- name: The Frontier Daily
+  short_date: Dec 3 2026
+  date: 2026-12-03
+  url: /pages/the_frontier_daily_2026_12_03/
+  issue: Vol. I, No. 1
+  headline: Two coding-agent models with 2.5B and 3.4B active parameters now fit in a Mac Studio, and the best evidence on what a small adapter buys is modest
+  summary: Sparse local coding models, a harness-adapter result, the NSA post-quantum advisory, and what fits in 192 GB.
 - name: The Frontier Weekly
   short_date: Nov 26 2026
   date: 2026-11-26

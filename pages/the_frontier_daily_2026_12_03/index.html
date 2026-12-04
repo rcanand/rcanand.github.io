@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Frontier Daily - Thursday, December 3, 2026</title>
+<meta name="description" content="The Frontier Daily, No. 1: sparse local coding models, a harness-adapter result, the NSA post-quantum advisory, and what fits in 192 GB.">
+<style>
+:root{--paper:#f3ead6;--ink:#241d15;--ink-soft:#4a4034;--muted:#6f6350;--rule:#c9b998;--rule-dk:#8d7c5e;
+--red:#a13024;--teal:#19585c;--blue:#1d3f63;--gold:#8a6410;--slate:#3d4a55;--red-ink:#8f2b20;
+--serif:"Old Standard TT","Libre Baskerville",Georgia,"Times New Roman",serif;
+--display:"Playfair Display","Didot","Bodoni 72",Georgia,"Times New Roman",serif;
+--label:"Oswald","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:17px/1.6 var(--serif);background-color:var(--paper);
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"),
+radial-gradient(1200px 600px at 15% -10%,rgba(255,250,235,.85),rgba(255,250,235,0) 60%),linear-gradient(180deg,#f6eeda 0%,#f1e6cf 45%,#efe2c6 100%);background-attachment:fixed}
+.paper{max-width:1240px;margin:0 auto;padding:0 26px}
+.sitebar{max-width:1240px;margin:0 auto;padding:10px 26px 0;display:flex;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font:600 11px/1.3 var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sitebar nav{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline}
+.sitebar a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.sitebar a:hover,.sitebar a.on{color:var(--red);border-bottom-color:var(--red)}
+.topstrip{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--rule-dk);padding:10px 0 7px;font:600 10.5px/1.3 var(--label);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.topstrip .dot{color:var(--red)}
+.masthead{padding:22px 0 10px;text-align:center}
+.masthead h1{font:900 clamp(44px,9vw,104px)/.95 var(--display);letter-spacing:-.02em;margin:0}
+.masthead .tagline{font:600 12px/1.4 var(--label);letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);margin-top:10px}
+.masthead .ornament{color:var(--red);letter-spacing:.5em;margin-top:6px}
+hr.rule-double{border:0;border-top:3px double var(--ink);margin:6px 0 0}
+.rail{display:flex;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;border-bottom:1px solid var(--rule-dk);padding:8px 0;font:600 10.5px/1.3 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.rail nav{display:flex;gap:16px;flex-wrap:wrap}
+.rail a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.rail a:hover{color:var(--red);border-bottom-color:var(--red)}
+.section{padding:26px 0 8px;border-bottom:1px solid var(--rule)}
+.deskhead{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.deskhead .stamp{flex:0 0 auto;background:var(--accent,var(--ink));color:#f7efdd;font:600 10px/1 var(--label);letter-spacing:.22em;text-transform:uppercase;padding:8px 10px 7px}
+.deskhead .name{font:600 12px/1.2 var(--label);letter-spacing:.3em;text-transform:uppercase;color:var(--accent,var(--ink));white-space:nowrap}
+.deskhead .fill{flex:1 1 auto;height:1px;background:var(--rule-dk)}
+.deskhead .who{font:italic 13px/1.2 var(--serif);color:var(--muted)}
+.deck{font:italic 20px/1.45 var(--serif);color:var(--ink-soft);margin:0 0 14px;max-width:70ch}
+h2.head{font:900 clamp(28px,3.6vw,44px)/1.04 var(--display);margin:0 0 6px;letter-spacing:-.015em}
+h3.sub{font:700 21px/1.2 var(--display);margin:0 0 4px}
+h3.sub a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule-dk)}
+h3.sub a:hover{color:var(--red)}
+p{margin:0 0 12px}
+a{color:var(--red-ink);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{color:#7c1f16}
+.byline{font:600 10.5px/1.5 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.byline b{color:var(--ink)}
+.dropcap:first-letter{float:left;font:900 62px/.82 var(--display);padding:6px 10px 0 0;color:var(--accent,var(--ink))}
+.frontgrid{display:grid;grid-template-columns:2.05fr 1fr;gap:26px}
+.lead h2{font-size:clamp(32px,4.4vw,56px)}
+.kickerline{font:600 11px/1.3 var(--label);letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.pull{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin:16px 0;padding:12px 0;font:italic 22px/1.35 var(--display);color:#1d1610}
+.pull small{display:block;font:600 10px/1.3 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:8px;font-style:normal}
+.statbox{border:1px solid var(--rule-dk);background:rgba(255,252,240,.55);margin:0 0 18px}
+.statbox .sbhead{background:var(--ink);color:#f7efdd;font:600 10px/1 var(--label);letter-spacing:.22em;text-transform:uppercase;padding:8px 10px}
+.statbox .row{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule)}
+.statbox .cell{background:rgba(250,245,232,.94);padding:10px 11px}
+.statbox .cell b,.statbox .full b{display:block;font:700 24px/1 var(--display);color:var(--red)}
+.statbox .cell span,.statbox .full span{display:block;font:400 12.5px/1.35 var(--serif);color:var(--ink-soft);margin-top:3px}
+.statbox .full{background:rgba(250,245,232,.94);padding:10px 11px;border-top:1px solid var(--rule)}
+.briefs{border-top:3px solid var(--ink);padding-top:10px;margin-top:6px}
+.briefs h4{font:600 11px/1.3 var(--label);letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+.brief{border-bottom:1px dotted var(--rule-dk);padding:9px 0}
+.brief:last-child{border-bottom:0}
+.brief b{font:700 16px/1.2 var(--display);display:block}
+.brief span{font-size:14.5px;color:var(--ink-soft)}
+.chartcard{background:rgba(255,252,242,.62);border:1px solid var(--rule);padding:14px 14px 8px;margin:16px 0;break-inside:avoid}
+.chartcard h4{font:600 11px/1.4 var(--label);letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px;color:var(--accent,var(--ink))}
+.chartcard p{font:13px/1.45 var(--serif);color:var(--muted);margin:8px 0 0}
+svg.chart{width:100%;height:auto;display:block;color:var(--slate)}
+svg.chart .grid{stroke:#d3c4a2;stroke-width:1}
+svg.chart .ax{font:11.5px var(--label);fill:#6f6350;letter-spacing:.04em}
+svg.chart .lab{font:14px var(--serif);fill:#241d15}
+svg.chart .note{font:italic 11.5px var(--serif);fill:#6f6350}
+svg.chart .val{font:600 12px var(--mono);fill:#241d15}
+svg.chart .val.sm{font-size:11px}
+svg.chart .val.red{fill:#a13024}
+svg.chart .na{font:10px var(--label);fill:#8d7c5e}
+svg.chart .ref{stroke-width:1.5;stroke-dasharray:5 3}
+svg.chart .ref.red{stroke:#a13024}svg.chart .ref.gold{stroke:#8a6410}
+svg.chart .refl{font:600 11px var(--label);letter-spacing:.06em}
+svg.chart .refl.red{fill:#a13024}svg.chart .refl.gold{fill:#8a6410}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;background:rgba(255,252,242,.45)}
+th{font:600 10px/1.3 var(--label);letter-spacing:.14em;text-transform:uppercase;color:#f2e8d3;background:var(--accent,#2a2419);text-align:left;padding:8px 9px;border:1px solid rgba(0,0,0,.25)}
+td{padding:8px 9px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
+tbody tr:nth-child(even) td{background:rgba(226,214,188,.25)}
+td.num{font-family:var(--mono);font-size:12.5px}
+.tablewrap{overflow-x:auto}
+.tag{display:inline-block;font:600 9.5px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;padding:4px 6px;border:1px solid currentColor;white-space:nowrap;margin-right:6px;vertical-align:middle}
+.t-warn{color:#8a6410}.t-bad{color:#9c2b1e}.t-good{color:#1f5b3b}.t-neutral{color:var(--slate)}.t-stale{color:#7a6d59;border-style:dashed}
+.dateline{display:flex;flex-wrap:wrap;gap:4px 0;align-items:center;margin:0 0 8px}
+.story{padding:0 0 18px;margin:0 0 18px;border-bottom:1px dotted var(--rule-dk)}
+.story:last-child{border-bottom:0}
+.storygrid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.storygrid>div{min-width:0}
+.srcline{font:12.5px/1.5 var(--serif);color:var(--muted);margin:6px 0 0}
+.srcline .kind,.linklist .kind{font:600 9.5px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:8px}
+.srcline a{margin-right:12px;word-break:break-word}
+.dispatch{border-left:4px solid var(--accent,var(--ink));background:rgba(255,252,240,.6);padding:10px 14px;margin:12px 0;font-size:15px}
+.dispatch .lbl{display:block;font:600 9.5px/1.3 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.dispatch.local{--accent:var(--teal)}.dispatch.caution{--accent:var(--gold)}
+ul.tight{margin:6px 0 12px;padding-left:20px}ul.tight li{margin:4px 0}
+.linklist{list-style:none;padding:0;margin:10px 0}
+.linklist li{padding:7px 0;border-bottom:1px dotted var(--rule-dk);font-size:14px;word-break:break-all}
+.linklist li:last-child{border-bottom:0}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end}
+.calc label{display:block;font:600 10px/1.3 var(--label);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.calc input,.calc select{width:100%;margin-top:5px;padding:8px 9px;border:1px solid var(--rule-dk);background:#fffcf3;color:var(--ink);font:14px var(--mono);border-radius:0}
+.fitbar{display:inline-block;height:9px;background:var(--teal);vertical-align:middle;margin-right:6px}
+.fitbar.no{background:var(--red)}
+#fit-table td.yes{color:#1f5b3b;font-weight:700}#fit-table td.no{color:#9c2b1e;font-weight:700}
+.stale-corner{border:2px dashed var(--rule-dk);padding:12px 16px;background:rgba(255,252,240,.4)}
+.stale-corner li{margin:6px 0}
+.cols-2{column-count:2;column-gap:26px;column-rule:1px solid var(--rule)}
+.cols-2>*{break-inside:avoid}
+footer{padding:26px 0 44px;font:13px/1.6 var(--serif);color:var(--muted)}
+footer b{color:var(--ink-soft)}
+#S-A{--accent:var(--teal)}#S-B{--accent:var(--blue)}#S-C{--accent:#5a2620}#S-D{--accent:var(--slate)}#S-E{--accent:#7a4b12}#S-F{--accent:#4b4f2a}#S-G{--accent:var(--red)}#S-H{--accent:var(--teal)}#S-I{--accent:#6f6350}#S-J{--accent:#5a2620}#front{--accent:var(--red)}
+@media (max-width:960px){.frontgrid,.storygrid{grid-template-columns:1fr}.cols-2{column-count:1}.paper,.sitebar{padding-left:16px;padding-right:16px}.deskhead .who{display:none}.deskhead .name{white-space:normal}}
+@media print{body{background:#fff;font-size:11.5pt}.sitebar,.rail,.calc{display:none}.paper{max-width:none;padding:0}
+.chartcard,.dispatch,.story,.statbox{break-inside:avoid}a{color:inherit;text-decoration:none}
+.srcline a::after{content:" (" attr(href) ")";font-size:8pt;color:#555;word-break:break-all}.tag{border-color:#555}
+.deskhead .stamp,th,.statbox .sbhead{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<div class="sitebar">
+  <nav aria-label="Site"><a href="/">&larr; Home</a><a href="/news/">News</a></nav>
+  <nav aria-label="Editions"><span>Editions:</span> <a href="/pages/the_frontier_daily_2026_12_04/">Dec 4, 2026</a> <a href="/pages/the_frontier_daily_2026_12_03/" class="on" aria-current="page">Dec 3, 2026</a></nav>
+</div>
+<div class="paper">
+
+<div class="topstrip">
+  <span>Vol. I &nbsp;&middot;&nbsp; No. 1 <span class="dot">&#9679;</span> The Daily Edition</span>
+  <span>Thursday, December 3, 2026</span>
+  <span>Research cut-off Dec 3, about noon PT <span class="dot">&#9679;</span> Price: your attention</span>
+</div>
+
+<header class="masthead">
+  <h1>The Frontier Daily</h1>
+  <div class="tagline">What runs on your machine &nbsp;&middot;&nbsp; What it costs &nbsp;&middot;&nbsp; What can be trusted</div>
+  <div class="ornament">&#10022; &#10022; &#10022;</div>
+</header>
+<hr class="rule-double">
+<div class="rail">
+  <nav>
+    <a href="#front">Front Page</a>
+    <a href="#S-A">A &middot; Open Models</a>
+    <a href="#S-B">B &middot; Agents &amp; Harnesses</a>
+    <a href="#S-C">C &middot; Security &amp; Crypto</a>
+    <a href="#S-D">D &middot; Infrastructure &amp; Chips</a>
+    <a href="#S-E">E &middot; Industry</a>
+    <a href="#S-F">F &middot; Research Briefs</a>
+    <a href="#S-G">G &middot; Analysis Desk</a>
+    <a href="#S-H">H &middot; Local-First Note</a>
+    <a href="#S-I">I &middot; Stale Corner</a>
+    <a href="#S-J">J &middot; Evidence Desk</a>
+  </nav>
+  <span>27 of 33 digest items opened</span>
+</div>
+
+<section class="section" id="front">
+ <div class="frontgrid">
+  <div class="lead">
+    <div class="kickerline">Lead story &middot; Open models</div>
+    <h2 class="head" style="font-size:clamp(30px,4.2vw,52px)">Two coding-agent models with 2.5B and 3.4B active parameters now fit in a Mac Studio, and the best evidence on what a small adapter buys is modest</h2>
+    <p class="byline">By <b>The Frontier Daily desk</b> &nbsp;&middot;&nbsp; Dec 3, 2026 &nbsp;&middot;&nbsp; sources opened today, linked in each section</p>
+
+    <p class="dropcap"><b>Recursive Flint 1.1</b> is a mixture-of-experts model with 39.8 billion total parameters and about 2.5 billion active per token, released under Apache 2.0 and aimed at coding agents. Its model card lists 49 layers, 256 routed experts per MoE layer with 6 selected per token, and a documented 262,144-token context. The BF16 checkpoint is about 80 GB. Smaller builds already exist: Hugging Face metadata shows a 4-bit MLX build from lmstudio-community at 22.4 GB, a 6-bit at 32.4 GB and an 8-bit at 42.3 GB. The developer reports 64.5% on Terminal-Bench 2.1, 91.5% on SWE-bench Pro v2 and 76.6% on SWE-bench Verified, and says 4-bit quantization costs 1.2 points on its own six-harness test (92.0% to 90.8%), against 3.4 points for the first Flint.</p>
+
+    <p><b>Inkling 2 Mini</b> from Thinking Machines (released Nov 20, Apache 2.0) has 26.4 billion total and 3.4 billion active parameters, but it is a looped transformer: the middle 12 of its 24 layers run three times, which the card says gives 5.4 billion effective active parameters. The official checkpoint is about 20 GB in mixed NVFP4 and MXFP8. The card lists Apple silicon with 32 GB or more, running through Ollama and Exo Labs, and a community MLX build on Hugging Face is 16.9 GB. On the card's own table it scores 79.2% on SWE-bench Verified and 71.6% on Terminal-Bench 2.1 under the pi harness, close to Qwen3.8-27B on most rows and well ahead of Gemma 4 31B.</p>
+
+    <div class="pull">&ldquo;It may take destructive actions, such as deleting or overwriting files, without confirmation, and may not report the outcome of its work accurately.&rdquo;
+      <small>Inkling 2 Mini model card, limitations section</small></div>
+
+    <p>The third piece is the evidence on harness-specific training. A LoRA adapter for Inkling 2 Mini, trained with reinforcement learning in TRL to work inside the pi coding agent, lifts Terminal-Bench 2.1 from 44.2% to 56.9% when each task gets one hour (+12.7 points, with a &plusmn;6.4 interval). With four hours per task the gain is +3.0 points and the card says it is not significant. Its authors summarise it as &ldquo;same accuracy, with much less work&rdquo;: 22% to 33% fewer tool calls and 38% to 40% fewer output tokens on tasks both models solve. It buys speed under a time limit; the card is explicit that it does not make the model more capable when time is unlimited.</p>
+
+    <p>Treat the headline numbers as vendor claims. Flint's card and Inkling's card do not state the same benchmark subset or settings, so we do not rank one above the other, and we found no independent run of Flint yet. Inkling's own authors warn that looped-model support in local runtimes is new and that speed varies. <a href="#S-G">The Analysis Desk</a> puts the sizes, the memory arithmetic and a fit calculator side by side; <a href="#S-H">Section H</a> says what we would try first.</p>
+
+    <div class="chartcard">
+      <h4>Fig. 1 &mdash; Total versus active parameters, this week's models and their comparators (billions, log scale)</h4>
+      <svg viewBox="0 0 760 408" role="img" aria-label="Total versus active parameters, log scale" class="chart" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hatchp1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f3ead6"/><rect width="3" height="6" fill="currentColor"/></pattern></defs><line x1="200.0" y1="20" x2="200.0" y2="388" class="grid"/><text x="200.0" y="402" class="ax" text-anchor="middle">1B</text><line x1="348.4" y1="20" x2="348.4" y2="388" class="grid"/><text x="348.4" y="402" class="ax" text-anchor="middle">10B</text><line x1="496.9" y1="20" x2="496.9" y2="388" class="grid"/><text x="496.9" y="402" class="ax" text-anchor="middle">100B</text><line x1="645.3" y1="20" x2="645.3" y2="388" class="grid"/><text x="645.3" y="402" class="ax" text-anchor="middle">1,000B</text><text x="190" y="40" class="lab" text-anchor="end">DR-Tulu2-4B (Ai2)</text><text x="190" y="53" class="note" text-anchor="end">dense</text><rect x="200" y="29" width="89.4" height="12" fill="#3d4a55"/><text x="294.4" y="39" class="val">4B total</text><rect x="200" y="44" width="89.4" height="12" fill="#a13024"/><text x="294.4" y="54" class="val red">4B active</text><text x="190" y="80" class="lab" text-anchor="end">Llama 3.1 8B (Bel-0 base)</text><text x="190" y="93" class="note" text-anchor="end">dense</text><rect x="200" y="69" width="134.1" height="12" fill="#3d4a55"/><text x="339.1" y="79" class="val">8B total</text><rect x="200" y="84" width="134.1" height="12" fill="#a13024"/><text x="339.1" y="94" class="val red">8B active</text><text x="190" y="120" class="lab" text-anchor="end">Inkling 2 Mini</text><text x="190" y="133" class="note" text-anchor="end">5.4B effective: 3 loop passes</text><rect x="200" y="109" width="211.0" height="12" fill="#3d4a55"/><text x="416.0" y="119" class="val">26.4B total</text><rect x="200" y="124" width="78.9" height="12" fill="#a13024"/><text x="283.9" y="134" class="val red">3.4B active</text><text x="190" y="160" class="lab" text-anchor="end">Qwen3.8-27B</text><text x="190" y="173" class="note" text-anchor="end">dense; from Inkling card</text><rect x="200" y="149" width="212.5" height="12" fill="#3d4a55"/><text x="417.5" y="159" class="val">27B total</text><rect x="200" y="164" width="212.5" height="12" fill="#a13024"/><text x="417.5" y="174" class="val red">27B active</text><text x="190" y="200" class="lab" text-anchor="end">Flint 1.1 (Recursive)</text><text x="190" y="213" class="note" text-anchor="end">MoE, 256 experts</text><rect x="200" y="189" width="237.5" height="12" fill="#3d4a55"/><text x="442.5" y="199" class="val">39.8B total</text><rect x="200" y="204" width="59.1" height="12" fill="#a13024"/><text x="264.1" y="214" class="val red">2.5B active</text><text x="190" y="240" class="lab" text-anchor="end">Nemotron 3.5 Super VL</text><text x="190" y="253" class="note" text-anchor="end">from Inkling card</text><rect x="200" y="229" width="311.0" height="12" fill="#3d4a55"/><text x="516.0" y="239" class="val">124B total</text><rect x="200" y="244" width="160.2" height="12" fill="#a13024"/><text x="365.2" y="254" class="val red">12B active</text><text x="190" y="280" class="lab" text-anchor="end">Qwen3.5-397B-A17B</text><text x="190" y="293" class="note" text-anchor="end">named in DR Tulu 2 post</text><rect x="200" y="269" width="385.8" height="12" fill="#3d4a55"/><text x="590.8" y="279" class="val">397B total</text><rect x="200" y="284" width="182.6" height="12" fill="#a13024"/><text x="387.6" y="294" class="val red">17B active</text><text x="190" y="320" class="lab" text-anchor="end">GLM-5.4 (Z.ai, Nov 23)</text><text x="190" y="333" class="note" text-anchor="end">about 750B; looped</text><rect x="200" y="309" width="426.8" height="12" fill="#3d4a55"/><text x="631.8" y="319" class="val">750B total</text><text x="204" y="334" class="note">active params not stated in the sources we read</text><text x="190" y="360" class="lab" text-anchor="end">Amazon Ergo (Dec 1)</text><text x="190" y="373" class="note" text-anchor="end">open weights</text><rect x="200" y="349" width="451.5" height="12" fill="#3d4a55"/><text x="656.5" y="359" class="val">1,100B total</text><rect x="200" y="364" width="258.3" height="12" fill="#a13024"/><text x="463.3" y="374" class="val red">55B active</text></svg>
+      <p>Numbers come from each model's card or announcement; comparator rows come from the Inkling 2 Mini card's table and the DR Tulu 2 post. Ergo is yesterday's release, shown for scale. GLM-5.4's active count was not stated in the post we read, and its total is given there only as the &ldquo;750B scale&rdquo;.</p>
+    </div>
+  </div>
+
+  <aside>
+    <div class="statbox">
+      <div class="sbhead">Five numbers that define the day</div>
+      <div class="row">
+        <div class="cell"><b>2.5B</b><span>active parameters per token in Flint 1.1, out of 39.8B total</span></div>
+        <div class="cell"><b>22.4&nbsp;GB</b><span>Flint 1.1 as a 4-bit MLX build (Hugging Face metadata)</span></div>
+      </div>
+      <div class="row">
+        <div class="cell"><b>+12.7</b><span>points from the pi adapter at a 1-hour limit; +3.0, not significant, at 4 hours</span></div>
+        <div class="cell"><b>73%</b><span>of human traffic to Cloudflare is already post-quantum encrypted</span></div>
+      </div>
+      <div class="full"><b>2029 &rarr; 2027</b><span>Cloudflare moved its deadline to be fully post-quantum forward two years, citing its own risk analysis and the NSA statement.</span></div>
+    </div>
+
+    <div class="briefs">
+      <h4>Also inside</h4>
+      <div class="brief"><b>The NSA says &ldquo;immediately&rdquo;; it does not say why</b><span>Its release cites undisclosed discoveries by AI companies. Filippo Valsorda reads the advisory as a warning about 256-bit elliptic curves; that is his inference. <a href="#S-C">Section C</a>.</span></div>
+      <div class="brief"><b>A 4B research agent beats open rivals</b><span>Ai2's DR Tulu 2 sets the open state of the art on 9 of 10 benchmarks and trains offline. <a href="#S-A">Section A</a>.</span></div>
+      <div class="brief"><b>A minimal harness beats the big three</b><span>Microsoft Research's Freehand outscores Codex, Claude Code and Gemini CLI in 11 of 11 settings, but loses with weaker models. <a href="#S-B">Section B</a>.</span></div>
+      <div class="brief"><b>Anthropic delays pretraining to January</b><span>CNBC reports the delay alongside a proposed 60 to 90 day &ldquo;speed limit&rdquo; on AI-built successors. <a href="#S-E">Section E</a>.</span></div>
+      <div class="brief"><b>Two ways to split inference</b><span>AWS and Cerebras with NVIDIA both put prefill and decode on different chips. <a href="#S-D">Section D</a>.</span></div>
+    </div>
+  </aside>
+ </div>
+</section>
+
+<section class="section" id="S-A">
+  <div class="deskhead"><span class="stamp">Desk A</span><span class="name">Open Models</span><span class="fill"></span><span class="who">weights you can download</span></div>
+  <p class="deck">Sparse and looped architectures are the theme: small active counts, large totals, and compute per token that no longer tracks the headline parameter number.</p>
+
+  <div class="storygrid">
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-warn">First seen Dec 2; HF repo created Dec 1, 8:30 PM PT</span><span class="tag t-neutral">Developer-reported</span></div>
+      <h3 class="sub"><a href="https://huggingface.co/RecursiveSI/flint-v1.1">Recursive Flint 1.1: about 40B total, 2.5B active, Apache 2.0</a></h3>
+      <p>Flint 1.1 is a decoder-only MoE with 49 layers: 2 dense and 47 MoE. Attention is mostly sliding-window (35 layers, 513-token window) with 14 full-attention layers, 32 query heads and 4 key/value heads. The card says active parameters &ldquo;including the output head&rdquo; are about 2.5B and the active body alone is about 2.2B. It supports text, reasoning and multi-turn tool use, and the stated knowledge cutoff is June 2026.</p>
+      <p>Across six coding-agent harnesses (Pi, Mini-SWE-Agent in two forms, Claude Code, Cline and Codex), 200 tasks each, one attempt, the developer reports solve rates of 91.0% to 93.5% and unexecutable tool-call errors of 0.4% or less. The tool-call robustness is the more interesting claim for local use, since small models often fail on malformed calls. It is also a claim the developer made about its own model.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Flint 1.1 (developer-reported)</th><th>Score</th><th>Setting stated on the card</th></tr></thead>
+        <tbody>
+        <tr><td>Terminal-Bench 2.1</td><td class="num">64.5%</td><td>Terminus 2; mean pass@1 over 5; web-retrieved solutions count as failures</td></tr>
+        <tr><td>SWE-bench Pro v2</td><td class="num">91.5%</td><td>mini-swe-agent; mean pass@1 over 5</td></tr>
+        <tr><td>SWE-bench Verified</td><td class="num">76.6%</td><td>mini-swe-agent; mean pass@1 over 5</td></tr>
+        <tr><td>MCP-Atlas (filtered)</td><td class="num">66.8%</td><td>pass@0.75 on the 407 of 500 tasks without broken tasks</td></tr>
+        <tr><td>WideSearch / IFEval</td><td class="num">66.6% / 96.2%</td><td>Item F1 / mean pass@1 over 5</td></tr>
+        </tbody></table></div>
+      <div class="dispatch caution"><span class="lbl">Read with care</span>Flint 1.1 reports &ldquo;SWE-bench Pro v2&rdquo; at 91.5% while Inkling 2 Mini's card reports &ldquo;SWE-bench Pro v2 (Hard)&rdquo; at 77.9%. Different subsets or settings can explain a gap that size; the two cards do not allow a ranking. We found no independent evaluation of Flint 1.1 yet. The card says quantized variants for Apple silicon are &ldquo;prepared separately&rdquo;; Hugging Face lists MLX builds from lmstudio-community and RecursiveSI, which we did not run.</div>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://huggingface.co/RecursiveSI/flint-v1.1" rel="noopener">Hugging Face model card</a></p>
+    </article>
+
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Released Nov 20 (card)</span><span class="tag t-warn">First seen in digest Dec 3</span><span class="tag t-neutral">Developer-reported</span></div>
+      <h3 class="sub"><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Inkling 2 Mini: 26.4B total, 3.4B active, three passes per token</a></h3>
+      <p>The model is multimodal (text and image in, text out), supports up to 1M tokens of context, and routes each token to 8 of 128 experts. The card's table compares it with Gemma 4 31B, Muse Glimmer, Qwen3.8-27B and Nemotron 3.5 Super VL. Inkling leads or ties on most coding and agentic-search rows; Qwen3.8-27B is ahead on Terminal-Bench 2.1 under pi (73.0% against 71.6%), AutomationBench and GDPVal-AA. The card says it is less capable than Inkling 2 Small across most evaluations, with the largest gaps on factual recall.</p>
+      <div class="chartcard"><h4>Fig. 3 &mdash; Selected rows from the Inkling 2 Mini card (percent)</h4>
+        <svg viewBox="0 0 640 300" role="img" aria-label="Inkling 2 Mini card: selected benchmarks, three models" class="chart" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hatchb1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f3ead6"/><rect width="3" height="6" fill="currentColor"/></pattern></defs><line x1="40" y1="236.0" x2="630" y2="236.0" class="grid"/><text x="34" y="239.0" class="ax" text-anchor="end">0</text><line x1="40" y1="191.6" x2="630" y2="191.6" class="grid"/><text x="34" y="194.6" class="ax" text-anchor="end">20</text><line x1="40" y1="147.2" x2="630" y2="147.2" class="grid"/><text x="34" y="150.2" class="ax" text-anchor="end">40</text><line x1="40" y1="102.8" x2="630" y2="102.8" class="grid"/><text x="34" y="105.8" class="ax" text-anchor="end">60</text><line x1="40" y1="58.4" x2="630" y2="58.4" class="grid"/><text x="34" y="61.4" class="ax" text-anchor="end">80</text><line x1="40" y1="14.0" x2="630" y2="14.0" class="grid"/><text x="34" y="17.0" class="ax" text-anchor="end">100</text><rect x="47.0" y="60.2" width="26.1" height="175.8" fill="#3d4a55"/><text x="60.1" y="57.2" class="val sm" text-anchor="middle">79.2</text><rect x="75.1" y="63.3" width="26.1" height="172.7" fill="#a13024"/><text x="88.2" y="60.3" class="val sm" text-anchor="middle">77.8</text><rect x="103.2" y="133.7" width="26.1" height="102.3" fill="#9a8e78"/><text x="116.3" y="130.7" class="val sm" text-anchor="middle">46.1</text><text x="89.2" y="250" class="ax" text-anchor="middle">SWE-bench</text><text x="89.2" y="261" class="ax" text-anchor="middle">Verified</text><rect x="145.3" y="63.1" width="26.1" height="172.9" fill="#3d4a55"/><text x="158.4" y="60.1" class="val sm" text-anchor="middle">77.9</text><rect x="173.4" y="72.2" width="26.1" height="163.8" fill="#a13024"/><text x="186.5" y="69.2" class="val sm" text-anchor="middle">73.8</text><rect x="201.6" y="204.5" width="26.1" height="31.5" fill="#9a8e78"/><text x="214.6" y="201.5" class="val sm" text-anchor="middle">14.2</text><text x="187.5" y="250" class="ax" text-anchor="middle">SWE-bench Pro</text><text x="187.5" y="261" class="ax" text-anchor="middle">v2 Hard</text><rect x="243.7" y="77.0" width="26.1" height="159.0" fill="#3d4a55"/><text x="256.7" y="74.0" class="val sm" text-anchor="middle">71.6</text><rect x="271.8" y="73.9" width="26.1" height="162.1" fill="#a13024"/><text x="284.8" y="70.9" class="val sm" text-anchor="middle">73</text><rect x="299.9" y="139.7" width="26.1" height="96.3" fill="#9a8e78"/><text x="312.9" y="136.7" class="val sm" text-anchor="middle">43.4</text><text x="285.8" y="250" class="ax" text-anchor="middle">Terminal-Bench</text><text x="285.8" y="261" class="ax" text-anchor="middle">2.1</text><rect x="342.0" y="60.6" width="26.1" height="175.4" fill="#3d4a55"/><text x="355.1" y="57.6" class="val sm" text-anchor="middle">79</text><rect x="370.1" y="99.2" width="26.1" height="136.8" fill="#a13024"/><text x="383.2" y="96.2" class="val sm" text-anchor="middle">61.6</text><rect x="398.2" y="153.9" width="26.1" height="82.1" fill="#9a8e78"/><text x="411.3" y="150.9" class="val sm" text-anchor="middle">37</text><text x="384.2" y="250" class="ax" text-anchor="middle">BrowseComp</text><rect x="440.3" y="52.4" width="26.1" height="183.6" fill="#3d4a55"/><text x="453.4" y="49.4" class="val sm" text-anchor="middle">82.7</text><rect x="468.4" y="64.4" width="26.1" height="171.6" fill="#a13024"/><text x="481.5" y="61.4" class="val sm" text-anchor="middle">77.3</text><rect x="496.6" y="115.7" width="26.1" height="120.3" fill="#9a8e78"/><text x="509.6" y="112.7" class="val sm" text-anchor="middle">54.2</text><text x="482.5" y="250" class="ax" text-anchor="middle">MCP Atlas</text><text x="482.5" y="261" class="ax" text-anchor="middle">Public</text><rect x="538.7" y="30.0" width="26.1" height="206.0" fill="#3d4a55"/><text x="551.7" y="27.0" class="val sm" text-anchor="middle">92.8</text><rect x="566.8" y="32.9" width="26.1" height="203.1" fill="#a13024"/><text x="579.8" y="29.9" class="val sm" text-anchor="middle">91.5</text><rect x="594.9" y="52.9" width="26.1" height="183.1" fill="#9a8e78"/><text x="607.9" y="49.9" class="val sm" text-anchor="middle">82.5</text><text x="580.8" y="250" class="ax" text-anchor="middle">OmniDocBench</text><text x="580.8" y="261" class="ax" text-anchor="middle">v1.6</text><rect x="40" y="288" width="10" height="10" fill="#3d4a55"/><text x="54" y="297" class="ax">Inkling 2 Mini</text><rect x="156" y="288" width="10" height="10" fill="#a13024"/><text x="170" y="297" class="ax">Qwen3.8-27B</text><rect x="254" y="288" width="10" height="10" fill="#9a8e78"/><text x="268" y="297" class="ax">Gemma 4 31B</text></svg>
+        <p>Taken from the card's evaluation table. Harness and version differ by row (for example Terminal-Bench 2.1 uses pi v0.83.0, SWE-bench Pro v2 Hard uses mini-swe-agent v2.4.6). The authors are the model's developer.</p></div>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" rel="noopener">Hugging Face model card</a></p>
+    </article>
+  </div>
+
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-warn">Repos created Nov 30 (HF metadata)</span><span class="tag t-neutral">Authors-reported</span></div>
+      <h3 class="sub"><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted">The pi-adapted LoRA: faster, not smarter</a></h3>
+      <p>The adapter is about 0.1 GB (PEFT format) and was trained with TRL's AsyncGRPO on the harness-hub/UltraTerminal dataset, in Hugging Face Sandboxes, for the pi agent at the default &ldquo;high&rdquo; reasoning effort. The card reports: with one hour per task, Terminal-Bench 2.1 rises from 44.2% to 56.9% (avg@3) and pass@3 from 56.2% to 70.8%; with four hours the change is 58.1% to 61.0%, not significant. On tasks both models solve, time to solution drops from 17 to 10 minutes at the one-hour budget.</p>
+      <div class="chartcard"><h4>Fig. 4 &mdash; Adapter versus base, Terminal-Bench 2.1 under pi</h4><svg viewBox="0 0 640 192" role="img" aria-label="pi-adapted LoRA on Inkling 2 Mini: base versus adapter" class="chart" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hatcha1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f3ead6"/><rect width="3" height="6" fill="currentColor"/></pattern></defs><line x1="270.0" y1="16" x2="270.0" y2="168" class="grid"/><text x="270.0" y="184" class="ax" text-anchor="middle">0%</text><line x1="332.0" y1="16" x2="332.0" y2="168" class="grid"/><text x="332.0" y="184" class="ax" text-anchor="middle">20%</text><line x1="394.0" y1="16" x2="394.0" y2="168" class="grid"/><text x="394.0" y="184" class="ax" text-anchor="middle">40%</text><line x1="456.0" y1="16" x2="456.0" y2="168" class="grid"/><text x="456.0" y="184" class="ax" text-anchor="middle">60%</text><line x1="518.0" y1="16" x2="518.0" y2="168" class="grid"/><text x="518.0" y="184" class="ax" text-anchor="middle">80%</text><line x1="580.0" y1="16" x2="580.0" y2="168" class="grid"/><text x="580.0" y="184" class="ax" text-anchor="middle">100%</text><text x="260" y="42" class="lab" text-anchor="end">Terminal-Bench 2.1, 1 h per task</text><line x1="407.0" y1="38" x2="446.4" y2="38" stroke="#8d7c5e" stroke-width="3"/><circle cx="407.0" cy="38" r="6" fill="#9a8e78"/><circle cx="446.4" cy="38" r="7" fill="#a13024"/><text x="397.0" y="29" class="val sm" text-anchor="end">44.2%</text><text x="456.4" y="29" class="val sm red" text-anchor="start">56.9%</text><text x="260" y="90" class="lab" text-anchor="end">Terminal-Bench 2.1, 4 h per task</text><line x1="450.1" y1="86" x2="459.1" y2="86" stroke="#8d7c5e" stroke-width="3"/><circle cx="450.1" cy="86" r="6" fill="#9a8e78"/><circle cx="459.1" cy="86" r="7" fill="#a13024"/><text x="440.1" y="77" class="val sm" text-anchor="end">58.1%</text><text x="469.1" y="77" class="val sm red" text-anchor="start">61.0% (n.s.)</text><text x="260" y="138" class="lab" text-anchor="end">Terminal-Bench 2.1 pass@3, 1 h</text><line x1="444.2" y1="134" x2="489.5" y2="134" stroke="#8d7c5e" stroke-width="3"/><circle cx="444.2" cy="134" r="6" fill="#9a8e78"/><circle cx="489.5" cy="134" r="7" fill="#a13024"/><text x="434.2" y="125" class="val sm" text-anchor="end">56.2%</text><text x="499.5" y="125" class="val sm red" text-anchor="start">70.8%</text></svg>
+        <p>The card's base scores (44.2% and 58.1%) are lower than the 71.6% on the Inkling card because this evaluation uses pi 1.7.0, HF Sandboxes and a vLLM nightly. The card says to compare base and adapter only within it.</p></div>
+      <div class="dispatch local"><span class="lbl">Local-first angle</span>The adapter targets the pi harness and was trained in hosted sandboxes. If your daily agent is not pi, the card gives no evidence it transfers. A GGUF build (27.8 GB) is listed on Hugging Face; whether the PEFT weights load in MLX unchanged we did not test.</div>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted" rel="noopener">Adapter card</a></p>
+    </article>
+
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 1</span><span class="tag t-neutral">Ai2-reported</span></div>
+      <h3 class="sub"><a href="https://allenai.org/blog/dr-tulu2">Ai2 DR Tulu 2: a 4B open deep-research agent trained offline</a></h3>
+      <p>DR-Tulu2-4B, released with the DR-Anything framework, is said to set a new state of the art among open deep-research agents on 9 of 10 benchmarks, with no distillation. Ai2 reports it beats Tongyi DeepResearch (with a page summarizer) by 9.7 points on average and a Nemotron 3 Super 120B-A12B-based agent by more than 8. It comes within 0.9 points of Qwen3.5-397B-A17B (49.3 against 50.2), a model with nearly 100 times as many total parameters.</p>
+      <p>The method matters as much as the model. DR-Anything builds a local search environment from a document collection plus seed questions, so training does not depend on commercial search APIs; Ai2 says as few as 100 questions improved an agent on a new task. Weights, infrastructure and the simulated environments are released.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://allenai.org/blog/dr-tulu2" rel="noopener">Ai2 blog</a></p>
+    </article>
+
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 2</span><span class="tag t-neutral">Ai2-reported</span></div>
+      <h3 class="sub"><a href="https://huggingface.co/blog/allenai/molmoweb2">Ai2 MolmoWeb 2: open visual web agents, 4B to 27B</a></h3>
+      <p>Built on Qwen3.5 and trained on live websites with asynchronous RL (about three times faster per step than synchronous, Ai2 says), MolmoWeb 2 uses a judge that scores a whole browsing attempt in one call. The release includes weights, about 34,000 browsing trajectories (MolmoWebMix 2), training code and an evaluation harness.</p>
+      <div class="chartcard"><h4>Fig. 5 &mdash; MolmoWeb 2 27B: what each training stage bought</h4><svg viewBox="0 0 640 192" role="img" aria-label="MolmoWeb 2 27B: before and after" class="chart" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hatchm1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f3ead6"/><rect width="3" height="6" fill="currentColor"/></pattern></defs><line x1="270.0" y1="16" x2="270.0" y2="168" class="grid"/><text x="270.0" y="184" class="ax" text-anchor="middle">0%</text><line x1="332.0" y1="16" x2="332.0" y2="168" class="grid"/><text x="332.0" y="184" class="ax" text-anchor="middle">20%</text><line x1="394.0" y1="16" x2="394.0" y2="168" class="grid"/><text x="394.0" y="184" class="ax" text-anchor="middle">40%</text><line x1="456.0" y1="16" x2="456.0" y2="168" class="grid"/><text x="456.0" y="184" class="ax" text-anchor="middle">60%</text><line x1="518.0" y1="16" x2="518.0" y2="168" class="grid"/><text x="518.0" y="184" class="ax" text-anchor="middle">80%</text><line x1="580.0" y1="16" x2="580.0" y2="168" class="grid"/><text x="580.0" y="184" class="ax" text-anchor="middle">100%</text><text x="260" y="42" class="lab" text-anchor="end">Online-Mind2Web success (27B)</text><line x1="470.9" y1="38" x2="503.4" y2="38" stroke="#8d7c5e" stroke-width="3"/><circle cx="470.9" cy="38" r="6" fill="#9a8e78"/><circle cx="503.4" cy="38" r="7" fill="#a13024"/><text x="460.9" y="29" class="val sm" text-anchor="end">SFT 64.8%</text><text x="513.4" y="29" class="val sm red" text-anchor="start">after RL 75.3%</text><text x="260" y="90" class="lab" text-anchor="end">Odysseys perfect completion (27B)</text><line x1="387.2" y1="86" x2="412.6" y2="86" stroke="#8d7c5e" stroke-width="3"/><circle cx="387.2" cy="86" r="6" fill="#9a8e78"/><circle cx="412.6" cy="86" r="7" fill="#a13024"/><text x="377.2" y="77" class="val sm" text-anchor="end">SFT 37.8%</text><text x="422.6" y="77" class="val sm red" text-anchor="start">after RL 46.0%</text><text x="260" y="138" class="lab" text-anchor="end">WebTailBench-Refusals (27B)</text><line x1="461.9" y1="134" x2="566.0" y2="134" stroke="#8d7c5e" stroke-width="3"/><circle cx="461.9" cy="134" r="6" fill="#9a8e78"/><circle cx="566.0" cy="134" r="7" fill="#a13024"/><text x="451.9" y="125" class="val sm" text-anchor="end">stage 1: 61.9%</text><text x="574.0" y="154" class="val sm red" text-anchor="end">stage 2 and RL: 95.5%</text></svg>
+        <p>On Online-Mind2Web, Ai2 reports 75.3% (GPT-6 Luna judge) against GLM-5.3-Flash 70.7% and Claude Opus 4.6 65.8%; on Odysseys 46.0% against Opus 4.6's reported 44.5%. Ai2 notes live websites change and judges differ.</p></div>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://huggingface.co/blog/allenai/molmoweb2" rel="noopener">Hugging Face blog</a></p>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section class="section" id="S-B">
+  <div class="deskhead"><span class="stamp">Desk B</span><span class="name">Agents &amp; Harnesses</span><span class="fill"></span><span class="who">the loop around the model</span></div>
+  <p class="deck">The day's argument: how much scaffolding a harness should impose, and how to measure whether an agent did the job.</p>
+  <div class="storygrid">
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 1 (digest)</span><span class="tag t-neutral">Authors-reported</span></div>
+      <h3 class="sub"><a href="https://arxiv.org/abs/2612.02442">Microsoft Research's Freehand: give the model a shell, a memory and a meter</a></h3>
+      <p>Freehand is a harness built on one rule: expose a single bash interface, a roughly 200-word runtime description and runtime context self-management, then let the model decide the rest. Across five domains and three frontier model families, the authors report it outscores the first-party harness of each model (Codex, Claude Code and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost, and that the other harnesses take 17% to 62% longer in a controlled rerun. It also beats OpenCode, Pi, a DeepSeek harness and a bash-only baseline.</p>
+      <p>The abstract's last caveat is the one to keep: &ldquo;with lower-tier models the first-party harnesses win again.&rdquo; The thesis is that the best harness decides the least <em>as models get stronger</em>.</p>
+      <div class="dispatch local"><span class="lbl">Local-first angle</span>The paper tests frontier models. Its own caveat, that first-party harnesses win again with lower-tier models, suggests local models with 2B to 4B active parameters still benefit from structure. That is our reading, not a result in the paper.</div>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://arxiv.org/abs/2612.02442" rel="noopener">arXiv 2612.02442</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 2</span><span class="tag t-neutral">Authors-reported</span></div>
+      <h3 class="sub"><a href="https://bair.berkeley.edu/blog/2026/12/02/fcs2/">FrontierCS 2: delete a paper's contribution, ask the agent to beat the authors</a></h3>
+      <p>Berkeley's benchmark takes 48 published CS papers across 13 domains, removes each paper's key contribution from its own repository, and gives the agent five hours and a development-suite score per patch. A run passes only if its final patch beats the authors' code on every metric and every hidden workload. Claude Opus 5.5 in Claude Code passes 28 of 48 (58%); Gemini 4 Carbon and Argon pass 26, Claude Sonnet 5.5 24 and GPT-6 Astra 22. In the paper's 12-agent evaluation, no run passed 16 of the 48 tasks.</p>
+      <div class="chartcard"><h4>Fig. 6 &mdash; FrontierCS 2 tasks passed, out of 48</h4><svg viewBox="0 0 640 226" role="img" aria-label="FrontierCS 2: tasks passed out of 48" class="chart" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hatchc1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f3ead6"/><rect width="3" height="6" fill="currentColor"/></pattern></defs><line x1="230.0" y1="16" x2="230.0" y2="204" class="grid"/><text x="230.0" y="218" class="ax" text-anchor="middle">0</text><line x1="294.0" y1="16" x2="294.0" y2="204" class="grid"/><text x="294.0" y="218" class="ax" text-anchor="middle">9.6</text><line x1="358.0" y1="16" x2="358.0" y2="204" class="grid"/><text x="358.0" y="218" class="ax" text-anchor="middle">19.2</text><line x1="422.0" y1="16" x2="422.0" y2="204" class="grid"/><text x="422.0" y="218" class="ax" text-anchor="middle">28.8</text><line x1="486.0" y1="16" x2="486.0" y2="204" class="grid"/><text x="486.0" y="218" class="ax" text-anchor="middle">38.4</text><line x1="550.0" y1="16" x2="550.0" y2="204" class="grid"/><text x="550.0" y="218" class="ax" text-anchor="middle">48</text><text x="220" y="37" class="lab" text-anchor="end">Claude Opus 5.5 (Claude Code)</text><rect x="230" y="26" width="186.7" height="16" fill="#a13024" stroke="#a13024" stroke-width="0"/><text x="422.7" y="38" class="val">28</text><text x="220" y="67" class="lab" text-anchor="end">Gemini 4 Carbon</text><rect x="230" y="56" width="173.3" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="409.3" y="68" class="val">26</text><text x="220" y="97" class="lab" text-anchor="end">Gemini 4 Argon</text><rect x="230" y="86" width="173.3" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="409.3" y="98" class="val">26</text><text x="220" y="127" class="lab" text-anchor="end">Claude Sonnet 5.5</text><rect x="230" y="116" width="160.0" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="396.0" y="128" class="val">24</text><text x="220" y="157" class="lab" text-anchor="end">GPT-6 Astra</text><rect x="230" y="146" width="146.7" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="382.7" y="158" class="val">22</text><text x="220" y="187" class="lab" text-anchor="end">Best model below the top eight</text><rect x="230" y="176" width="73.3" height="16" fill="#9a8e78" stroke="#9a8e78" stroke-width="0"/><text x="309.3" y="188" class="val">11 at most</text></svg>
+        <p>The top cluster costs about $17 to $40 per run; GPT-6.1 Terra and Sol pass about 40% for about $3 a run; DeepSeek V4.1 Flash costs about ten cents and passes about one task in eight (BAIR; costs are estimates).</p></div>
+      <p>The post is candid about what a pass does not show: on QuarterPIR an agent cut bytes per lookup from 1,760 to 1,280; on BBQ the top score ignores circuit area; on SVG-EAR no run passed.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://bair.berkeley.edu/blog/2026/12/02/fcs2/" rel="noopener">BAIR blog</a></p>
+    </article>
+  </div>
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 2</span></div>
+      <h3 class="sub"><a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/">OpenAI brings Dots to ChatGPT Plus worldwide</a></h3>
+      <p>Dots are persistent, proactive assistants. They are now available on Plus, Pro, Business Standard and Business Premium, including the EEA, UK and Switzerland, and enabled by default on ChatGPT Enterprise. Enterprise teams can try them at no extra charge through Jan 13, 2027; billing starts Jan 14. Work a dot starts in Codex or ChatGPT Work counts against the plan's usage allowance. The post's examples are bill monitoring, price-match refunds, apartment watching and follow-up tracking; those are OpenAI's illustrations, not measured results.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/" rel="noopener">OpenAI</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 2</span><span class="tag t-neutral">Vendor</span></div>
+      <h3 class="sub"><a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">Claude Managed Agents for Amazon Bedrock enter preview</a></h3>
+      <p>Anthropic's agent harness becomes a service AWS operates. Bedrock runs the agent and stores its memory and session history; the agent's tools and code stay in the customer's AWS account, and access is governed by IAM. Amazon states that customer data is not shared with Anthropic and AWS operators cannot access session data. The companion on-premises announcement is in <a href="#S-D">Section D</a>.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents" rel="noopener">Amazon</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-warn">First seen Dec 2; page updated Dec 3</span></div>
+      <h3 class="sub"><a href="https://www.deeplearning.ai/courses/agent-harness-engineering">Andrew Ng's short course: Agent Harness Engineering</a></h3>
+      <p>One hour three minutes, five video lessons, built on the open-source OpenWorker Harness SDK (with Rohit Prsad). The running example sorts a messy Downloads folder; the safety lesson covers blocking reads of sensitive files, redacting API keys before the model sees them and asking approval before moving confidential files. Those are the same controls a local agent needs. Updated Dec 3, 2026; the graded assignment is PRO-only.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://www.deeplearning.ai/courses/agent-harness-engineering" rel="noopener">DeepLearning.AI</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-warn">Dated Nov 2026; first seen Dec 3</span><span class="tag t-neutral">Vendor benchmark</span></div>
+      <h3 class="sub"><a href="https://www.bretton.com/labs/l1amlbench">Bretton's L1 AML Bench: no model is ready to clear alerts unreviewed</a></h3>
+      <p>79 synthetic anti-money-laundering alerts, labeled by Bretton's analysts, run against 14 frontier models. The best configuration passed 43% of rollouts. Averaged across models, pass rate fell from about 47% on cases with one to three counterparties to about 13% on cases with ten or more; a configuration's three rollouts reached the same decision on 79% of cases, so failures are consistent rather than random. Bretton sells AI to banks, so read it as a vendor benchmark.</p>
+      <div class="chartcard"><h4>Fig. 7 &mdash; L1 AML Bench pass rate</h4><svg viewBox="0 0 640 136" role="img" aria-label="Bretton L1 AML Bench pass rate, percent" class="chart" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hatchl1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f3ead6"/><rect width="3" height="6" fill="currentColor"/></pattern></defs><line x1="230.0" y1="16" x2="230.0" y2="114" class="grid"/><text x="230.0" y="128" class="ax" text-anchor="middle">0%</text><line x1="294.0" y1="16" x2="294.0" y2="114" class="grid"/><text x="294.0" y="128" class="ax" text-anchor="middle">20%</text><line x1="358.0" y1="16" x2="358.0" y2="114" class="grid"/><text x="358.0" y="128" class="ax" text-anchor="middle">40%</text><line x1="422.0" y1="16" x2="422.0" y2="114" class="grid"/><text x="422.0" y="128" class="ax" text-anchor="middle">60%</text><line x1="486.0" y1="16" x2="486.0" y2="114" class="grid"/><text x="486.0" y="128" class="ax" text-anchor="middle">80%</text><line x1="550.0" y1="16" x2="550.0" y2="114" class="grid"/><text x="550.0" y="128" class="ax" text-anchor="middle">100%</text><text x="220" y="37" class="lab" text-anchor="end">1 to 3 counterparties</text><rect x="230" y="26" width="150.4" height="16" fill="#19585c" stroke="#19585c" stroke-width="0"/><text x="386.4" y="38" class="val">47% about</text><text x="220" y="67" class="lab" text-anchor="end">10 or more counterparties</text><rect x="230" y="56" width="41.6" height="16" fill="#a13024" stroke="#a13024" stroke-width="0"/><text x="277.6" y="68" class="val">13% about</text><text x="220" y="97" class="lab" text-anchor="end">Best single configuration</text><rect x="230" y="86" width="137.6" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="373.6" y="98" class="val">43% of rollouts</text></svg><p>Figures as stated by Bretton Labs.</p></div>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://www.bretton.com/labs/l1amlbench" rel="noopener">Bretton Labs</a></p>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section class="section" id="S-C">
+  <div class="deskhead"><span class="stamp">Desk C</span><span class="name">Security &amp; Crypto</span><span class="fill"></span><span class="who">what is known, what is inferred</span></div>
+  <h2 class="head">The NSA tells national-security owners to move to post-quantum cryptography immediately, and the public text leaves the reason open</h2>
+  <p class="deck">Three documents, three levels of certainty. We separate what the NSA wrote from what a cryptographer infers from it.</p>
+
+  <div class="storygrid">
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 2</span><span class="tag t-neutral">Primary source</span></div>
+      <h3 class="sub"><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA: &ldquo;immediately accelerate the transition&rdquo;</a></h3>
+      <p>The Dec 2 release tells owners, operators and vendors of National Security Systems to &ldquo;immediately accelerate&rdquo; the move to post-quantum cryptography. It says &ldquo;frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use,&rdquo; and adds that adversaries are already collecting encrypted data to decrypt later. The listed actions: inventory cryptographic dependencies, prioritize quantum-resistant firmware signatures and hardware roots of trust, specify CNSA 2.0 in acquisitions, plan hardware replacement, ensure crypto agility, and track and report vulnerable systems. A separate advisory, &ldquo;Immediate Actions to Push Toward Post-Quantum&rdquo;, carries the detail; we did not open it.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" rel="noopener">NSA press release</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 2</span><span class="tag t-neutral">Expert commentary</span></div>
+      <h3 class="sub"><a href="https://words.filippo.io/nsa-advisory/">Filippo Valsorda: what to make of the advisory</a></h3>
+      <p>Valsorda, a cryptography engineer, calls his post &ldquo;hastily drafted&rdquo; and says the message is clear reading between the lines. His summary: 256-bit elliptic curves (P-256, X25519, Ed25519) are &ldquo;likely broken or significantly weaker than we thought&rdquo;; RSA and P-384 may be fine as an interim; ML-DSA and ML-KEM are doing fine and are what to move to. His evidence is textual: the advisory's inventory list singles out EdDSA and curves other than P-384/P-521, and does not name RSA. He also notes it now permits the X25519MLKEM768 hybrid key exchange, against the NSA's earlier anti-hybrid position, and infers the discovery is classical because no quantum breakthrough is mentioned.</p>
+      <p>His practical advice: move TLS to X25519MLKEM768, move private PKI to ML-DSA (or RSA 3072 / P-384 if you cannot), prepare to rotate WebPKI certificates, update OpenSSH to 10.6 and rotate to ssh-mldsa44-ed25519 keys.</p>
+      <div class="dispatch caution"><span class="lbl">Read with care</span>Valsorda writes that these are his readings of the advisory, in a post he calls hastily drafted. The NSA release as published says nothing specific about P-256 or Ed25519. Cloudflare's post, written the day before the NSA release, argues the Anthropic lattice papers are not a practical threat; a different, undisclosed finding may be what the NSA refers to. We found no public description of that discovery.</div>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://words.filippo.io/nsa-advisory/" rel="noopener">words.filippo.io</a></p>
+    </article>
+  </div>
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 1; note added Dec 3</span><span class="tag t-neutral">Company analysis</span></div>
+      <h3 class="sub"><a href="https://blog.cloudflare.com/pq-is-still-safe/">Cloudflare: post-quantum cryptography is still safe, and its deadline moves to 2027</a></h3>
+      <p>Cloudflare's post covers Anthropic's four lattice papers of Nov 30. It describes quantum algorithms for the Module-LWE and Module-SIS problems behind ML-KEM and ML-DSA and argues they are impractical on two counts: the hardware would need at least billions of logical qubits against thousands of qubits today, and the cost at deployed parameters would be of the order of 2<sup>x</sup> with x above a thousand, against a 2<sup>128</sup> target for the smaller ML-DSA instance. It calls this a &ldquo;galactic algorithm&rdquo; and says nothing indicates a practical threat.</p>
+      <p>A note added Dec 3 says that, based on its own risk analysis and the NSA's joint statement, Cloudflare accelerated its timeline to be fully post-quantum from 2029 to 2027. It reports 73% of human traffic to Cloudflare is post-quantum encrypted.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://blog.cloudflare.com/pq-is-still-safe/" rel="noopener">Cloudflare blog</a></p>
+    </article>
+
+    <div class="tablewrap"><table>
+      <thead><tr><th>Question</th><th>NSA release</th><th>Valsorda</th><th>Cloudflare</th></tr></thead>
+      <tbody>
+        <tr><td>Is ML-KEM / ML-DSA the target?</td><td>Says &ldquo;PQC&rdquo; and CNSA 2.0 for NSS</td><td>Yes; no new concern, in his reading</td><td>Yes; the lattice papers are theoretical</td></tr>
+        <tr><td>Are 256-bit curves weak?</td><td>Not stated in the release text we read</td><td>Likely, by inference from the inventory list</td><td>Not addressed in the sections we read</td></tr>
+        <tr><td>What was discovered?</td><td>Undisclosed; &ldquo;some cryptographic systems currently in use&rdquo;</td><td>Likely classical, by inference</td><td>Discusses Anthropic's quantum lattice papers only</td></tr>
+        <tr><td>Immediate action</td><td>Inventory; prioritize PQC; CNSA 2.0 in acquisitions</td><td>Hybrid TLS now; ML-DSA or RSA-3072/P-384 for auth</td><td>Brought its own PQ deadline to 2027</td></tr>
+      </tbody></table></div>
+
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Nov 30</span><span class="tag t-neutral">Vendor, research preview</span></div>
+      <h3 class="sub"><a href="https://belfortlabs.com/blog/bel-0">Belfort Bel-0: a language model that runs on encrypted data</a></h3>
+      <p>Belfort calls Bel-0 a research preview of the first LLM that runs entirely under fully homomorphic encryption, so the provider never sees prompt or answer. It runs Llama 3.1 8B on eight NVIDIA B200 GPUs, starts answering within five seconds and then produces about two tokens per second, which Belfort says is more than 20 times faster than the best academic prototypes. It should only be used with test data, and the company says it suits summarizing or classifying documents rather than live chat. Belfort says Bel-1 follows next year and that dedicated hardware aims to make encrypted AI cheaper than in-house by 2029. All figures are Belfort's.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://belfortlabs.com/blog/bel-0" rel="noopener">Belfort</a></p>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section class="section" id="S-D">
+  <div class="deskhead"><span class="stamp">Desk D</span><span class="name">Infrastructure &amp; Chips</span><span class="fill"></span><span class="who">where the tokens come from</span></div>
+  <p class="deck">Two announcements in two days make the same architectural bet: decode, not prefill, is the bottleneck, so give it its own silicon.</p>
+  <div class="storygrid">
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 1</span><span class="tag t-neutral">Vendor claims</span></div>
+      <h3 class="sub"><a href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip">AWS: Trainium3SR, Trainium4, Graviton5 and Nitro v7</a></h3>
+      <p>Trainium3SR pairs Trainium3 (prefill) with a new SRAM-based chip that takes over decode, because decode must read all model weights for each token and HBM bandwidth caps its speed. It is in limited preview. Amazon says its Ergo model reaches more than 400 output tokens per second on Trainium3 alone and up to 2,200 on Trainium3 plus Trainium3SR. Trainium4, due in the second half of 2027, is now said to be on track for 10x the compute, 5x the memory bandwidth and 2x the memory capacity of Trainium3, and a new quantization technique, CPTC, cut KV cache by 3.5x in Amazon's testing.</p>
+      <div class="chartcard"><h4>Fig. 8 &mdash; Amazon-reported Ergo output speed (tokens per second)</h4><svg viewBox="0 0 640 106" role="img" aria-label="Amazon-reported Ergo output speed, tokens per second" class="chart" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hatche1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f3ead6"/><rect width="3" height="6" fill="currentColor"/></pattern></defs><line x1="230.0" y1="16" x2="230.0" y2="84" class="grid"/><text x="230.0" y="98" class="ax" text-anchor="middle">0</text><line x1="294.0" y1="16" x2="294.0" y2="84" class="grid"/><text x="294.0" y="98" class="ax" text-anchor="middle">520</text><line x1="358.0" y1="16" x2="358.0" y2="84" class="grid"/><text x="358.0" y="98" class="ax" text-anchor="middle">1,040</text><line x1="422.0" y1="16" x2="422.0" y2="84" class="grid"/><text x="422.0" y="98" class="ax" text-anchor="middle">1,560</text><line x1="486.0" y1="16" x2="486.0" y2="84" class="grid"/><text x="486.0" y="98" class="ax" text-anchor="middle">2,080</text><line x1="550.0" y1="16" x2="550.0" y2="84" class="grid"/><text x="550.0" y="98" class="ax" text-anchor="middle">2,600</text><text x="220" y="37" class="lab" text-anchor="end">Ergo on Trainium3</text><rect x="230" y="26" width="49.2" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="285.2" y="38" class="val">400 or more</text><text x="220" y="67" class="lab" text-anchor="end">Ergo on Trainium3 + 3SR</text><rect x="230" y="56" width="270.8" height="16" fill="#a13024" stroke="#a13024" stroke-width="0"/><text x="506.8" y="68" class="val">2,200 up to</text></svg><p>Vendor figures from Amazon's announcement; no independent measurement.</p></div>
+      <p>Business figures from the same post: custom silicon passed a $25 billion annual revenue run rate in Q2 2026; Anthropic's Claude models run on more than 1 million Trainium2 chips; OpenAI has committed to 2 gigawatts of Trainium capacity starting in 2027; Amazon says it makes more than 50,000 server racks a week.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip" rel="noopener">Amazon</a><a href="https://www.aboutamazon.com/amazon-ergo" rel="noopener">Amazon Ergo</a></p>
+    </article>
+  </div>
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 1</span><span class="tag t-neutral">Press release</span></div>
+      <h3 class="sub"><a href="https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference">Cerebras and NVIDIA: GB300 for prefill, CS-3 for decode</a></h3>
+      <p>The initial design pairs NVIDIA GB300 NVL72 racks for prompt processing with Cerebras CS-3 systems for token generation, coordinated by NVIDIA Dynamo, with Cerebras KVPortal moving KV caches over RDMA on RoCE. The 2027 roadmap adds Vera Rubin NVL72 and Cerebras CS-4 and CS-5. It is expected in Cerebras Cloud this year, and customer data-center deployments have begun. The release contains no throughput figures.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference" rel="noopener">NVIDIA newsroom</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 2</span><span class="tag t-neutral">Vendor</span></div>
+      <h3 class="sub"><a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents">Claude on-premises via AWS AI Factories</a></h3>
+      <p>AWS deploys and operates the infrastructure inside the customer's data center; the customer supplies space and power. Prompts and completions are processed inside the customer's perimeter, with Nitro v7 Zero Operator Access. Akbank, Forlex and Petrobras are named as organizations looking to use it. It serves sovereignty and regulation needs, but it is operator-managed hardware, not a machine you own end to end.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents" rel="noopener">Amazon</a></p>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section class="section" id="S-E">
+  <div class="deskhead"><span class="stamp">Desk E</span><span class="name">Industry</span><span class="fill"></span><span class="who">policy, products, people</span></div>
+  <div class="storygrid">
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Nov 30</span></div>
+      <h3 class="sub"><a href="https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html">Anthropic delays its next model's pretraining until January</a></h3>
+      <p>CNBC reports that Dario Amodei's essay lists five principles for possible AI legislation (risk-assessment standards, rigorous testing and auditing, embedded independent evaluators, pacing capabilities and preventing full recursive self-improvement), and that Anthropic is delaying its next model's pretraining until January to meet &ldquo;desired safety and security goals&rdquo;. He proposed a &ldquo;speed limit&rdquo; of 60 to 90 days, which regulators could extend, before frontier models are used to improve future models, and Anthropic will test a 14-day waiting period itself. Shares closed up nearly 16% on Nov 30, above $100 for the first time since the Nov 19 debut. We read CNBC's account, not the essay.</p>
+      <p>OpenAI's same-day post proposes two principles: evolving limits on how smart superintelligence becomes relative to people, and safeguards demonstrated before each capability threshold. It says &ldquo;we would rather never build superintelligence than build it in a way that surrenders humanity's control over its own future.&rdquo; It also proposes perplexity as a basis for shared standards and says OpenAI paused training and evaluation of its most capable models in September.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html" rel="noopener">CNBC</a><a href="https://openai.com/index/people-must-remain-in-control-of-the-future/" rel="noopener">OpenAI</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 2</span><span class="tag t-neutral">Vendor claims</span></div>
+      <h3 class="sub"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/">Google ships Gemini 4 Live and Live Translate</a></h3>
+      <p>Google says Gemini 4 Live cuts time to first audio by more than 3x against Gemini 3.8 Live and adds an optional high thinking level, custom voice replication and proactive video; Live Translate roughly halves start-up time across more than 70 languages. Developers get more than 2,000 preset voices in AI Studio and the Gemini Live API. Every stream carries a SynthID watermark. Intelligent eyewear is available for pre-order and on shelves Dec 10.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" rel="noopener">Google blog</a></p>
+    </article>
+  </div>
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Nov 30</span></div>
+      <h3 class="sub"><a href="https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/">Amazon Quick Docs, Sheets and Slides</a></h3>
+      <p>AI-native office apps in which agents leave comments and tracked changes and have their own cursor. Quick Docs enters preview in December, Sheets and Slides in January 2027; AWS Quick starts at $20 per user per month, TechCrunch reports.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/" rel="noopener">TechCrunch</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 1</span></div>
+      <h3 class="sub"><a href="https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date">Meta's $299 Muse Charm goes on sale</a></h3>
+      <p>A small screen gadget for chatting with Meta's Muse agent. It works with iPhone and Android, includes 12 months of Verizon 5G, claims up to 24 hours of battery and has IP54 resistance. Meta also publishes open-source hardware for building similar devices, The Verge notes.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date" rel="noopener">The Verge</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 1</span></div>
+      <h3 class="sub"><a href="https://www.theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress">Jensen Huang's opening remarks to Congress</a></h3>
+      <p>In prepared remarks for House committees, Huang said NVIDIA complied with export-control law, that open models are &ldquo;important to America's AI leadership&rdquo;, and &ldquo;I made serious mistakes in my personal life.&rdquo; The Verge reports he stepped down as CEO last month and was reinstated Nov 23. These are his statements, as published by The Verge; we did not check the underlying allegations.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://www.theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress" rel="noopener">The Verge</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 2</span><span class="tag t-neutral">Opinion</span></div>
+      <h3 class="sub"><a href="https://www.a16z.news/p/upside-down-hiring">a16z: &ldquo;Upside-down hiring&rdquo;</a></h3>
+      <p>Sarah Wang and Erik Torenberg argue that top startups hire the person first and invent the role afterwards, citing Cursor's process of naming a person in a Slack channel and starting them on Monday. They add that it suits value-creation roles at hot companies, not most hiring. An opinion piece, not data.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://www.a16z.news/p/upside-down-hiring" rel="noopener">a16z</a></p>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section class="section" id="S-F">
+  <div class="deskhead"><span class="stamp">Desk F</span><span class="name">Research Briefs</span><span class="fill"></span><span class="who">benchmarks and papers</span></div>
+  <div class="storygrid">
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 2</span></div>
+      <h3 class="sub"><a href="https://huggingface.co/blog/voice-code-bench">Voice Code Bench joins the Open ASR Leaderboard</a></h3>
+      <p>Built by Besimple, it has 300 human-recorded English workplace clips and 1,482 annotated values (flags, file paths, phone numbers). Whisper large-v3 and NVIDIA Parakeet TDT 0.6B v3 both land near 10% word error rate, yet their Entity Match scores are 87.31% and 78.81%, an 8.5-point gap. The judge is a pinned open-weight Qwen3.8-27B checkpoint, and weights, dataset revision and scoring code are public. If your voice tool acts on exact values, test those values.</p>
+      <div class="chartcard"><h4>Fig. 9 &mdash; Same word error rate, different entity accuracy (percent)</h4><svg viewBox="0 0 640 250" role="img" aria-label="Voice Code Bench: WER versus Entity Match" class="chart" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hatchv1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f3ead6"/><rect width="3" height="6" fill="currentColor"/></pattern></defs><line x1="40" y1="186.0" x2="630" y2="186.0" class="grid"/><text x="34" y="189.0" class="ax" text-anchor="end">0</text><line x1="40" y1="151.6" x2="630" y2="151.6" class="grid"/><text x="34" y="154.6" class="ax" text-anchor="end">20</text><line x1="40" y1="117.2" x2="630" y2="117.2" class="grid"/><text x="34" y="120.2" class="ax" text-anchor="end">40</text><line x1="40" y1="82.8" x2="630" y2="82.8" class="grid"/><text x="34" y="85.8" class="ax" text-anchor="end">60</text><line x1="40" y1="48.4" x2="630" y2="48.4" class="grid"/><text x="34" y="51.4" class="ax" text-anchor="end">80</text><line x1="40" y1="14.0" x2="630" y2="14.0" class="grid"/><text x="34" y="17.0" class="ax" text-anchor="end">100</text><rect x="157.5" y="168.8" width="28.0" height="17.2" fill="#3d4a55"/><text x="171.5" y="165.8" class="val sm" text-anchor="middle">10</text><rect x="187.5" y="168.8" width="28.0" height="17.2" fill="#a8791b"/><text x="201.5" y="165.8" class="val sm" text-anchor="middle">10</text><text x="187.5" y="200" class="ax" text-anchor="middle">Word error</text><text x="187.5" y="211" class="ax" text-anchor="middle">rate (both</text><text x="187.5" y="222" class="ax" text-anchor="middle">near 10%)</text><rect x="452.5" y="35.8" width="28.0" height="150.2" fill="#3d4a55"/><text x="466.5" y="32.8" class="val sm" text-anchor="middle">87.3</text><rect x="482.5" y="50.4" width="28.0" height="135.6" fill="#a8791b"/><text x="496.5" y="47.4" class="val sm" text-anchor="middle">78.8</text><text x="482.5" y="200" class="ax" text-anchor="middle">Entity Match</text><rect x="40" y="238" width="10" height="10" fill="#3d4a55"/><text x="54" y="247" class="ax">Whisper large-v3</text><rect x="168" y="238" width="10" height="10" fill="#a8791b"/><text x="182" y="247" class="ax">Parakeet TDT 0.6B v3</text></svg><p>Both models are open-weight; we did not verify speeds on Apple silicon.</p></div>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://huggingface.co/blog/voice-code-bench" rel="noopener">Hugging Face blog</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-good">Dec 2</span></div>
+      <h3 class="sub"><a href="https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual">ServiceNow EVA-Bench goes multilingual</a></h3>
+      <p>EVA-Multilingual covers all 213 enterprise scenarios in nine languages. English rankings do not hold everywhere; accuracy is significantly lower for all six systems in Japanese and Korean, and no system passes more than 12% of scenarios on accuracy in all nine languages. Only ElevenAgents stays consistent on experience, passing 71% in all nine.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual" rel="noopener">Hugging Face blog</a></p>
+    </article>
+  </div>
+  <div>
+    <article class="story">
+      <div class="dateline"><span class="tag t-stale">Older research</span><span class="tag t-warn">Page dated Dec 2</span></div>
+      <h3 class="sub"><a href="https://alphasignal.ai/paper/a-neural-network-reads-blood-pressure-from-ultrasound-without-needles">A physics-informed network estimates arterial pressure from ultrasound</a></h3>
+      <p>The preprint (Bertaglia and Cabini) reconstructs arterial pressure waveforms from Doppler area and velocity using an asymptotic-preserving neural network. The thoracic-aorta case is synthetic, with parameter errors of 12.73% and 20.84%; human validation is three carotid datasets with pressure errors of 4.90%, 6.46% and 5.71%. AlphaSignal's own limitations: one-dimensional model, small healthy cohort, no public code noted.</p>
+      <p><strong>Date caution.</strong> The AlphaSignal page is dated Dec 2, but it cites arXiv 2604.06287, which by its identifier is an April 2026 paper. Treat it as older research recently covered, not a new result. The page is partly paywalled.</p>
+      <p class="srcline"><span class="kind">Source</span> <a href="https://alphasignal.ai/paper/a-neural-network-reads-blood-pressure-from-ultrasound-without-needles" rel="noopener">AlphaSignal</a></p>
+    </article>
+    <article class="story">
+      <div class="dateline"><span class="tag t-bad">Not opened</span></div>
+      <h3 class="sub">Also in today's reading list, not opened this edition</h3>
+      <ul class="tight">
+        <li><a href="https://www.youtube.com/watch?v=MZazviFINDQ">TWIML podcast: OpenAI's Jalapeño inference chip with Richard Ho</a>. Link from the digest; the episode was not played.</li>
+        <li><a href="https://erictopol.substack.com/p/steve-strogatz-and-what-is-happening">Ground Truths: Steve Strogatz and what is happening in math</a> (Dec 2). Newsletter link only.</li>
+      </ul>
+    </article>
+  </div>
+  </div>
+</section>
+
+<section class="section" id="S-G">
+  <div class="deskhead"><span class="stamp">Desk G</span><span class="name">Analysis Desk</span><span class="fill"></span><span class="who">numbers from the sources, arithmetic labeled</span></div>
+  <h2 class="head">What fits in 192 GB, and what only looks like it fits</h2>
+  <p class="deck">Memory is the easy constraint. Weights are only part of the budget, and sparse or looped designs separate memory from compute in ways that parameter counts hide.</p>
+
+  <div class="storygrid">
+  <div>
+    <div class="chartcard"><h4>Fig. 2 &mdash; Estimated weight memory at about 4.5 bits per weight (GB)</h4><svg viewBox="0 0 640 270" role="img" aria-label="Estimated weight memory at about 4.5 bits per weight against 192 GB" class="chart" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hatchf2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f3ead6"/><rect width="3" height="6" fill="currentColor"/></pattern></defs><line x1="220.0" y1="30" x2="220.0" y2="248" class="grid"/><text x="220.0" y="262" class="ax" text-anchor="middle">0 GB</text><line x1="286.0" y1="30" x2="286.0" y2="248" class="grid"/><text x="286.0" y="262" class="ax" text-anchor="middle">130 GB</text><line x1="352.0" y1="30" x2="352.0" y2="248" class="grid"/><text x="352.0" y="262" class="ax" text-anchor="middle">260 GB</text><line x1="418.0" y1="30" x2="418.0" y2="248" class="grid"/><text x="418.0" y="262" class="ax" text-anchor="middle">390 GB</text><line x1="484.0" y1="30" x2="484.0" y2="248" class="grid"/><text x="484.0" y="262" class="ax" text-anchor="middle">520 GB</text><line x1="550.0" y1="30" x2="550.0" y2="248" class="grid"/><text x="550.0" y="262" class="ax" text-anchor="middle">650 GB</text><text x="210" y="51" class="lab" text-anchor="end">Inkling 2 Mini, MLX build</text><rect x="220" y="40" width="8.6" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="234.6" y="52" class="val">16.9 GB published</text><text x="210" y="81" class="lab" text-anchor="end">Qwen3.8-27B</text><rect x="220" y="70" width="7.7" height="16" fill="url(#hatchf2)" style="color:#3d4a55" stroke="#3d4a55" stroke-width="1"/><text x="233.7" y="82" class="val">15.2 GB est.</text><text x="210" y="111" class="lab" text-anchor="end">Flint 1.1, MLX 4-bit</text><rect x="220" y="100" width="11.4" height="16" fill="#3d4a55" stroke="#3d4a55" stroke-width="0"/><text x="237.4" y="112" class="val">22.4 GB published</text><text x="210" y="141" class="lab" text-anchor="end">Nemotron 3.5 Super VL</text><rect x="220" y="130" width="35.6" height="16" fill="url(#hatchf2)" style="color:#3d4a55" stroke="#3d4a55" stroke-width="1"/><text x="261.6" y="142" class="val">70 GB est.</text><text x="210" y="171" class="lab" text-anchor="end">Qwen3.5-397B-A17B</text><rect x="220" y="160" width="113.4" height="16" fill="url(#hatchf2)" style="color:#3d4a55" stroke="#3d4a55" stroke-width="1"/><text x="339.4" y="172" class="val">223 GB est.</text><text x="210" y="201" class="lab" text-anchor="end">GLM-5.4 (~750B)</text><rect x="220" y="190" width="214.2" height="16" fill="url(#hatchf2)" style="color:#3d4a55" stroke="#3d4a55" stroke-width="1"/><text x="440.2" y="202" class="val">422 GB est.</text><text x="210" y="231" class="lab" text-anchor="end">Amazon Ergo (1.1T)</text><rect x="220" y="220" width="314.1" height="16" fill="url(#hatchf2)" style="color:#3d4a55" stroke="#3d4a55" stroke-width="1"/><text x="540.1" y="232" class="val">619 GB est.</text><line x1="317.5" y1="30" x2="317.5" y2="248" class="ref red"/><text x="313.5" y="26" class="refl red" text-anchor="end">192 GB Mac Studio</text><line x1="301.2" y1="16" x2="301.2" y2="248" class="ref gold"/><text x="297.2" y="12" class="refl gold" text-anchor="end">160 GB after a 32 GB reserve</text></svg>
+      <p>Solid bars are published build sizes (Hugging Face metadata). Hatched bars are our arithmetic: total parameters &times; 4.5 bits &divide; 8. The 4.5 figure is derived, not assumed: the published 4-bit MLX Flint build is 22.4 GB for 39.8B parameters, about 4.5 bits per weight with quantization overhead. Estimates exclude the KV cache, activations and the operating system; the 160 GB line is our reserve assumption, not a measured limit.</p></div>
+
+    <h3 class="sub">Reading the size chart</h3>
+    <ul class="tight">
+      <li><b>Memory is set by total parameters, speed by what is read per token.</b> Flint 1.1 holds 39.8B parameters in memory but touches about 2.5B per token. Inkling 2 Mini's looping adds compute without adding stored weights: its card says compute per token is higher than the active count suggests.</li>
+      <li><b>Three of the models in Fig. 2 cannot fit at 4.5 bits.</b> Qwen3.5-397B (about 223 GB), GLM-5.4 (about 422 GB) and Ergo (about 619 GB) exceed 192 GB by this arithmetic. Nemotron 3.5 Super VL (about 70 GB) fits.</li>
+      <li><b>Rule of thumb, our arithmetic only:</b> with a 32 GB reserve, 160 GB at 4.5 bits holds roughly 280B parameters of weights.</li>
+    </ul>
+    <div class="dispatch caution"><span class="lbl">Not measured</span>We did not run any of these models. No tokens-per-second figures for Apple silicon appear in this edition because none of the sources we read gave one for these models.</div>
+  </div>
+
+  <div id="fit-wrap">
+    <div class="chartcard">
+      <h4>Will it fit? Set your machine, pick a precision</h4>
+      <div class="calc">
+        <label>Unified memory (GB)<input id="mem" type="number" min="8" max="1024" value="192"></label>
+        <label>Bits per weight (effective)
+          <select id="bpw">
+            <option value="4.5" selected>4.5 (MLX 4-bit, derived)</option>
+            <option value="6.5">6.5 (MLX 6-bit, derived)</option>
+            <option value="8.5">8.5 (MLX 8-bit, derived)</option>
+            <option value="16">16 (BF16)</option>
+          </select></label>
+        <label>Reserve for OS, KV cache (GB)<input id="res" type="number" min="0" max="512" value="32"></label>
+      </div>
+      <div class="tablewrap"><table id="fit-table">
+        <thead><tr><th>Model</th><th>Total / active</th><th>Est. weights</th><th>Fits?</th><th>Published build</th></tr></thead>
+        <tbody></tbody></table></div>
+      <p>Bits per weight come from published sizes for Flint 1.1 (4-bit 22.4 GB, 6-bit 32.4 GB, 8-bit 42.3 GB, BF16 79.6 GB, all for 39.8B). Other models are scaled by the same factor, which is an approximation. This is a memory check only; it says nothing about speed or quality. Works offline.</p>
+    </div>
+  </div>
+  </div>
+
+  <h3 class="sub" style="margin-top:20px">Flint 1.1 and Inkling 2 Mini side by side</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Property</th><th>Flint 1.1</th><th>Inkling 2 Mini</th></tr></thead>
+    <tbody>
+    <tr><td>Developer / license</td><td>Recursive / Apache 2.0</td><td>Thinking Machines / Apache 2.0</td></tr>
+    <tr><td>Total / active parameters</td><td class="num">39.8B / about 2.5B</td><td class="num">26.4B / 3.4B (5.4B effective, 3 loop passes)</td></tr>
+    <tr><td>Context</td><td class="num">262,144 documented</td><td class="num">up to 1M</td></tr>
+    <tr><td>Modality</td><td>Text</td><td>Text and image in, text out</td></tr>
+    <tr><td>Official checkpoint</td><td class="num">BF16, 79.6 GB</td><td class="num">about 20 GB, NVFP4 + MXFP8</td></tr>
+    <tr><td>Apple-silicon builds seen on Hugging Face</td><td class="num">MLX 4/6/8-bit: 22.4 / 32.4 / 42.3 GB; int4 (mlx): 25.1 GB</td><td class="num">mlx-community oQ4e: 16.9 GB</td></tr>
+    <tr><td>Terminal-Bench 2.1 (own report)</td><td class="num">64.5% (Terminus 2)</td><td class="num">71.6% (pi v0.83.0)</td></tr>
+    <tr><td>SWE-bench Verified (own report)</td><td class="num">76.6%</td><td class="num">79.2% (bash only)</td></tr>
+    <tr><td>Stated weaknesses</td><td>Wrong or harmful output possible; long reasoning can exhaust the output budget</td><td>Reasoning loops, weaker agentic reliability, may delete files without confirmation, runtime support for looped models is new</td></tr>
+    </tbody></table></div>
+  <p style="font-size:14px;color:var(--muted)">The benchmark rows are not like for like: harnesses differ and so may the subsets. They are shown side by side to be read, not ranked.</p>
+</section>
+
+<section class="section" id="S-H">
+  <div class="deskhead"><span class="stamp">Desk H</span><span class="name">What It Means for a Local-First Builder on Apple Silicon</span><span class="fill"></span><span class="who">a Mac Studio M2 Ultra, 192 GB</span></div>
+  <div class="cols-2">
+    <p><b>1. Memory is no longer the binding limit for this tier; reliability is.</b> Per Fig. 2, 4-bit builds of both lead models take 17 to 22 GB of the 192 GB. The model cards themselves are most worried about agent behavior: Inkling's card recommends a sandbox, confirmation before destructive actions, and limits on output tokens and agent turns. Flint's says tool-using applications should enforce their own permissions. Treat both as advice to follow, not boilerplate.</p>
+    <p><b>2. Try both on your own repository tasks.</b> Inkling 2 Mini via the 16.9 GB MLX build and Flint 1.1 via the 22.4 GB MLX 4-bit build are cheap to test side by side. Their cards use different harnesses, so only your own tasks will tell you which is better for you. We have run neither.</p>
+    <p><b>3. The pi adapter is a latency tool.</b> If you run Inkling under pi with a short per-task budget, the card shows a real gain (+12.7 points at one hour); with long budgets it shows none. It is a PEFT LoRA; we did not check whether it loads in MLX directly, and a GGUF build (27.8 GB) exists. For MLX fine-tuning work, note that the recipe is TRL AsyncGRPO on Hugging Face sandboxes, not local, so a Mac-native reproduction is an open question.</p>
+    <p><b>4. Harness advice cuts both ways.</b> Freehand finds a minimal harness wins with frontier models and that first-party scaffolds win again with weaker ones. Our inference, not the paper's: a 2.5B- or 3.4B-active local model is closer to the &ldquo;weaker&rdquo; case, so keep guardrails, memory and tool structure, as Andrew Ng's course does, rather than copying the bare-shell design.</p>
+    <p><b>5. Privacy: weights on your disk are still the only option where nothing leaves the box.</b> Bel-0's encrypted inference runs at about two tokens per second on eight B200 GPUs, a research preview for test data. AWS's on-premises Claude is operator-managed and needs a data center. Neither replaces local weights; both show where enterprise privacy is heading.</p>
+    <p><b>6. Audit your own cryptography this week.</b> If the NSA and Valsorda are right that 256-bit elliptic curves are the concern, the exposed pieces on a personal stack are SSH keys, TLS and VPN key exchange. Valsorda's concrete steps (X25519MLKEM768 for TLS, OpenSSH 10.6, ssh-mldsa44-ed25519 keys) are his recommendations; we have not tested your tools for support. Whether a given VPN uses X25519 is a fact to check in its documentation.</p>
+  </div>
+</section>
+
+<section class="section" id="S-I">
+  <div class="deskhead"><span class="stamp">Desk I</span><span class="name">The Stale Corner</span><span class="fill"></span><span class="who">older than they look</span></div>
+  <div class="stale-corner">
+    <p style="margin-top:0">Items the newsletters presented as news but whose source dates are earlier. Kept for the record, in a different type of box on purpose.</p>
+    <ul class="tight">
+      <li><span class="tag t-stale">Nov 23</span> <a href="https://z.ai/blog/glm-5.4">Z.ai GLM-5.4: first flagship Loop Transformer</a>. Dated Nov 23. We opened it: it loops 28 layers of the GLM-5 base twice at about 750B scale, reports 70 to 80 tokens per second at peak, says weights will be open-sourced after safety hardening and says the API is coming soon. Worth reading alongside Inkling 2 Mini: two looped designs in two weeks.</li>
+      <li><span class="tag t-stale">Nov 29</span> <a href="https://techcrunch.com/2026/11/29/whatever-you-do-with-ai-dont-use-it-to-secretly-record-your-dates/">TechCrunch: Don't use AI to secretly record your dates</a>. Dated Nov 29. Headline only; not opened.</li>
+      <li><span class="tag t-stale">Apr 2026</span> <a href="https://arxiv.org/abs/2604.09414">Splitting decision heads fixes multi-expert routing without retraining</a>. arXiv April 2026. Not opened.</li>
+      <li><span class="tag t-stale">Mar 2026</span> <a href="https://arxiv.org/abs/2603.29812">Aalborg AMShortcut: amorphous-material inverse design in about 10 steps</a>. arXiv March 2026. Not opened.</li>
+      <li><span class="tag t-stale">Nov 2025</span> <a href="https://arxiv.org/abs/2511.09104">ETH Zurich: decoupling torque and stiffness in soft-robot artificial muscles</a>. arXiv November 2025. Not opened.</li>
+      <li><span class="tag t-stale">Apr 2026</span> The blood-pressure network in Section F cites an April 2026 arXiv paper; see the date caution there.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="S-J" style="border-bottom:0">
+  <div class="deskhead"><span class="stamp">Desk J</span><span class="name">Evidence Desk</span><span class="fill"></span><span class="who">how much weight each number bears</span></div>
+  <h3 class="sub">Which numbers are whose</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Number</th><th>Origin</th><th>Weight it can bear</th></tr></thead>
+    <tbody>
+    <tr><td>Flint 1.1 benchmarks (64.5%, 91.5%, 76.6%)</td><td>Developer's model card</td><td><span class="tag t-neutral">Self-reported</span> No independent run found</td></tr>
+    <tr><td>Inkling 2 Mini table</td><td>Developer's model card</td><td><span class="tag t-neutral">Self-reported</span> Many rows tie within a point or two</td></tr>
+    <tr><td>pi adapter (+12.7 points)</td><td>Adapter authors' card, with intervals</td><td><span class="tag t-neutral">Self-reported</span> Reports its own uncertainty (&plusmn;6.4; not significant at 4 h)</td></tr>
+    <tr><td>Ergo 400 / 2,200 tokens per second</td><td>Amazon announcement</td><td><span class="tag t-warn">Vendor</span> Vendor figure</td></tr>
+    <tr><td>Bel-0 two tokens per second</td><td>Belfort announcement</td><td><span class="tag t-warn">Vendor</span> Vendor figure, research preview</td></tr>
+    <tr><td>FrontierCS 2 passes, costs</td><td>Benchmark authors; costs are estimates</td><td><span class="tag t-good">Public method</span> Authors say the three-way tie on their index is far inside bootstrap intervals</td></tr>
+    <tr><td>Voice Code Bench (87.31%, 78.81%)</td><td>Benchmark authors, published on the Open ASR Leaderboard</td><td><span class="tag t-good">Public method</span> Public data and code</td></tr>
+    <tr><td>Weight-memory estimates (Fig. 2)</td><td>Our arithmetic from published parameter counts and sizes</td><td><span class="tag t-neutral">Our arithmetic</span> Weights only</td></tr>
+    <tr><td>&ldquo;256-bit curves are weak&rdquo;</td><td>Valsorda's inference</td><td><span class="tag t-bad">Inference</span> Not in the NSA text we read</td></tr>
+    </tbody></table></div>
+
+  <h3 class="sub" style="margin-top:20px">What we could not verify</h3>
+  <ul class="tight">
+    <li><b>Apple-silicon support claims.</b> The reading digest said Inkling 2 Mini runs on Apple silicon via MLX and Ollama. The model card names Ollama and Exo Labs; MLX builds exist on Hugging Face (16.9 GB for Inkling, 22.4 to 42.3 GB for Flint) but we did not download or run them. For Flint, the card says Apple-silicon variants are prepared separately; it does not mention Ollama.</li>
+    <li><b>All local speeds.</b> No tokens-per-second figure for any model on a Mac appears here; none of the sources we read gave one, and we ran nothing.</li>
+    <li><b>The NSA advisory itself</b> (&ldquo;Immediate Actions to Push Toward Post-Quantum&rdquo;) and the second NSA/ONCD/CISA statement Valsorda quotes were not opened. Valsorda's reading of 256-bit curves is his inference. We also did not read Anthropic's lattice papers, only Cloudflare's and Valsorda's descriptions.</li>
+    <li><b>Dario Amodei's essay</b> was read through CNBC, not directly.</li>
+    <li><b>GLM-5.4's total parameters.</b> The post says only &ldquo;750B scale&rdquo;; its active count is not stated in what we read.</li>
+    <li><b>Publish dates.</b> Where a page had no visible date we marked the item &ldquo;first seen&rdquo; rather than dated. The Flint 1.1 weights repository was created 2026-12-02 04:30 UTC (Dec 1, 8:30 PM PT) per Hugging Face metadata; the card carries no release date.</li>
+    <li><b>Jensen Huang and NVIDIA.</b> Only The Verge's report and his prepared statement were read.</li>
+    <li><b>Not opened:</b> the TWIML episode, the Ground Truths issue, and the four stale items (TechCrunch and three arXiv papers). The Verge page also showed a sidebar headline, &ldquo;Bitcoin prices plunge after warnings of AI cryptography risks&rdquo;, that we did not open.</li>
+  </ul>
+
+  <h3 class="sub" style="margin-top:20px">All sources, in section order</h3>
+  <ul class="linklist"><li><span class="kind">Flint</span><a href="https://huggingface.co/RecursiveSI/flint-v1.1" rel="noopener">https://huggingface.co/RecursiveSI/flint-v1.1</a></li><li><span class="kind">Inkling</span><a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini" rel="noopener">https://huggingface.co/thinkingmachines/Inkling-2-Mini</a></li><li><span class="kind">Adapter</span><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted" rel="noopener">https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted</a></li><li><span class="kind">Drtulu</span><a href="https://allenai.org/blog/dr-tulu2" rel="noopener">https://allenai.org/blog/dr-tulu2</a></li><li><span class="kind">Molmo</span><a href="https://huggingface.co/blog/allenai/molmoweb2" rel="noopener">https://huggingface.co/blog/allenai/molmoweb2</a></li><li><span class="kind">Freehand</span><a href="https://arxiv.org/abs/2612.02442" rel="noopener">https://arxiv.org/abs/2612.02442</a></li><li><span class="kind">Fcs</span><a href="https://bair.berkeley.edu/blog/2026/12/02/fcs2/" rel="noopener">https://bair.berkeley.edu/blog/2026/12/02/fcs2/</a></li><li><span class="kind">Dots</span><a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/" rel="noopener">https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/</a></li><li><span class="kind">Awsagent</span><a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents" rel="noopener">https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents</a></li><li><span class="kind">Ang</span><a href="https://www.deeplearning.ai/courses/agent-harness-engineering" rel="noopener">https://www.deeplearning.ai/courses/agent-harness-engineering</a></li><li><span class="kind">Aml</span><a href="https://www.bretton.com/labs/l1amlbench" rel="noopener">https://www.bretton.com/labs/l1amlbench</a></li><li><span class="kind">Nsa</span><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" rel="noopener">https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/</a></li><li><span class="kind">Filippo</span><a href="https://words.filippo.io/nsa-advisory/" rel="noopener">https://words.filippo.io/nsa-advisory/</a></li><li><span class="kind">Cf</span><a href="https://blog.cloudflare.com/pq-is-still-safe/" rel="noopener">https://blog.cloudflare.com/pq-is-still-safe/</a></li><li><span class="kind">Bel</span><a href="https://belfortlabs.com/blog/bel-0" rel="noopener">https://belfortlabs.com/blog/bel-0</a></li><li><span class="kind">Trn</span><a href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip" rel="noopener">https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip</a></li><li><span class="kind">Trn</span><a href="https://www.aboutamazon.com/amazon-ergo" rel="noopener">https://www.aboutamazon.com/amazon-ergo</a></li><li><span class="kind">Cbr</span><a href="https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference" rel="noopener">https://nvidianews.nvidia.com/news/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference</a></li><li><span class="kind">Pace</span><a href="https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html" rel="noopener">https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html</a></li><li><span class="kind">Pace</span><a href="https://openai.com/index/people-must-remain-in-control-of-the-future/" rel="noopener">https://openai.com/index/people-must-remain-in-control-of-the-future/</a></li><li><span class="kind">Gem</span><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" rel="noopener">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/</a></li><li><span class="kind">Quick</span><a href="https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/" rel="noopener">https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/</a></li><li><span class="kind">Charm</span><a href="https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date" rel="noopener">https://www.theverge.com/tech/1037317/meta-muse-charm-ai-agent-gadget-price-release-date</a></li><li><span class="kind">Jensen</span><a href="https://www.theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress" rel="noopener">https://www.theverge.com/tech/1048093/nvidia-jensen-huang-opening-remarks-congress</a></li><li><span class="kind">A16Z</span><a href="https://www.a16z.news/p/upside-down-hiring" rel="noopener">https://www.a16z.news/p/upside-down-hiring</a></li><li><span class="kind">Vcb</span><a href="https://huggingface.co/blog/voice-code-bench" rel="noopener">https://huggingface.co/blog/voice-code-bench</a></li><li><span class="kind">Eva</span><a href="https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual" rel="noopener">https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual</a></li><li><span class="kind">Bp</span><a href="https://alphasignal.ai/paper/a-neural-network-reads-blood-pressure-from-ultrasound-without-needles" rel="noopener">https://alphasignal.ai/paper/a-neural-network-reads-blood-pressure-from-ultrasound-without-needles</a></li></ul>
+</section>
+
+<footer>
+  <p><b>About this edition.</b> The Frontier Daily is built each morning from a ranked reading digest (33 items for Dec 3, 2026; 27 of them opened for this edition). Every story links to the page it was read from. Figures are the publishers' own unless a figure says &ldquo;our arithmetic&rdquo;. Nothing here is investment, security or medical advice. Self-contained: no external scripts, fonts or images; it prints cleanly.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var M=[
+   {n:'DR-Tulu2-4B',t:4,a:'4',pub:'-'},
+   {n:'Llama 3.1 8B',t:8,a:'8',pub:'-'},
+   {n:'Inkling 2 Mini',t:26.4,a:'3.4 (5.4 eff.)',pub:'MLX oQ4e 16.9 GB; official ~20 GB'},
+   {n:'Qwen3.8-27B',t:27,a:'27',pub:'-'},
+   {n:'Gemma 4 31B',t:30.7,a:'30.7',pub:'-'},
+   {n:'Flint 1.1',t:39.8,a:'~2.5',pub:'MLX 4/6/8-bit 22.4/32.4/42.3 GB; BF16 79.6 GB'},
+   {n:'Nemotron 3.5 Super VL',t:124.5,a:'12',pub:'-'},
+   {n:'Qwen3.5-397B-A17B',t:397,a:'17',pub:'-'},
+   {n:'GLM-5.4 (~750B, approx.)',t:750,a:'not stated',pub:'-'},
+   {n:'Amazon Ergo',t:1100,a:'55',pub:'-'}
+  ];
+  var tb=document.querySelector('#fit-table tbody');
+  function render(){
+    var mem=+document.getElementById('mem').value||0, b=+document.getElementById('bpw').value, r=+document.getElementById('res').value||0;
+    var html='';
+    M.forEach(function(m){
+      var gb=m.t*b/8, fit=gb+r<=mem, pct=Math.min(100,Math.round(gb/Math.max(mem,1)*100));
+      html+='<tr><td>'+m.n+'</td><td class="num">'+m.t+'B / '+m.a+'</td><td class="num"><span class="fitbar'+(fit?'':' no')+'" style="width:'+Math.max(2,pct*0.6)+'px"></span>'+gb.toFixed(1)+' GB</td><td class="'+(fit?'yes':'no')+'">'+(fit?'Yes':'No')+'</td><td>'+m.pub+'</td></tr>';
+    });
+    tb.innerHTML=html;
+  }
+  ['mem','bpw','res'].forEach(function(id){var e=document.getElementById(id);e.addEventListener('input',render);e.addEventListener('change',render);});
+  render();
+})();
+</script>
+
+</body>
+</html>
